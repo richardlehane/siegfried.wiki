@@ -14,6 +14,6 @@ See the set of methods you need to implement for a frame here:
 # Signatures
 Signatures are just slices of frames. The order of Frames within a signature matters if you have frames with preceding or succeeding offsets. 
 
-Here is an example:
+E.g.:
 
-[[Frame(BOF<-0,Pattern)][Frame(Frame<-10,Pattern)][Frame(BOF<-*,Pattern)][Frame(0->Frame,Pattern)][Frame(5-10->EOF,Pattern)]]
+[BOF 0: "ABCD"][PREV 0-20: "EFG"][PREV Wild: "HI"][BOF Wild: "OMG"][SUCC 5: "UVW"][EOF 0: "XYZ"]
