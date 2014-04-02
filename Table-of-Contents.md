@@ -1,1 +1,0 @@
-* Siegfried signature format
