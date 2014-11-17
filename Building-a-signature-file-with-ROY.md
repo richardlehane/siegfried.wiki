@@ -13,6 +13,7 @@ The `roy` tool builds siegfried signature files.
 ## Setup
 
 Home directory. Reports directory. Droid and container files. PRONOM reports.
+`roy harvest`
 
 ## Simple
 
