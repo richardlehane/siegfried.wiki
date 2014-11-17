@@ -38,4 +38,4 @@ So, to recap, if you want to build your own signature file you need to:
 
 ## Simple
 
-`roy build` will 
+Once you've done all that, simply invoking `roy build` is enough to create a new signature file. 
