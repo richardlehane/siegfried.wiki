@@ -6,7 +6,7 @@ Siegfried **signature files** can contain one or more identifiers.
 
 # Building signature files
 
-The `roy` tool builds siegfried signature files. This tool has four different commands, you can access help for each command with `roy COMMAND -help`. The four commands are:
+The `roy` tool builds siegfried signature files. This tool has four different commands. You can access help for each command with `roy COMMAND -help`. The four commands are:
 
 `roy build`
 
