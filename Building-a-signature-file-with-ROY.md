@@ -6,7 +6,7 @@ Siegfried **signature files** can contain one or more identifiers.
 
 When `sf` runs, it will default to a standard signature file (usually `pronom.gob`). You can choose a custom signature file with this command:
 
-`sf -sigs=my_custom_sigs.gob FILE`
+`sf FILE -sig custom.gob `
 
 # Building signature files
 
