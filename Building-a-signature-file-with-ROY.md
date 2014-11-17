@@ -38,4 +38,4 @@ So, to recap, if you want to build your own signature file you need to:
 
 ## Simple
 
-`roy build`
+`roy build` will 
