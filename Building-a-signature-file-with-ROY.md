@@ -9,3 +9,11 @@ Siegfried identifiers sit within signature files. They are sets of signatures wi
 # Building signature files
 
 The `roy` tool builds siegfried signature files.  
+
+## Setup
+
+Home directory. Reports directory. Droid and container files. PRONOM reports.
+
+## Simple
+
+`roy build`
