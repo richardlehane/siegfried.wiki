@@ -22,9 +22,9 @@ The `roy` tool builds siegfried signature files. This tool has four different co
 
 ## Setup
 
-In order to build a signature file, `roy` needs information about the location of DROID and container signature files, as well as PRONOM reports. It also needs to know where the signature file should be loaded from, or saved to. The `sf` tool and `roy` both share a home directory where all this information is normally located. You can find your home directory by invoking either of those tools with the `-help` flag. You can set a custom home directory for both tools with the `-home` flag.
+In order to build a signature file, `roy` needs information about the location of DROID and container signature files, as well as PRONOM reports. It also needs to know where the signature file should be loaded from / saved to. The `sf` tool and `roy` both share a home directory where all this information is normally located. You can find your home directory by invoking either of those tools with the `-help` flag. You can set a custom home directory for both tools with the `-home` flag.
 
-If you want to build your own signature file, you'll need copies of recent DROID signature and container files in your home directory. You can find these signature files here: [http://www.nationalarchives.gov.uk/aboutapps/pronom/droid-signature-files.htm](http://www.nationalarchives.gov.uk/aboutapps/pronom/droid-signature-files.htm). By default, the latest files in your home directory will be used. You can use the `-droid` or `-container` files to override this and choose a specific version for both files.
+If you want to build your own signature file, you'll need copies of recent DROID signature and container files in your home directory. You can find these signature files here: [http://www.nationalarchives.gov.uk/aboutapps/pronom/droid-signature-files.htm](http://www.nationalarchives.gov.uk/aboutapps/pronom/droid-signature-files.htm). By default, the latest files in your home directory will be used. You can use the `-droid` or `-container` flags to choose specific versions.
 
 Reports directory. PRONOM reports.
 
