@@ -26,9 +26,15 @@ In order to build a signature file, `roy` needs information about the location o
 
 If you want to build your own signature file, you'll need copies of recent DROID signature and container files in your home directory. You can find these signature files here: [http://www.nationalarchives.gov.uk/aboutapps/pronom/droid-signature-files.htm](http://www.nationalarchives.gov.uk/aboutapps/pronom/droid-signature-files.htm). By default, the latest files in your home directory will be used. You can apply the `-droid` or `-container` flags to choose specific versions.
 
-In normal usage, the DROID file is only used as a list of all current puids. The XML Report files from the TNA's [PRONOM website](http://apps.nationalarchives.gov.uk/PRONOM/Default.aspx) are preferred as the primary sources for building the signature. In order to build a signature in this way you need copies of all these reports. The `roy harvest` command will download these for you into a **reports directory** within your home directory. You can select a different reports directory with the `-reports` flag. 
+In normal usage, the DROID file is only used as a list of all current puids. The XML Report files from the TNA's [PRONOM website](http://apps.nationalarchives.gov.uk/PRONOM/Default.aspx) are preferred as the primary sources for building the signature. In order to build a signature in this way you need copies of all these reports. The `roy harvest` command will download these for you into a **reports directory** within your home directory. This runs fairly quickly but if you are on a slow connection you may find it times out before completion. You can use the timeout flag (`roy harvest timeout 5m`). You can select a different reports directory with the `-reports` flag. 
 
-You can, if you prefer, build a signature file without reports and using only the DROID file. To do this, set directory to an empty string with `-reports=""`
+You can, if you prefer, build a signature file without reports and using only the DROID file. To do this, set the reports directory to an empty string with `-reports=""`.
+
+So, to recap, if you want to build your own signature file you need to:
+
+1. identify where your **home directory** is located (or select a custom one with the `-home` flag)
+2. copy DROID and container files from the TNA's website into that home directory
+3. invoke the `roy harvest` command to download PRONOM reports
 
 ## Simple
 
