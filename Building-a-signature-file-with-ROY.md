@@ -9,8 +9,11 @@ Siegfried **signature files** can contain one or more identifiers.
 The `roy` tool builds siegfried signature files. This tool has four different commands, you can access help for each command with `roy COMMAND -help`. The four commands are:
 
 `roy build`
+
 `roy add`
+
 `roy harvest`
+
 `roy inspect` 
 
 ## Setup
