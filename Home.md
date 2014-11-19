@@ -14,7 +14,7 @@ Spread the word: twitter, blog posts.
 
 Support PRONOM - send in signatures!
 
-### Developing
+### Hacking
 
 Upcoming features, planned optimisations and known bugs are documented as [issues](https://github.com/richardlehane/siegfried/issues).
 
