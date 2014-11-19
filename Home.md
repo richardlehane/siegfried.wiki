@@ -7,8 +7,12 @@
 ### Community
 
 User guides. Screen casts. Work on this wiki.
+
 User testing. Bug reports and feature requests.
+
 Spread the word: twitter, blog posts.
+
+Support PRONOM - send in signatures!
 
 ### Developing
 
