@@ -23,6 +23,6 @@ Pull requests are very welcome. My focus for the v0.7.0 releases will be code ti
 
 Upcoming features, planned optimisations and known bugs are documented as [issues](https://github.com/richardlehane/siegfried/issues). Looser planning happens on the [trello list](https://trello.com/b/ABXkGk6T/siegfried).
 
-Overtime, I will publish a series of guides to siegfried internals here:
+### Guides to siegfried internals
 
 [Siegfried byte signature format](https://github.com/richardlehane/siegfried/wiki/Siegfried-byte-signature-format)
