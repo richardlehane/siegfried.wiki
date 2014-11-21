@@ -22,6 +22,8 @@ The `roy` tool builds siegfried signature files. This tool has four different co
 
 ## Setup
 
+`roy` is bundled with the windows releases. Simply copy the executable into a location in your PATH. If you are on a different OS, you can compile `roy` if you have [golang](http://www.golang.org) installed. Just use `go install github.com/richardlehane/siegfried/cmd/roy`.
+
 In order to build a signature file, `roy` needs information about the location of DROID and container signature files, as well as PRONOM reports. It also needs to know where the signature file should be loaded from / saved to. The `sf` tool and `roy` both share a **home directory** where all this information is normally located. You can find your home directory by invoking either of those tools with the `-help` flag. You can set a custom home directory for both tools with the `-home` flag.
 
 If you want to build your own signature file, you'll need copies of recent DROID signature and container files in your home directory. You can find these signature files here: [http://www.nationalarchives.gov.uk/aboutapps/pronom/droid-signature-files.htm](http://www.nationalarchives.gov.uk/aboutapps/pronom/droid-signature-files.htm). By default, the latest files in your home directory will be used. You can apply the `-droid` or `-container` flags to choose specific versions.
@@ -38,7 +40,7 @@ So, to recap, if you want to build your own signature file you need to:
 
 ## Simple
 
-Once you've done all that, simply invoking `roy build` is enough to create a new signature file. 
+Once you've done all that, simply invoking `roy build` is enough to create a new signature file. This will build a **pronom.gob** file to the signature file distributed by the siegfried update service (`sf -update`).
 
 ## Customisable
 
