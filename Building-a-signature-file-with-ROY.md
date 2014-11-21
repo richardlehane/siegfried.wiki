@@ -91,6 +91,7 @@ To create a signature file with multiple identifiers you first use `roy build` t
 For example:
 
 `roy build -name latest -nocontainer history.gob` (build a signature file with the latest version of DROID but without containers)
+
 `roy add -name "version 10" -droid DroidSignatureFile_Version10.xml -noreports -nocontainer history.gob` (add an additional identifier with an older signature file. Use `-noreports` if you don't have old PRONOM XML reports lying around.)
 
 ## Inspecting your handiwork
