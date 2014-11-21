@@ -2,8 +2,6 @@
 
 Siegfried **signature files** can contain one or more identifiers. 
 
-**Identifiers** are sets of signatures with a common identity. Presently there is only one type of identifier (PRONOM) but you can also have multiple identifiers of the same type (e.g. different versions of PRONOM signatures or PRONOM signatures built with different constraints) in a single signature file. When you run the `sf` tool, all the identifiers will be listed in the "provenance" block at the head of the results and each identifier will report its results for every file matched.
-
 When `sf` runs, it will default to a standard signature file (usually `pronom.gob`). You can choose a custom signature file with this command:
 
 `sf FILE -sig custom.gob `
@@ -82,7 +80,11 @@ The last part **speedy.gob** is the signature name and the `-name` flag names th
 
 ## One signature file, multiple identifiers
 
-One signature file can contain one or more identifiers. Siegfried's design means you can add additional identifiers without incurring significant runtime cost (i.e. a second identifier won't double the matching time). The main purpose of this feature is to enable future support for additional signature formats. But you may want to build signature files with multiple identifiers representing different flavours of PRONOM: for example to view changes in signature files over time or to test the likely effects of a range of different signature customisations at once. 
+One signature file can contain one or more identifiers. 
+
+Siegfried **signature files** can contain one or more identifiers. 
+
+**Identifiers** are sets of signatures with a common identity. When you run the `sf` tool, all the identifiers will be listed in the "provenance" block at the head of the results and each identifier will report its results for every file matched. Siegfried's design means you can add additional identifiers without incurring significant runtime cost (i.e. a second identifier won't double the matching time). The main purpose of this feature is to enable future support for additional signature formats. But you may want to build signature files with multiple identifiers representing different flavours of PRONOM: for example to view changes in signature files over time or to test the likely effects of a range of different signature customisations at once. 
 
 To create a signature file with multiple identifiers you first use `roy build` to create a signature file with one identifier and then `roy add` to add additional identifiers.
 
