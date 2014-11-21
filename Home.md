@@ -6,18 +6,20 @@
 
 ### Community
 
-User guides. Screen casts. Work on this wiki.
+You can contribute without delving into the code. Assistance with any of the following would be brilliant.
 
-User testing. Bug reports and feature requests.
+1. **User documentation**: guides, screencasts, work on this wiki.
 
-Spread the word: twitter, blog posts.
+2. **Testing**: if you encounter bugs, please report them as [issues](https://github.com/richardlehane/siegfried/issues). If you want a new feature log that there too.
 
-Support PRONOM - send in signatures!
+3. **Spread the word**: twitter, blog posts, share your experiences using the siegfried tools.
+
+4. **Support PRONOM**: develop new signatures, use Ross Spencer's (signature development utility)[http://exponentialdecay.co.uk/sd/index.htm], get in touch with the TNA ((http://apps.nationalarchives.gov.uk/PRONOM/submitinfo.htm)[http://apps.nationalarchives.gov.uk/PRONOM/submitinfo.htm])
 
 ### Hacking
 
-Upcoming features, planned optimisations and known bugs are documented as [issues](https://github.com/richardlehane/siegfried/issues).
+Pull requests would be very welcome.
 
-Looser planning happens on the [trello list](https://trello.com/b/ABXkGk6T/siegfried).
+Upcoming features, planned optimisations and known bugs are documented as [issues](https://github.com/richardlehane/siegfried/issues). Looser planning happens on the [trello list](https://trello.com/b/ABXkGk6T/siegfried).
 
 [Siegfried byte signature format](https://github.com/richardlehane/siegfried/wiki/Siegfried-byte-signature-format)
