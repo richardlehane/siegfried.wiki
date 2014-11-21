@@ -45,3 +45,25 @@ Once you've done all that, simply invoking `roy build` is enough to create a new
 ## Customisable
 
 You may, of course, want to do more with your signature file and `roy` has a number of options that you can apply during the build process.
+
+Here is a selection of the flags you can apply:
+
+`roy build -bof 16000`
+
+`roy build -eof 8000`
+
+`roy build -noeof`
+
+`roy build -nocontainer`
+
+`roy build -noreports`
+
+`roy build -limit fmt/1,fmt/2,fmt/3`
+
+`roy build -exclude fmt/1,fmt/2,fmt/3`
+
+`roy build -extend custom-fmt1.xml,custom-fmt2.xml`
+
+`roy build -droid DroidSignatureFile_V10.xml -noreports`
+
+`roy build -container container-signature-2010.xml`
