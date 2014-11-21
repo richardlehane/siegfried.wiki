@@ -48,22 +48,24 @@ You may, of course, want to do more with your signature file and `roy` has a num
 
 Here is a selection of the flags you can apply:
 
-`roy build -bof 16000`
+`roy build -bof 16000` (set a maximum beginning of file offset for sequence matching)
 
-`roy build -eof 8000`
+`roy build -eof 8000` (set a maximum end of file offset for sequence matching)
 
-`roy build -noeof`
+`roy build -noeof` (trim end of file segments from signatures)
 
-`roy build -nocontainer`
+`roy build -nocontainer` (build an identifier without container signatures)
 
-`roy build -noreports`
+`roy build -noreports` (build an identifier using the DROID file alone and not PRONOM XML reports)
 
-`roy build -limit fmt/1,fmt/2,fmt/3`
+`roy build -limit fmt/1,fmt/2,fmt/3` (limit the identifier to certain PUIDs)
 
-`roy build -exclude fmt/1,fmt/2,fmt/3`
+`roy build -exclude fmt/1,fmt/2,fmt/3` (exclude PUIDS from the identifier)
 
-`roy build -extend custom-fmt1.xml,custom-fmt2.xml`
+`roy build -extend custom-fmt1.xml,custom-fmt2.xml` (add custom signatures in DROID format e.g. using [this utility](http://exponentialdecay.co.uk/sd/index.htm))
 
 `roy build -droid DroidSignatureFile_V10.xml -noreports`
 
 `roy build -container container-signature-2010.xml`
+
+`roy build -nopriority`
