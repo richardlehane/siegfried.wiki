@@ -40,7 +40,7 @@ So, to recap, if you want to build your own signature file you need to:
 
 ## Simple
 
-Once you've done all that, simply invoking `roy build` is enough to create a new signature file. This will build a **pronom.gob** file to the signature file distributed by the siegfried update service (`sf -update`).
+Once you've done all that, simply invoking `roy build` is enough to create a new signature file. This will build a **pronom.gob** file identical to the signature file distributed by the siegfried update service (`sf -update`).
 
 ## Customisable
 
