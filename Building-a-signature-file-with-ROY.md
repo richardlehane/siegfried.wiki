@@ -64,8 +64,8 @@ Here is a selection of the flags you can apply:
 
 `roy build -extend custom-fmt1.xml,custom-fmt2.xml` (add custom signatures in DROID format e.g. using [this utility](http://exponentialdecay.co.uk/sd/index.htm))
 
-`roy build -droid DroidSignatureFile_V10.xml -noreports`
+`roy build -droid DroidSignatureFile_V10.xml -noreports` (specify a particular DROID file, the noreports flag is useful if you don't have matching PRONOM reports for older versions)
 
-`roy build -container container-signature-2010.xml`
+`roy build -container container-signature-2010.xml` (specify a container signature file)
 
-`roy build -nopriority`
+`roy build -nopriority` (build an identifier with no priority rules - this will slow things down but can be useful for debugging e.g. along with 1sf -debug FILE`)
