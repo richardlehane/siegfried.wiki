@@ -76,9 +76,9 @@ All of the commands above will work but they will override your default **pronom
 
 For example:
 
-`roy build -name fido -bof 131072 fido.gob`
+`roy build -name speedy -bof 131072 speedy.gob`
 
-The last part **fido.gob** is the signature name and the `-name` flag names the identifier.
+The last part **speedy.gob** is the signature name and the `-name` flag names the identifier.
 
 ## One signature file, multiple identifiers
 
