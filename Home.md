@@ -1,6 +1,7 @@
 ## User guides
 
-Generally speaking, the default pronom signature file that you get with `sf -update` should suit most users. But if you've got a special case and would like to customise your signature file, then there's a tool for that: [Building a signature file with ROY](https://github.com/richardlehane/siegfried/wiki/Building-a-signature-file-with-ROY)
+### Signature customisation
+Generally speaking, the default pronom signature file that you get with `sf -update` should suit most users. But if you've got a special case and would like to customise your signature file, well... there's a tool for that: [Building a signature file with ROY](https://github.com/richardlehane/siegfried/wiki/Building-a-signature-file-with-ROY)
 
 ## Contributing
 
