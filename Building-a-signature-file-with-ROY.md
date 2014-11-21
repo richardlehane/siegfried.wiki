@@ -68,4 +68,37 @@ Here is a selection of the flags you can apply:
 
 `roy build -container container-signature-2010.xml` (specify a container signature file)
 
-`roy build -nopriority` (build an identifier with no priority rules - this will slow things down but can be useful for debugging e.g. along with 1sf -debug FILE`)
+`roy build -nopriority` (build an identifier with no priority rules - this will slow things down but can be useful for debugging e.g. along with `sf -debug FILE`)
+
+## Naming your signature file and your identifier
+
+All of the commands above will work but they will override your default **pronom.gob** file. Given that any of these changes are changing the PRONOM signatures, you should use a different signature name and a different identifier name.
+
+For example:
+
+`roy build -name fido -bof 131072 fido.gob`
+
+The last part **fido.gob** is the signature name and the `-name` flag names the identifier.
+
+## One signature file, multiple identifiers
+
+One signature file can contain one or more identifiers. Siegfried's design means you can add additional identifiers without incurring significant runtime cost (i.e. a second identifier won't double the matching time). The main purpose of this feature is to enable future support for additional signature formats. But you may want to build signature files with multiple identifiers representing different flavours of PRONOM: for example to view changes in signature files over time or to test the likely effects of a range of different signature customisations at once. 
+
+To create a signature file with multiple identifiers you first use `roy build` to create a signature file with one identifier and then `roy add` to add additional identifiers.
+
+For example:
+
+`roy build -name latest -nocontainer history.gob` (build a signature file with the latest version of DROID but without containers)
+`roy add -name "version 10" -droid DroidSignatureFile_Version10.xml -noreports -nocontainer history.gob` (add an additional identifier with an older signature file. Use `-noreports` if you don't have old PRONOM XML reports lying around.)
+
+## Inspecting your handiwork
+
+`roy` also has an `inspect` command for viewing the contents of signature files, PRONOM reports, and chasing up test sequences. Here are some examples of using this command:
+
+`roy inspect` (view contents of your default signature file)
+
+`roy inspect history.gob` (view contents of a particular signature file)
+
+`roy inspect fmt/1` (view a PRONOM XML report - use `roy harvest` before running this command)
+
+`roy inspect 10` (this inspect function is used in conjunction with `sf -debug`. In **debug** mode `sf` reports all the raw sequence hits from the bytematcher. You can identify which PUIDs are responsible for these hits by inspecting the strike index with `roy`). 
