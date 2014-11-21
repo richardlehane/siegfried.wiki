@@ -14,7 +14,7 @@ You can contribute without delving into the code. Assistance with any of the fol
 
 3. **Spread the word**: twitter, blog posts, share your experiences using the siegfried tools.
 
-4. **Support PRONOM**: develop new signatures, use Ross Spencer's (signature development utility)[http://exponentialdecay.co.uk/sd/index.htm], get in touch with the TNA ((http://apps.nationalarchives.gov.uk/PRONOM/submitinfo.htm)[http://apps.nationalarchives.gov.uk/PRONOM/submitinfo.htm])
+4. **Support PRONOM**: develop new signatures, use Ross Spencer's [signature development utility](http://exponentialdecay.co.uk/sd/index.htm), get in touch with the TNA ([http://apps.nationalarchives.gov.uk/PRONOM/submitinfo.htm](http://apps.nationalarchives.gov.uk/PRONOM/submitinfo.htm))
 
 ### Hacking
 
