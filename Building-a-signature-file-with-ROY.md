@@ -5,19 +5,6 @@ When `sf` runs, it will default to a standard signature file (usually `pronom.go
 `sf -sig custom.gob FILE`
 
 This guide describes how you can use the `roy` tool to build custom signature files.
-
-# Building signature files
-
-The `roy` tool has four different commands. You can access help for each command with `roy COMMAND -help`. The four commands are:
-
-`roy build`
-
-`roy add`
-
-`roy harvest`
-
-`roy inspect` 
-
 ## Getting started
 
 ### Install
