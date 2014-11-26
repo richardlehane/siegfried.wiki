@@ -65,11 +65,11 @@ Here is a selection of the flags you can apply:
 
 `roy build -container container-signature-2010.xml` (specify a container signature file)
 
-`roy build -nopriority` (build an identifier with no priority rules - this will slow things down but can be useful for debugging e.g. along with `sf -debug FILE`)
+`roy build -nopriority` (build an identifier with no priority rules - this will slow things down but can be useful for debugging e.g. alongside `sf -debug FILE`)
 
 ## Naming your signature file and your identifier
 
-All of the commands above will work but they will override your default **pronom.gob** file. Given that any of these changes are changing the PRONOM signatures, you should use a different signature name and a different identifier name.
+All of the commands above will work but they will override your default **pronom.gob** file. Since any of these constraints will alter the PRONOM signatures, it is best practice to use a different signature name and a different identifier name.
 
 For example:
 
@@ -79,13 +79,11 @@ The last part **speedy.gob** is the signature name and the `-name` flag names th
 
 ## One signature file, multiple identifiers
 
-One signature file can contain one or more identifiers. 
+A single signature file can contain one or more identifiers. 
 
-Siegfried **signature files** can contain one or more identifiers. 
+**Identifiers** are sets of format signatures with a common identity. When you run the `sf` tool, all the identifiers are listed in the "provenance" block at the head of the results and each identifier will report its results for every file matched. Siegfried's design means you can add additional identifiers without incurring significant additional runtime cost (i.e. a second identifier won't double the matching time). The main purpose of this feature is to enable future support for additional signature formats. But you may want to build signature files with multiple identifiers for other reasons: for example, to view changes in signature files over time or to test the effects of various signature customisations on sample files. 
 
-**Identifiers** are sets of signatures with a common identity. When you run the `sf` tool, all the identifiers will be listed in the "provenance" block at the head of the results and each identifier will report its results for every file matched. Siegfried's design means you can add additional identifiers without incurring significant runtime cost (i.e. a second identifier won't double the matching time). The main purpose of this feature is to enable future support for additional signature formats. But you may want to build signature files with multiple identifiers representing different flavours of PRONOM: for example to view changes in signature files over time or to test the likely effects of a range of different signature customisations at once. 
-
-To create a signature file with multiple identifiers you first use `roy build` to create a signature file with one identifier and then `roy add` to add additional identifiers.
+To create a signature file with multiple identifiers you first use `roy build` to create a signature file with one identifier and then `roy add` to add additional identifiers. `roy add` accepts the same arguments as `roy build`: the only difference is that `roy build` creates a new signature file while `roy add` adds a new identifier to an existing signature file.
 
 For example:
 
