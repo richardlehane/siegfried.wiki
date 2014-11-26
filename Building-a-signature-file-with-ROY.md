@@ -9,7 +9,7 @@ This guide describes how you can use the `roy` tool to build custom signature fi
 
 ### Install
 
-`roy` is bundled with the windows releases. Simply copy the executable into a location in your PATH. If you are on Ubuntu or OS/X, `roy` is installed with the homebrew and ubuntu packages. If you are on a different OS, you can compile `roy` with [golang](http://www.golang.org) installed. Just use `go install github.com/richardlehane/siegfried/cmd/roy`.
+`roy` is bundled with the windows releases. Simply copy the executable into a location in your PATH. If you are on Ubuntu or OS/X, `roy` is installed with the homebrew and Ubuntu packages. If you are on a different OS, you can compile `roy` with [golang](http://www.golang.org) installed. Just use `go install github.com/richardlehane/siegfried/cmd/roy`.
 
 ### Setup
 
@@ -26,6 +26,8 @@ If you want to build your own signature file, you'll need copies of recent DROID
 In normal usage, the DROID file is only used as a list of all current puids. The XML Report files from the TNA's [PRONOM website](http://apps.nationalarchives.gov.uk/PRONOM/Default.aspx) are preferred as the primary sources for building the signature. In order to build a signature in this way you need copies of all these reports. The `roy harvest` command will download these for you into a **reports directory** within your home directory. This runs fairly quickly but if you are on a slow connection you may find it times out before completion. You can use the timeout flag (`roy harvest -timeout 5m`). You can select a different reports directory with the `-reports` flag. 
 
 You can, if you prefer, build a signature file without reports and using only the DROID file. To do this, use the flag `-noreports`.
+
+#### Setup... in three steps
 
 So, to recap, if you want to build your own signature file you need to:
 
@@ -57,7 +59,7 @@ Here is a selection of the flags you can apply:
 
 `roy build -exclude fmt/1,fmt/2,fmt/3` (exclude PUIDS from the identifier)
 
-`roy build -extend custom-fmt1.xml,custom-fmt2.xml` (add custom signatures in DROID format e.g. using [this utility](http://exponentialdecay.co.uk/sd/index.htm))
+`roy build -extend custom-fmt1.xml,custom-fmt2.xml` (add custom signatures in DROID format e.g. using [this utility](http://exponentialdecay.co.uk/sd/index.htm). The custom signature should be placed in a **custom** directory within your **home** directory)
 
 `roy build -droid DroidSignatureFile_V10.xml -noreports` (specify a particular DROID file, the noreports flag is useful if you don't have matching PRONOM reports for older versions)
 
