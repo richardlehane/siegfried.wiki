@@ -1,3 +1,14 @@
+### Version 0.8.0 (26/1/2015)
+- optimisations (mmap, multithread, etc.)
+
+### Version 0.7.1 (9/12/2014)
+- csv output
+- periodic priority checking to stop searches earlier
+- range/distance/choices bugfix
+
+### Version 0.7.0 (24/11/2014)
+- change to signature file format
+
 ### Version 0.6.1 (21/11/2014)
 - roy (r2d2 rename) signature customisation
 - parse Droid signature (not just PRONOM reports)
