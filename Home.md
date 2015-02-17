@@ -5,9 +5,7 @@ Generally speaking, the default pronom signature file that you get with `sf -upd
 
 ## Contributors' guides
 
-### Contributing to Siegfried
-
-[Contributing to Siegfried]()
+### [Contributing to siegfried]()
 
 ### Guides to siegfried internals
 
