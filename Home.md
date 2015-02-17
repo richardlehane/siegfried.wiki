@@ -1,6 +1,6 @@
 ## User guides
 
-These short guides well help you get siegfried up and running and make the most of its features.
+> These short guides well help you get siegfried up and running and make the most of its features.
 
 ### Getting started - setup
 
