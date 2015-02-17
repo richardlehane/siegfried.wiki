@@ -1,5 +1,7 @@
 ## User guides
 
+These short guides well help you get siegfried up and running and make the most of its features.
+
 ### Getting started - setup
 
 ### Basics of file format identification
@@ -13,6 +15,8 @@
 ### Inspect and Debug
 
 ## Contributors' guides
+
+These guides are aimed at supporting contributors to siegfried by sharing how things work under the covers.
 
 ### [Contributing to siegfried](https://github.com/richardlehane/siegfried/wiki/Contributing-to-siegfried)
 
