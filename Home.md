@@ -14,6 +14,8 @@
 
 ### Inspect and Debug
 
+***
+
 ## Contributors' guides
 
 > These guides are aimed at supporting contributors to siegfried by sharing how things work under the covers.
