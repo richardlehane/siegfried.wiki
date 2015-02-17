@@ -16,7 +16,7 @@
 
 ## Contributors' guides
 
-These guides are aimed at supporting contributors to siegfried by sharing how things work under the covers.
+> These guides are aimed at supporting contributors to siegfried by sharing how things work under the covers.
 
 ### [Contributing to siegfried](https://github.com/richardlehane/siegfried/wiki/Contributing-to-siegfried)
 
