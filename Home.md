@@ -7,6 +7,4 @@ Generally speaking, the default pronom signature file that you get with `sf -upd
 
 ### [Contributing to siegfried](https://github.com/richardlehane/siegfried/wiki/Contributing-to-siegfried)
 
-### Guides to siegfried internals
-
-[Siegfried byte signature format](https://github.com/richardlehane/siegfried/wiki/Siegfried-byte-signature-format)
+### [Siegfried byte signature format](https://github.com/richardlehane/siegfried/wiki/Siegfried-byte-signature-format)
