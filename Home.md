@@ -1,6 +1,16 @@
 ## User guides
 
+### Getting started - setup
+
+### Basics of file format identification
+
+### Working with siegfried output
+
+### Using the siegfried server
+
 ### [Signature customisation](https://github.com/richardlehane/siegfried/wiki/Building-a-signature-file-with-ROY)
+
+### Inspect and Debug
 
 ## Contributors' guides
 
