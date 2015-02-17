@@ -14,6 +14,6 @@ You can contribute without delving into the code. Assistance with any of the fol
 
 ### Hacking
 
-Pull requests are very welcome. My focus for the v0.7.0 releases will be code tidying and optimisation. The main new feature planned for v1 is `-server` mode but I'd be happy to relinquish that to someone else! Otherwise, support for new signature formats is another area ripe for development. And if you've got your own ideas about new features, I'm all ears. 
+Pull requests are very welcome.
 
 Upcoming features, planned optimisations and known bugs are documented as [issues](https://github.com/richardlehane/siegfried/issues). Looser planning happens on the [trello list](https://trello.com/b/ABXkGk6T/siegfried).
