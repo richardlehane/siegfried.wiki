@@ -23,3 +23,5 @@
 ### [Contributing to siegfried](https://github.com/richardlehane/siegfried/wiki/Contributing-to-siegfried)
 
 ### [Siegfried byte signature format](https://github.com/richardlehane/siegfried/wiki/Siegfried-byte-signature-format)
+
+### [Release process for PRONOM updates]
