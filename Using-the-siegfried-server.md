@@ -2,7 +2,7 @@ The siegfried server has two modes of identification: GET request, where a file 
 
 ## GET request
 
-``GET /identify/URL-safe base64 encoded file name or folder name(?nr=true&format=csv|yaml|json)
+`GET /identify/URL-safe base64 encoded file name or folder name(?nr=true&format=csv|yaml|json)`
 
 E.g. http://localhost:8080/identify/YzpcTXkgRG9jdW1lbnRzXGhlbGxvX3dvcmxkLmRvYw==
 
