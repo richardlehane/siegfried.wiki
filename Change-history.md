@@ -1,3 +1,10 @@
+### Version 0.8.2 (22/2/2015)
+- json output
+- server mode
+
+### Version 0.8.1 (1/2/2015)
+- bugfix: single quote YAML output
+
 ### Version 0.8.0 (26/1/2015)
 - optimisations (mmap, multithread, etc.)
 
