@@ -4,7 +4,7 @@ The siegfried server is built into the `sf` tool. Simply run `sf -serve` and pro
 
 ## Identifying files
 
-The siegfried server has two modes of identification: GET request, where a file or directory path is given in the URL and the server retrieves the file(s); or POST request, where the file is sent over the network as form-data.
+The siegfried server has two modes of identification: GET request, where a file or directory path is given in the URL and the server retrieves the file(s); or POST request, where the file is sent over the network as form-data. For GET requests, the file name or directory must be [URL-safe base64 encoded](https://tools.ietf.org/html/rfc4648#section-5).
 
 ## GET request
 
