@@ -1,8 +1,14 @@
+## Starting the server
+
+The siegfried server is built into the `sf` tool. Simply run `sf -serve` and provide a hostname:port. E.g. `sf -serve localhost:8080`.
+
+## Identifying files
+
 The siegfried server has two modes of identification: GET request, where a file or directory path is given in the URL and the server retrieves the file(s); or POST request, where the file is sent over the network as form-data.
 
 ## GET request
 
-`GET /identify/[URL-safe base64 encoded](https://tools.ietf.org/html/rfc4648#section-5) file name or folder name(?nr=true&format=csv|yaml|json)`
+`GET /identify/base64_encoded_file_name_or_directory(?nr=true&format=csv|yaml|json)`
 
 E.g. `http://localhost:8080/identify/YzpcTXkgRG9jdW1lbnRzXGhlbGxvX3dvcmxkLmRvYw==`
 
