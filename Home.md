@@ -8,7 +8,7 @@
 
 ### Working with siegfried output
 
-### Using the siegfried server
+### [Using the siegfried server](https://github.com/richardlehane/siegfried/wiki/Using-the-siegfried-server)
 
 ### [Signature customisation](https://github.com/richardlehane/siegfried/wiki/Building-a-signature-file-with-ROY)
 
