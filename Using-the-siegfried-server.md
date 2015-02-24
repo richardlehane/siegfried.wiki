@@ -27,3 +27,9 @@ E.g. `curl localhost:5138/identify -F file=@myfile.doc`
 ### Parameters
 
 `format` (optional) - this parameter can be used to select the output format (csv, yaml, json). Default is json. Alternatively, HTTP content negotiation can be used.
+
+## Archivematica integration
+
+The siegfried server can be used as an identification tool within an Archivematica workflow. Here is an example Format Policy Registry script for using siegfried in this way:
+
+<script src="https://gist.github.com/richardlehane/b0d8c304f8b52685f26d.js"></script>
