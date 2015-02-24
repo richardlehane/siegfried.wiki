@@ -1,6 +1,6 @@
 ## Starting the server
 
-The siegfried server is built into the `sf` tool. Simply run `sf -serve` and provide a hostname:port. E.g. `sf -serve localhost:8080`.
+The siegfried server is built into the `sf` tool. Simply run `sf -serve` and provide a hostname:port. E.g. `sf -serve localhost:5138`.
 
 ## Identifying files
 
@@ -10,7 +10,7 @@ The siegfried server has two modes of identification: GET request, where a file 
 
 `GET /identify/base64_encoded_file_name_or_directory(?nr=true&format=csv|yaml|json)`
 
-E.g. `http://localhost:8080/identify/YzpcTXkgRG9jdW1lbnRzXGhlbGxvX3dvcmxkLmRvYw==`
+E.g. `http://localhost:5138/identify/YzpcTXkgRG9jdW1lbnRzXGhlbGxvX3dvcmxkLmRvYw==`
 
 ### Parameters
 
@@ -22,7 +22,7 @@ E.g. `http://localhost:8080/identify/YzpcTXkgRG9jdW1lbnRzXGhlbGxvX3dvcmxkLmRvYw=
 
 `POST /identify(?format=csv|yaml|json)` Attach a file as form-data with the key "file".
 
-E.g. `curl localhost:8080/identify -F file=@myfile.doc`
+E.g. `curl localhost:5138/identify -F file=@myfile.doc`
 
 ### Parameters
 
