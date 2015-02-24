@@ -30,6 +30,4 @@ E.g. `curl localhost:5138/identify -F file=@myfile.doc`
 
 ## Archivematica integration
 
-The siegfried server can be used as an identification tool within an Archivematica workflow. Here is an example Format Policy Registry script for using siegfried in this way:
-
-<script src="https://gist.github.com/richardlehane/b0d8c304f8b52685f26d.js"></script>
+The siegfried server can be used as an identification tool within an Archivematica workflow. Here is an example FPR script to do this: [https://gist.github.com/richardlehane/b0d8c304f8b52685f26d](https://gist.github.com/richardlehane/b0d8c304f8b52685f26d) 
