@@ -12,7 +12,7 @@
 
 ### [Signature customisation](https://github.com/richardlehane/siegfried/wiki/Building-a-signature-file-with-ROY)
 
-### Inspect and Debug
+### [Debug and Inspect](https://github.com/richardlehane/siegfried/wiki/Debug-and-Inspect)
 
 ***
 
