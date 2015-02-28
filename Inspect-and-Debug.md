@@ -16,11 +16,11 @@ When inspecting signature files, you'll see:
 
 * the full set of priorities (the slice at the end of the output)
 
-* the container matchers (including their component bytematchers)
+* the container matchers (including their component byte matchers)
 
-* and the primary bytematcher (that contains the main PRONOM signatures).
+* and the primary byte matcher (that contains the main PRONOM signatures).
 
-The section describing the primary bytematcher is probably the most useful, and looks like this:
+The section describing the primary byte matcher is probably the most useful, and looks like this:
 
 > BYTE MATCHER
 
@@ -76,7 +76,7 @@ Putting this all together, we see that there are two signatures for fmt/41: the 
 
 ## Inspect partial matches
 
-`roy inspect 278` (this inspect function is used in conjunction with `sf -debug`. In **debug** mode `sf` reports all the raw hits from the bytematcher. You can identify which PUIDs are responsible for these hits by inspecting the follow-up test index with `roy`). 
+`roy inspect 278` (this inspect function is used in conjunction with `sf -debug`. In **debug** mode `sf` reports all the raw hits from the byte matcher. You can identify which PUIDs are responsible for these hits by inspecting the follow-up test index with `roy`). 
 
 This output will look like this:
 
@@ -91,7 +91,7 @@ This output will look like this:
 
 `sf -debug file.ext`
 
-When running in this mode, `sf` will report any hits reported by the bytematchers (the container bytematchers as well as the primary bytematcher). You can use the `roy inspect` command to determine which formats are partially matched by these hits (_but only for hits from the primary bytematcher, container hits cannot be traced in this way_).
+When running in this mode, `sf` will report any hits reported by the byte matchers (the container byte matchers as well as the primary byte matcher). You can use the `roy inspect` command to determine which formats are partially matched by these hits (_but only for hits from the primary byte matcher, container hits cannot be traced in this way_).
 
 ## An example
 
