@@ -54,7 +54,7 @@ The section describing the primary bytematcher is probably the most useful, and 
 > Maximum EOF Distance: 131069
 
 
-## Inspect particular signatures
+## Inspect PRONOM signatures
 
 `roy inspect fmt/1` (view a PRONOM signature)
 
