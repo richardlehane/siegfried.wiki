@@ -129,3 +129,7 @@ An example of where `sf -debug` is useful is for the JPEG image below. This JPEG
 > {STRIKE Test: [230:0], Offset: 0, Length: 2, Reverse: true, Frame: false, Final: true}
 
 > {STRIKE Test: [667:0], Offset: 907, Length: 2, Reverse: true, Frame: false, Final: true}
+
+### Mystery solved
+
+http://openpreservation.org/knowledge/blogs/2012/01/26/can-we-talk-about-fmt42-fmt43-and-fmt44/
