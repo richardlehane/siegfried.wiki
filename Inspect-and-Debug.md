@@ -86,14 +86,15 @@ Putting this all together, we see that there are two signatures for fmt/41: the 
 
 ## Inspect partial matches
 
-`roy inspect 278` (this inspect function is used in conjunction with `sf -debug`. In **debug** mode `sf` reports all the raw hits from the byte matcher. You can identify which PUIDs are responsible for these hits by inspecting the follow-up test index with `roy`). 
+`roy inspect TEST_INDEX` (this inspect function is used in conjunction with `sf -debug`. In **debug** mode `sf` reports all the raw hits from the byte matcher. You can identify which PUIDs are responsible for these hits by inspecting the follow-up test indexes with `roy`). 
 
-This output will look like this:
+For example, the output of `roy inspect 278` is:
 
 > Test tree indexes match:
 
 > pronom: fmt/41
 
+Test indexes have one or more associated PUIDs. A single PUID may require one or more test indexes to be satisfied for a complete match (depending on how many segments the signature has).
 
 # Debug mode
 
