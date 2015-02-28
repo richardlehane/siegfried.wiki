@@ -52,6 +52,16 @@ The bytematcher output is probably the most useful, and looks like this:
 
 You will need to have a copy of the relevant PRONOM XML report file in your reports directory for this command to work. You can use the `roy harvest` command to download all PRONOM XML reports.
 
+The output of this command looks like this (the example is `roy inspect fmt/41`):
+
+> Raw JPEG Stream: 
+
+> (F B:0 seq ffd8ff | WW E:0-65536 seq ffd9)
+
+> (F B:0 seq ffd8ffed | F P:2 seq "Photoshop 3.0\x008BIM" | WW E:0-16000 seq ffd9)
+
+
+
 ## Inspect partial matches
 
 `roy inspect 10` (this inspect function is used in conjunction with `sf -debug`. In **debug** mode `sf` reports all the raw sequence hits from the bytematcher. You can identify which PUIDs are responsible for these hits by inspecting the strike index with `roy`). 
