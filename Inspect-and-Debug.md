@@ -1,4 +1,5 @@
 # Inspect
+> If you haven't already set up the `roy` tool, do so know, following the instructions for Bui
 
 `roy` has an `inspect` command for viewing the contents of signature files, PRONOM reports, and chasing up test sequences. Here are some examples of using this command:
 
