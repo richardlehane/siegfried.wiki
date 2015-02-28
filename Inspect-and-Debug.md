@@ -72,7 +72,7 @@ A **pattern** is a test against which a byte stream can be matched. The simplest
 
 A **frame** is positional information about where a pattern must match. There are different types of frames: fixed frames ('F' in the example above) must occur at exact offsets; window frames ('WW') must occur within a range of offsets; wild frames ('W') have no offset limits; and wild-min ('WM') frames have a lower but not upper offset limit. Frames can be anchored to the beginning of the file (B:0 above means at 0 offset from the BOF), the end of the file (e.g. E:0 above), to a previous frame (e.g. P:2 above), or to a succeeding frame (these are represented by S:).
 
-Putting this all together, we see that there are two signatures for fmt/41 and the first signature requires the sequence 'ffd8ff' (these are hex values - `inspect` will display bytes as printable ASCII if possible, but otherwise reverts to hex) at the very start of the file and the sequence 'ffd9' within 65536 bytes (plus the 2 bytes of the sequence's length) of the end of the file.
+Putting this all together, we see that there are two signatures for fmt/41: the first signature requires the sequence 'ffd8ff' (these are hex values - `inspect` will display bytes as printable ASCII if possible, but otherwise reverts to hex) at the very start of the file and the sequence 'ffd9' within 65536 bytes (plus the 2 bytes of the sequence's length) of the end of the file.
 
 ## Inspect partial matches
 
