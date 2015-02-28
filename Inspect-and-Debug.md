@@ -79,7 +79,9 @@ Putting this all together, we see that there are two signatures for fmt/41 and t
 
 ## Inspect partial matches
 
-`roy inspect 10` (this inspect function is used in conjunction with `sf -debug`. In **debug** mode `sf` reports all the raw sequence hits from the bytematcher. You can identify which PUIDs are responsible for these hits by inspecting the strike index with `roy`). 
+`roy inspect 10` (this inspect function is used in conjunction with `sf -debug`. In **debug** mode `sf` reports all the raw hits from the bytematcher. You can identify which PUIDs are responsible for these hits by inspecting the follow-up test index with `roy`). 
+
+This output will look like this:
 
 > Test tree indexes match:
 
@@ -91,6 +93,12 @@ Putting this all together, we see that there are two signatures for fmt/41 and t
 `sf` can be run in debug mode when scanning files (not directories):
 
 `sf -debug file.ext`
+
+When running in this mode, `sf` will report any hits reported by the bytematchers (the container bytematchers as well as the primary bytematcher). You can use the `roy inspect` command to determine which formats are partially matched by these hits (_but only for hits from the primary bytematcher, container hits cannot be traced in this way_).
+
+## An example
+
+An example of where `sf -debug` is useful is for the JPEG image below. This JPEG doesn't match the relevant PRONOM byte signatures.
 
 ![Debug JPEG](http://www.itforarchivists.com/img/debug.jpg)
 
