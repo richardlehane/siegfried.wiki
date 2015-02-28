@@ -1,3 +1,15 @@
+# Inspect
+
+`roy` has an `inspect` command for viewing the contents of signature files, PRONOM reports, and chasing up test sequences. Here are some examples of using this command:
+
+`roy inspect` (view contents of your default signature file)
+
+`roy inspect history.gob` (view contents of a particular signature file)
+
+`roy inspect fmt/1` (view a PRONOM XML report - use `roy harvest` before running this command)
+
+`roy inspect 10` (this inspect function is used in conjunction with `sf -debug`. In **debug** mode `sf` reports all the raw sequence hits from the bytematcher. You can identify which PUIDs are responsible for these hits by inspecting the strike index with `roy`). 
+
 # Debug mode
 
 `sf` can be run in debug mode when scanning files (not directories):
