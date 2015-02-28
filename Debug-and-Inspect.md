@@ -1,6 +1,7 @@
 # Debug mode
 
 `sf` can be run in debug mode when scanning files (not directories):
+
 `sf -debug file.ext`
 
 {STRIKE Test: [278:0], Offset: 0, Length: 3, Reverse: false, Frame: false, Final: true}
