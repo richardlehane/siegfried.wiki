@@ -95,7 +95,7 @@ When running in this mode, `sf` will report any hits reported by the bytematcher
 
 ## An example
 
-`sf -debug` has a number of different uses. It can be used to identify 'noisy' signatures (signatures that cause a lot of false positives and slow down identification for all formats). It provides a head start when following-up on format identification failures. For example, consider this JPEG below:
+`sf -debug` has a number of different uses. It can be used to identify 'noisy' signatures (signatures that cause a lot of false positives and slow down identification for all formats). I use it to debug siegfried itself. It also provides a head start when following-up on format identification failures. For example, consider this JPEG below:
 
 ![Debug JPEG](http://www.itforarchivists.com/img/debug.jpg)
 
