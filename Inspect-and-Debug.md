@@ -1,5 +1,3 @@
-# Inspect
-
 This guide describes how you can use the `roy` tool to inspect file format signatures and signature files and `sf -debug` to identify partial matches.
 
 > If you haven't already set up the `roy` tool, follow the instructions [here](https://github.com/richardlehane/siegfried/wiki/Building-a-signature-file-with-ROY)
