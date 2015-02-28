@@ -64,11 +64,11 @@ The **BOF and EOF distances** are the calculated maximum distances to which we m
 
 ## Inspect PRONOM signatures
 
-`roy inspect fmt/1` (view a PRONOM signature)
+`roy inspect PUID` (view a PRONOM signature)
 
 > You will need to have a copy of the relevant PRONOM XML report file in your reports directory for this command to work. You can use the `roy harvest` command to download all PRONOM XML reports.
 
-This command outputs siegfried's internal representation of the byte signatures for the format. For example, the output of `roy inspect fmt/41` is:
+This command outputs siegfried's internal representation of the PRONOM byte signatures for a format. For example, the output of `roy inspect fmt/41` is:
 
 > Raw JPEG Stream: 
 
@@ -76,13 +76,13 @@ This command outputs siegfried's internal representation of the byte signatures 
 
 > (F B:0 seq ffd8ffed | F P:2 seq "Photoshop 3.0\x008BIM" | WW E:0-16000 seq ffd9)
 
-To make sense of this output, we need to understand how siegfried represents file format signatures. Internally, siegfried represents signatures as _ordered lists of **frames** that encose **patterns**_. 
+In order to interpret this information, it is necessary to understand how siegfried represents file format signatures. Internally, siegfried represents signatures as _ordered lists of **frames** that encose **patterns**_. 
 
 A **pattern** is a test against which a byte stream can be matched. The simplest pattern is a sequence (the 'seq' above) and this is just a string equality test. A 'nseq' (not sequence) is the opposite. Other patterns used in PRONOM are 'r' for byte range, 'nr' for not byte range, 'c' for a choice of sub-patterns, and 'l' for an ordered list of sub-patterns.
 
 A **frame** is positional information about where a pattern must match. There are different types of frames: fixed frames ('F' in the example above) must occur at exact offsets; window frames ('WW') must occur within a range of offsets; wild frames ('W') have no offset limits; and wild-min ('WM') frames have a lower but not upper offset limit. Frames can be anchored to the beginning of the file (B:0 above means at 0 offset from the BOF), the end of the file (e.g. E:0 above), to a previous frame (e.g. P:2 above), or to a succeeding frame (these are represented by S:).
 
-Putting this all together, we see that there are two signatures for fmt/41: the first signature requires the sequence 'ffd8ff' (these are hex values - `inspect` will display bytes as printable ASCII if possible, but otherwise reverts to hex) at the very start of the file and the sequence 'ffd9' within 65536 bytes (plus the 2 bytes of the sequence's length) of the end of the file.
+Putting this all together, we see that there are two signatures for fmt/41: the first signature has the sequence 'ffd8ff' (_hex values - `inspect` will display bytes as printable ASCII if possible, but otherwise reverts to hex_) at the very start of the file and the sequence 'ffd9' within 65536 bytes (plus the 2 bytes of the sequence's length) of the end of the file.
 
 ## Inspect partial matches
 
