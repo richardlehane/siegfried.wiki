@@ -5,13 +5,19 @@ The `roy` tool has an `inspect` command for viewing the contents of signature fi
 
 Here are some examples of using this command:
 
+## Inspect signature files
+
 `roy inspect` (view contents of your default signature file)
 
 `roy inspect history.gob` (view contents of a particular signature file)
 
+## Inspect particular signatures
+
 `roy inspect fmt/1` (view a PRONOM signature)
 
 You will need to have a copy of the relevant PRONOM XML report file in your reports directory for this command to work. You can use the `roy harvest` command to download all PRONOM XML reports.
+
+## Inspect partial matches
 
 `roy inspect 10` (this inspect function is used in conjunction with `sf -debug`. In **debug** mode `sf` reports all the raw sequence hits from the bytematcher. You can identify which PUIDs are responsible for these hits by inspecting the strike index with `roy`). 
 
