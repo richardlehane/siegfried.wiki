@@ -76,7 +76,7 @@ Putting this all together, we see that there are two signatures for fmt/41: the 
 
 ## Inspect partial matches
 
-`roy inspect 10` (this inspect function is used in conjunction with `sf -debug`. In **debug** mode `sf` reports all the raw hits from the bytematcher. You can identify which PUIDs are responsible for these hits by inspecting the follow-up test index with `roy`). 
+`roy inspect 278` (this inspect function is used in conjunction with `sf -debug`. In **debug** mode `sf` reports all the raw hits from the bytematcher. You can identify which PUIDs are responsible for these hits by inspecting the follow-up test index with `roy`). 
 
 This output will look like this:
 
@@ -135,10 +135,16 @@ Strikes are hits reported either by the BOF and EOF multiple string matchers or 
 
 Strikes from the BOF matchers (multiple string or frame) have "Reverse: false", strikes from the EOF matchers have "Reverse: true".
 
-The "Final" field lets us know whether a consecutive set of strings have all matched. For example, consider a signature that has "ABC", followed by a number of random bytes, and then "DEF". Siegfried's string matching algorithm will store these two strings as a pair and will only report "DEF" hits if "ABC" has already matched. When "ABC" hits, the strike will have "Final: false". When "DEF" hits, the strike will have "Final: true" to indicate that the whole sequence has now matched. The follow-up test IDs e.g. [667:0] above, represent these sets. The first number (667) is the starting follow-up test for the sequence. The second number (0) represents that string's place in the sequence (0 is first). You calculate the follow-up test ID by adding the two numbers together. These numbers can be used with `roy inspect` to identify which actual signatures are matched by those follow-up tests.
+The "Final" value lets us know whether a consecutive set of strings have all matched. For example, consider a signature that has "ABC", followed by a number of random bytes, and then "DEF". Siegfried's string matching algorithm will store these two strings as a pair and will only report "DEF" hits if "ABC" has already matched. When "ABC" hits, the strike will have "Final: false". When "DEF" hits, the strike will have "Final: true" to indicate that the whole sequence has now matched. The follow-up test IDs e.g. [667:0] above, represent these sets. The first number (667) is the starting follow-up test for the sequence. The second number (0) represents that string's place in the sequence (0 is first). You calculate the follow-up test ID by adding the two numbers together. These numbers can be used with `roy inspect` to identify which actual signatures are matched by those follow-up tests. Follow-up tests can be 'complete', meaning that the string hit fully matches that segment of the signature, or 'incomplete' meaning that further pattern matching must be done to satisfy the segment.
 
+The Offset value provides the offset of the hit, calculated either from the beginning or end of the file. The Length is the length of the string match.
 
+Returning to our example, the very first strike 278:0 is the hit we are expecting. If we do `roy inspect 278`, fmt/41 is the result. This strike has "Final: true" so we know that it has fully matched this segment. If we view the signature however (using `roy inspect fmt/41`) we see that its first byte signature has two segments: a BOF segment (which is this strike) and an EOF segment. The last three strikes reported are for EOF segments (they have "Reverse: true) but none of these are for fmt/41. So it seems that the problem with this JPEG is that it is lacking the sequence ffd9 within an offset of 65536 from the end of the file.
+
+We can confirm this by rebuilding our signature file and trimming off all EOF segments (`roy build -noeof`). Running `sf` with this signature file correctly identifies the image.
 
 ### Mystery solved
+
+By opening the image in a hex editor and searching for ffd9, we can  
 
 http://openpreservation.org/knowledge/blogs/2012/01/26/can-we-talk-about-fmt42-fmt43-and-fmt44/
