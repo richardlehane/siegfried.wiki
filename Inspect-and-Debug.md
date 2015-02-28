@@ -18,16 +18,27 @@ Here are some examples of using this command:
 > EOF seqs: 87
 
 > BOF frames: 1
+
 > EOF frames: 0
+
 > Total Tests: 1159
+
 > Complete Tests: 891
+
 > Incomplete Tests: 693
+
 > Left Tests: 53
+
 > Right Tests: 527
+
 > Maximum Left Distance: 2032
+
 > Maximum Right Distance: 2558
+
 > Maximum BOF Distance: -1
+
 > Maximum EOF Distance: 131069
+
 
 ## Inspect particular signatures
 
