@@ -69,7 +69,7 @@ This command outputs siegfried's internal representation of the byte signatures 
 
 > (F B:0 seq ffd8ffed | F P:2 seq "Photoshop 3.0\x008BIM" | WW E:0-16000 seq ffd9)
 
-Internally, siegfried represents file format signatures as lists of frames that contain patterns. 
+To make sense of this output, we need to understand how siegfried represents file format signatures. Internally, siegfried represents signatures as _ordered lists of **frames** that encose **patterns**_. 
 
 A **pattern** is a test against which a byte stream can be matched. The simplest pattern is a sequence (the 'seq' above) and this is just an equality test. A 'nseq' (not sequence) is the opposite. Other patterns used in PRONOM are 'r' for byte range, 'nr' for not range, 'c' for a choice of sub-patterns, and 'l' for an ordered list of sub-patterns.
 
