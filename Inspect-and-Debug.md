@@ -1,9 +1,8 @@
 # Inspect
+
+This guide describes how you can use the `roy` tool to inspect file format signatures and signature files and `sf -debug` to identify partial matches.
+
 > If you haven't already set up the `roy` tool, follow the instructions [here](https://github.com/richardlehane/siegfried/wiki/Building-a-signature-file-with-ROY)
-
-The `roy` tool has an `inspect` command for viewing the contents of signature files, PRONOM reports, and chasing up partial matches. 
-
-Here are some examples of using this command:
 
 ## Inspect signature files
 
