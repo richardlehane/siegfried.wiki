@@ -12,8 +12,11 @@ Here are some examples of using this command:
 `roy inspect history.gob` (view contents of a particular signature file)
 
 > BYTE MATCHER
+
 > BOF seqs: 731
+
 > EOF seqs: 87
+
 > BOF frames: 1
 > EOF frames: 0
 > Total Tests: 1159
