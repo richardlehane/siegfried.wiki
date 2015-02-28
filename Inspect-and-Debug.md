@@ -58,7 +58,7 @@ The section describing the primary bytematcher is probably the most useful, and 
 
 `roy inspect fmt/1` (view a PRONOM signature)
 
-You will need to have a copy of the relevant PRONOM XML report file in your reports directory for this command to work. You can use the `roy harvest` command to download all PRONOM XML reports.
+> You will need to have a copy of the relevant PRONOM XML report file in your reports directory for this command to work. You can use the `roy harvest` command to download all PRONOM XML reports.
 
 The output of this command is a representation of byte signatures for the format. For example, the output of `roy inspect fmt/41` is:
 
