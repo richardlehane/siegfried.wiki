@@ -4,6 +4,8 @@
 
 `sf -debug file.ext`
 
+![Debug JPEG](http://www.itforarchivists.com/public/img/debug.jpg)
+
 {STRIKE Test: [278:0], Offset: 0, Length: 3, Reverse: false, Frame: false, Final: true}
 {STRIKE Test: [300:0], Offset: 0, Length: 4, Reverse: false, Frame: false, Final: false}
 {STRIKE Test: [302:0], Offset: 0, Length: 4, Reverse: false, Frame: false, Final: false}
