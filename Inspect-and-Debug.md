@@ -11,7 +11,7 @@ Here are some examples of using this command:
 
 `roy inspect history.gob` (view contents of a particular signature file)
 
-The output of the `inspect` command can be verbose, so dump it into a text file for analysis e.g. `roy inspect > inspect.txt`.
+> The output of the `inspect` command can be verbose, so dump it into a text file for analysis e.g. `roy inspect > inspect.txt`.
 
 In the contents of this file, you'll see the raw content of the extension matcher (just a map of file extensions to formats), the full set of priorities (the slice at the end of the output), the container matchers (including their component bytematchers) and the main bytematcher (which is where most of the PRONOM signatures reside).
 
