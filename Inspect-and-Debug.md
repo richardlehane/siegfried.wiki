@@ -146,7 +146,7 @@ If we identify the file using the `-debug` flag we get these partial matches:
 
 ### Understanding strikes
 
-Strikes are hits reported either by the BOF and EOF multiple string matchers or the BOF and EOF frame matchers. The frame matchers are a fallback for signatures that can't be found using simple string matching alone (e.g. the .tar format)... they just do linear pattern matching. Strikes from frame matchers have "Frame: true". All of the strikes above are string matches ("Frame: false").
+Strikes are hits reported either by the BOF and EOF multiple string matchers or the BOF and EOF frame matchers. The frame matchers are a fallback for signatures that can't be found using simple string matching alone (e.g. [.tar](http://apps.nationalarchives.gov.uk/PRONOM/x-fmt/265)): for these we just do sequential pattern matching. Strikes from frame matchers have "Frame: true". All of the strikes above are string matches as they have "Frame: false".
 
 The Offset value provides the offset of the hit, calculated either from the beginning or end of the file. The Length is the length of the string match.
 
