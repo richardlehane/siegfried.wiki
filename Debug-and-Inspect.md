@@ -3,7 +3,7 @@
 `sf` can be run in debug mode when scanning files (not directories):
 `sf -debug file.ext`
 
-`{STRIKE Test: [278:0], Offset: 0, Length: 3, Reverse: false, Frame: false, Final: true}
+{STRIKE Test: [278:0], Offset: 0, Length: 3, Reverse: false, Frame: false, Final: true}
 {STRIKE Test: [300:0], Offset: 0, Length: 4, Reverse: false, Frame: false, Final: false}
 {STRIKE Test: [302:0], Offset: 0, Length: 4, Reverse: false, Frame: false, Final: false}
 {STRIKE Test: [304:0], Offset: 0, Length: 4, Reverse: false, Frame: false, Final: false}
@@ -16,4 +16,4 @@
 {STRIKE Test: [1084:0], Offset: 66, Length: 3, Reverse: false, Frame: false, Final: true}
 {STRIKE Test: [491:0], Offset: 0, Length: 1, Reverse: true, Frame: false, Final: true}
 {STRIKE Test: [230:0], Offset: 0, Length: 2, Reverse: true, Frame: false, Final: true}
-{STRIKE Test: [667:0], Offset: 907, Length: 2, Reverse: true, Frame: false, Final: true}`
+{STRIKE Test: [667:0], Offset: 907, Length: 2, Reverse: true, Frame: false, Final: true}
