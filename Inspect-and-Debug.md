@@ -1,5 +1,5 @@
 # Inspect
-> If you haven't already set up the `roy` tool, you can find instructions [here](https://github.com/richardlehane/siegfried/wiki/Building-a-signature-file-with-ROY)
+> If you haven't already set up the `roy` tool, follow the instructions [here](https://github.com/richardlehane/siegfried/wiki/Building-a-signature-file-with-ROY)
 
 The `roy` tool has an `inspect` command for viewing the contents of signature files, PRONOM reports, and chasing up partial matches. 
 
