@@ -8,7 +8,7 @@ This guide describes how you can use the `roy` tool to inspect file format signa
 
 `roy inspect history.gob` (view contents of a particular signature file)
 
-> The output of the `inspect` command can be verbose, so dump it into a text file for analysis e.g. `roy inspect > inspect.txt`.
+> _Tip_: the output of the `inspect` command can be verbose, so dump it into a text file for analysis e.g. `roy inspect > inspect.txt`.
 
 When inspecting signature files, you'll see:
 
