@@ -98,9 +98,11 @@ When running in this mode, `sf` will report any hits reported by the bytematcher
 
 ## An example
 
-An example of where `sf -debug` is useful is for the JPEG image below. This JPEG doesn't match the relevant PRONOM byte signatures.
+`sf -debug` has a number of different uses. It can be used to identify 'noisy' signatures (signatures that cause a lot of false positives and slow down identification for all formats). It provides a head start when following-up on format identification failures. For example, consider this JPEG below:
 
 ![Debug JPEG](http://www.itforarchivists.com/img/debug.jpg)
+
+PRONOM's JPEG signatures currently don't match this image. What is going wrong? Let's find out!
 
 > {STRIKE Test: [278:0], Offset: 0, Length: 3, Reverse: false, Frame: false, Final: true}
 
