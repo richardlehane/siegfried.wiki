@@ -1,7 +1,9 @@
 # Inspect
 > If you haven't already set up the `roy` tool, you can find instructions [here](https://github.com/richardlehane/siegfried/wiki/Building-a-signature-file-with-ROY)
 
-`roy` has an `inspect` command for viewing the contents of signature files, PRONOM reports, and chasing up test sequences. Here are some examples of using this command:
+The `roy` tool has an `inspect` command for viewing the contents of signature files, PRONOM reports, and chasing up test sequences. 
+
+Here are some examples of using this command:
 
 `roy inspect` (view contents of your default signature file)
 
