@@ -24,6 +24,8 @@ In order to start identifying files, you will need to install a signature file. 
 
 ## On OSX and Linux
 
+The simplest way to install on OSX and Linux (ubuntu), is to use the [brew](http://brew.sh/) or ubuntu packages.
+
 For OS X:
 
     brew install mistydemeo/digipres/siegfried
@@ -36,9 +38,13 @@ For Ubuntu:
 
 ## Installing from source
 
-### With go installed: 
+To install from source, first download the [golang tool chain](https://golang.org/dl/) for your system.
+
+Downloading and building `sf` and `roy` is then simply:
 
     go get github.com/richardlehane/siegfried/cmd/sf
+    go get github.com/richardlehane/siegfried/cmd/roy
 
-    sf -update
+
+
 
