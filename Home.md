@@ -2,11 +2,9 @@
 
 > These short guides well help you get siegfried up and running and make the most of its features.
 
-### Getting started - setup
+### Getting started
 
-### Basics of file format identification
-
-### Working with siegfried output
+### Identifying file formats
 
 ### [Using the siegfried server](https://github.com/richardlehane/siegfried/wiki/Using-the-siegfried-server)
 
