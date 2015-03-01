@@ -8,3 +8,11 @@ If you are on a Windows system (32-bit or 64-bit), the easiest way to install si
 2. copy the executable files into a location in your system's path. 
 
 E.g. create a `c:\utils` folder and copy the executable files (sf.exe and roy.exe) there. Follow this [guide](http://www.computerhope.com/issues/ch000549.htm) to add `c:\utils` to your system's path.
+
+You should now be able to run `sf` from the [command prompt](http://windows.microsoft.com/en-au/windows-vista/open-a-command-prompt-window).
+
+### Installing the latest signature file
+
+In order to start identifying files, you will need to install a signature file. `sf` has an update service to manage this. Type `sf -update` at the command prompt and `sf` will download the latest signature file to a "siegfried" folder in your user directory (e.g. `c:\Users\richardl\siegfried`)
+
+> _Troubleshooting:_ If you are having trouble downloading the signature file (e.g. because of a corporate proxy or system security settings), you can manually install the latest signature.
