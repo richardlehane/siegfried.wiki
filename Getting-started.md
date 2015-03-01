@@ -22,4 +22,23 @@ In order to start identifying files, you will need to install a signature file. 
 
 ***
 
-# OSX and Linux
+## On OSX and Linux
+
+For OS X:
+
+    brew install mistydemeo/digipres/siegfried
+
+For Ubuntu:
+
+    sudo add-apt-repository ppa:archivematica/externals-dev
+    sudo apt-get update
+    sudo apt-get install siegfried
+
+## Installing from source
+
+### With go installed: 
+
+    go get github.com/richardlehane/siegfried/cmd/sf
+
+    sf -update
+
