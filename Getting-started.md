@@ -38,13 +38,13 @@ For Ubuntu:
 
 ## Installing from source
 
-To install from source, first download the [golang tool chain](https://golang.org/dl/) for your system.
+To install from source, first download and install [golang](https://golang.org/dl/).
 
 Downloading and building `sf` and `roy` is then simply:
 
     go get github.com/richardlehane/siegfried/cmd/sf
     go get github.com/richardlehane/siegfried/cmd/roy
 
-
+Copy your fresh binaries into a suitable path (somewhere in your PATH) and run `sf -update` to download the latest signatures (following the troubleshooting advice for Windows users if you run into any trouble).
 
 
