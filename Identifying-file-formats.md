@@ -36,3 +36,7 @@ I gave my_results a .yaml extension because the default output format is [YAML](
 
     sf -csv DIR > my_results.csv
     sf -json DIR > my_results.json
+
+## Interpreting the output
+
+![Siegfried output example](http://www.itforarchivists.com/img/output.tiff)
