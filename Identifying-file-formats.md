@@ -23,3 +23,7 @@ By default, siegfried will descend down into all the subdirectories of that dire
 And that's all there is to it. If you forget a command or option, use `sf -help` for a list of options.
 
 # Working with siegfried output
+
+## Saving output to files
+
+    sf DIR > my_results.yaml
