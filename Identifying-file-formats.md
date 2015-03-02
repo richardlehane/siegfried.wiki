@@ -1,6 +1,6 @@
 # Scanning commands
 
-> Siegfried is a command line tool. If you aren't an expert at using the command prompt, don't worry... there are some good guides to get you started: [Windows](http://www.cs.princeton.edu/courses/archive/spr05/cos126/cmd-prompt.html), [OSX](http://blog.teamtreehouse.com/introduction-to-the-mac-os-x-command-line) or [Linux](http://linuxcommand.org/)
+> Siegfried is a command line tool. If you aren't a frequent user of command prompts, it may be helpful to start by reading one of these guides: [Windows](http://www.cs.princeton.edu/courses/archive/spr05/cos126/cmd-prompt.html), [OSX](http://blog.teamtreehouse.com/introduction-to-the-mac-os-x-command-line) or [Linux](http://linuxcommand.org/)
 
 ## Scanning files
 
