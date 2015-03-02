@@ -9,3 +9,13 @@ Scanning a file with siegfried just involves navigating to the right directory (
     sf file.ext
 
 ## Scanning directories
+
+You can scan the whole contents of directories by simply providing a directory rather than a file as the first argument:
+
+    sf DIR
+
+By default, siegfried will descend down into all the subdirectories of that directory. You may not want this (especially if it is a large directory) and can provide a `-nr` flag (for "no recurse") like so:
+
+    sf -nr DIR
+
+> _Tip:_ Because `sf` is run from the command line, you can use the standard `ctrl-C` key combination to kill the command if you accidentally start descending down a really big directory tree. This will work on all platforms.
