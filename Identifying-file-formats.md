@@ -21,3 +21,5 @@ By default, siegfried will descend down into all the subdirectories of that dire
 > _Tip:_ Because `sf` is run from the command line, you can use the standard `ctrl-C` key combination to kill the command if you accidentally start descending down a really big directory tree. This will work on all platforms.
 
 And that's all there is to it. If you forget a command or option, use `sf -help` for a list of options.
+
+# Working with siegfried output
