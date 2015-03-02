@@ -39,4 +39,4 @@ I gave my_results a .yaml extension because the default output format is [YAML](
 
 ## Interpreting the output
 
-![Siegfried output example](http://www.itforarchivists.com/img/output.tiff)
+![Siegfried output example](http://www.itforarchivists.com/img/output.png)
