@@ -26,4 +26,6 @@ And that's all there is to it. If you forget a command or option, use `sf -help`
 
 ## Saving output to files
 
+Siegfried's output has been designed to print nicely in terminals but oftentimes you'll want to keep the scan results. To do this, simply **redirect** (`>`) the output to a results file:
+
     sf DIR > my_results.yaml
