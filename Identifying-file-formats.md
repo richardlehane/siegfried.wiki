@@ -4,7 +4,7 @@
 
 ## Scanning files
 
-
+Scanning a file with siegfried just involves navigating to the right directory (using the `cd` command) and running:
 
     sf file.ext
 
