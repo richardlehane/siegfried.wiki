@@ -29,3 +29,10 @@ And that's all there is to it. If you forget a command or option, use `sf -help`
 Siegfried's output has been designed to print nicely in terminals but oftentimes you'll want to keep the scan results. To do this, simply **redirect** (`>`) the output to a results file:
 
     sf DIR > my_results.yaml
+
+### CSV and JSON
+
+I gave my_results a _.yaml_ extension because the default output format is [YAML](http://yaml.org/). You can switch the output to CSV or JSON:
+
+    sf -csv DIR > my_results.csv
+    sf -json DIR > my_results.json.
