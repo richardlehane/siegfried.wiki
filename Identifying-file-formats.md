@@ -32,7 +32,7 @@ Siegfried's output has been designed to print nicely in terminals but oftentimes
 
 ### CSV and JSON
 
-I gave my_results a _.yaml_ extension because the default output format is [YAML](http://yaml.org/). You can switch the output to CSV or JSON:
+I gave my_results a .yaml extension because the default output format is [YAML](http://yaml.org/). You can switch the output to CSV or JSON with the following flags:
 
     sf -csv DIR > my_results.csv
-    sf -json DIR > my_results.json.
+    sf -json DIR > my_results.json
