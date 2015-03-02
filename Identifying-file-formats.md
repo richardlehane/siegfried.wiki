@@ -26,8 +26,8 @@ That's really the guts of it. If you can master the commands above, you've maste
 
 There are a few other useful commands:
 
-    sf -help     // useful if you can't access this wiki!
-    sf -version  // does what you would expect :)
-    sf -sig custom.gob file.ext // set a custom signature file to be used during the scan
-    sf -home c:\CustomHome -sig custom.gob file.ext // you can also set a custom home location, for your custom signature file
+    sf -help                   
+    sf -version           
+    sf -sig custom.gob file.ext // scan with a custom signature file
+    sf -home c:\CustomHome -sig custom.gob file.ext
 
