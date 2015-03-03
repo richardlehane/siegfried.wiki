@@ -10,11 +10,11 @@ Scanning a file with siegfried just involves navigating to the right directory (
 
 ## Scanning directories
 
-You can scan the whole contents of directories by simply providing a directory rather than a file as the first argument:
+You can scan the whole contents of directories by providing a directory rather than a file as the first argument:
 
     sf DIR
 
-By default, siegfried will descend down into all the subdirectories of that directory. You may not want this (especially if it is a large directory) and can provide a `-nr` flag (for "no recurse") like so:
+By default, siegfried will descend down into all the subdirectories of that directory. You may not want this (especially if it is a large directory) and can prevent it with a `-nr` flag (for "no recurse") like so:
 
     sf -nr DIR
 
@@ -32,7 +32,7 @@ Siegfried's output has been designed to print nicely in terminals but oftentimes
 
 ### CSV and JSON
 
-I gave my_results a .yaml extension because the default output format is [YAML](http://yaml.org/). You can switch the output to CSV or JSON with the following flags:
+I gave my_results a .yaml extension because the default output format is [YAML](http://yaml.org/). You can switch the output to CSV or JSON with the `-csv` and `-json` flags:
 
     sf -csv DIR > my_results.csv
     sf -json DIR > my_results.json
@@ -43,7 +43,9 @@ I gave my_results a .yaml extension because the default output format is [YAML](
 
 ### Technical provenance fields
 
-The first block of information in siegfried output gives technical provenance for the scan. This includes: version information, when the scan happened...
+The first block of information in siegfried output gives a technical provenance for the scan. 
+
+This includes information about siegfried (version number), about the date and time of the scan, about the signature file (name and date created), and about the identifiers within that signature file. The default signature file (pronom.gob) just has one identifier named "pronom".
 
 ### File fields
 
