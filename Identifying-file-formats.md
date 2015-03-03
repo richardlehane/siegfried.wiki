@@ -40,3 +40,11 @@ I gave my_results a .yaml extension because the default output format is [YAML](
 ## Interpreting the output
 
 ![Siegfried output example](http://www.itforarchivists.com/img/output.png)
+
+### Technical provenance fields
+
+The first block of information in siegfried output gives technical provenance for the scan. This includes: version information, when the scan happened...
+
+### File fields
+
+### Identification fields
