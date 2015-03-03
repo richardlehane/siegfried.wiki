@@ -45,7 +45,7 @@ I gave my_results a .yaml extension because the default output format is [YAML](
 
 The first block of information in siegfried output gives a technical provenance for the scan. 
 
-This includes information about siegfried (version number), about the date and time of the scan, about the signature file (name and date created), and about the identifiers within that signature file. The default signature file (pronom.gob) just has one identifier named "pronom".
+This includes information about siegfried (version number), about the date and time of the scan, about the signature file (name and date created), and about the identifiers within that signature file. The default signature file (pronom.gob) includes a single identifier named "pronom". In the "details" field for an identifier you'll see the versions of DROID signature files used to create the identifier as well as any modifications made to it (e.g. limited BOF, extensions etc.). No modifications are made to the default signature file's PRONOM identifier.
 
 ### File fields
 
