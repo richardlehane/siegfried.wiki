@@ -43,7 +43,7 @@ I gave my_results a .yaml extension because the default output format is [YAML](
 
 ### Technical provenance fields
 
-> _Note:_ JSON and CSV outputs have identical fields to the YAML output, except that the CSV output omits the technical provenance block.
+> _Note:_ the JSON and CSV outputs have identical fields to the YAML output, except that the CSV output omits the technical provenance block.
 
 The first block of information in siegfried output gives a technical provenance for the scan. 
 
