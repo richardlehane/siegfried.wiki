@@ -51,4 +51,4 @@ Downloading and building `sf` and `roy` is then simply:
 
 Copy your fresh binaries into a suitable path (somewhere in your PATH) and then install the latest signature file using `sf -update` (full instructions same as for Windows users above).
 
-
+[Next: Identifying file formats](https://github.com/richardlehane/siegfried/wiki/Identifying-file-formats)
