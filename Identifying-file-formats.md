@@ -66,3 +66,5 @@ For example:
     'extension match; container name CompObj with byte match at 77, 20; name WordDocument with name only' 
 
 This basis value tells us that file in question matched on extension and triggered a container match, due to the sub-files "CompObj" and "WordDocument", with a byte match for the "CompObj" stream.
+
+The warning field reports any warnings reported by the identifiers during matching. _These aren't strictly errors but still warrant further investigation._ A common warning is for "UNKNOWN" files. The warning text for "UNKNOWN" files will list any potential matches based on extension that the byte matcher has excluded.
