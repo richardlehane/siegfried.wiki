@@ -55,4 +55,4 @@ This includes the file's name, size (in bytes), and any errors siegfried encount
 
 ### Identification fields
 
-The third block of information in siegfried output is a list of matches reported by the identifiers within the signature file. All identifiers will return at least one match (which may have the special value "UNKNOWN") and may report multiple matches (if there are multiple matches returned that have equal weighting).
+The third block of information in siegfried output is a list of matches reported by the identifiers within the signature file. All identifiers will return at least one match (which may have the special value "UNKNOWN" in the puid field) and may report multiple matches (if there are multiple matches returned that have equal weighting).
