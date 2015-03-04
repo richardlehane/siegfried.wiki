@@ -64,3 +64,5 @@ The basis field gives a technical justification for why the format has matched. 
 For example:
 
     'extension match; container name CompObj with byte match at 77, 20; name WordDocument with name only' 
+
+This basis value tells us that file in question matched on extension and triggered a container match, due to the sub-files "CompObj" and "WordDocument", with a byte match for the "CompObj" stream.
