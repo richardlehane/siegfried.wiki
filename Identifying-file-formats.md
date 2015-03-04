@@ -49,4 +49,8 @@ This includes information about siegfried (version number), about the date and t
 
 ### File fields
 
+The second block of information in siegfried ouput describes the file being scanned.
+
+This includes the file's name, size (in bytes), and any errors siegfried encountered in attempting to read the file. _Treat any errors reported here as red flags warranting further investigation_. File errors may prevent matching occurring altogether or they may only affect certain matching processes. For example, a badly structured zip or Microsoft Compound file will prevent prevent container matching but the byte matcher will still report its results. 
+
 ### Identification fields
