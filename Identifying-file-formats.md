@@ -54,3 +54,5 @@ The second block of information in siegfried ouput describes the file being scan
 This includes the file's name, size (in bytes), and any errors siegfried encountered in attempting to read the file. _Treat any errors reported here as red flags warranting further investigation_. File errors may prevent matching occurring altogether or they may only affect certain matching processes. For example, a badly structured zip or Microsoft Compound file will prevent prevent container matching and generate a file error but the byte matcher will still report its results. 
 
 ### Identification fields
+
+The third block of information in siegfried output is a list of matches reported by the identifiers within the signature file. All identifiers will return at least one match (which may have the special value "UNKNOWN") and may report multiple matches (if there are multiple matches returned that have equal weighting).
