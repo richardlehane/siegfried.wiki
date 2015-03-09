@@ -59,7 +59,12 @@ This includes the file's name, size (in bytes), and any errors siegfried encount
 
 The third block of information in siegfried output is a list of matches reported by the identifiers within the signature file. All identifiers will return at least one match (which may have the special value "UNKNOWN") and may report multiple matches (if there are multiple matches returned that have equal weighting).
 
-For each match you will see, the name of the identifier returning the match (just "pronom" if you are using the default signature file); the puid (a unique [PRONOM](http://apps.nationalarchives.gov.uk/pronom) identifier or the special value "UNKNOWN"); the format's name, version and MIME type; the basis; and any warnings.
+For each match you will see:
+*  the name of the identifier returning the match (just "pronom" if you are using the default signature file)
+*  the puid (a unique [PRONOM](http://apps.nationalarchives.gov.uk/pronom) identifier or the special value "UNKNOWN")
+* the format's name, version and MIME type
+* the basis for the match
+* and any warnings.
 
 The basis field gives a technical justification for why the format has matched. This includes the names of the matchers (extension, container and byte matchers) that have triggered the result. If it is a byte matcher result, you will also see comma separated pairs that describe the offsets and lengths of matching segments (signatures may have one or more segments that must be satisfied). If it is a container matcher, you will see the names of matching sub-files as well as the output of any byte matchers that are applied to those sub-files. 
 
