@@ -110,7 +110,7 @@ When running in this mode, `sf` will report any hits reported by the byte matche
 
 ![Debug JPEG](http://www.itforarchivists.com/img/debug.jpg)
 
-PRONOM's JPEG signatures currently don't match this image. `sf` gives [this result](https://gist.github.com/a121a59d7b1020ddb8dc.git), marking the file as unknown but suggesting possibilities of fmt/42, fmt/43, fmt/44, fmt/41, fmt/112, x-fmt/390, x-fmt/391, x-fmt/398, or fmt/645, based on the extension.
+PRONOM's JPEG signatures currently don't match this image. `sf` gives [this result](https://gist.github.com/a121a59d7b1020ddb8dc), marking the file as unknown but suggesting possibilities of fmt/42, fmt/43, fmt/44, fmt/41, fmt/112, x-fmt/390, x-fmt/391, x-fmt/398, or fmt/645, based on the extension.
 
 So what is going wrong?
 
