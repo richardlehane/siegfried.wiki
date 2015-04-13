@@ -78,7 +78,7 @@ This command outputs siegfried's internal representation of the PRONOM byte sign
 
 In order to interpret this information, it is necessary to understand how siegfried represents file format signatures. Internally, siegfried represents signatures as _ordered lists of **frames** that encose **patterns**_. 
 
-A **pattern** is a test against which a byte stream can be matched. The simplest pattern is a sequence (the 'seq' above) and this is just a string equality test. A 'nseq' (not sequence) is the opposite. Other patterns used in PRONOM are 'r' for byte range, 'nr' for not byte range, 'c' for a choice of sub-patterns, and 'l' for an ordered list of sub-patterns.
+A **pattern** is a test against which a byte stream can be matched. The simplest pattern is a sequence (the 'seq' above) and this is just a string equality test. Other patterns used in PRONOM are 'r' for byte range, 'not' for the inversion of a pattern, 'c' for a choice of patterns, and 'l' for an ordered list of patterns.
 
 A **frame** is positional information about where a pattern must match. There are different types of frames: fixed frames ('F' in the example above) must occur at exact offsets; window frames ('WW') must occur within a range of offsets; wild frames ('W') have no offset limits; and wild-min ('WM') frames have a lower but not upper offset limit. Frames can be anchored to the beginning of the file (B:0 above means at 0 offset from the BOF), the end of the file (e.g. E:0 above), to a previous frame (e.g. P:2 above), or to a succeeding frame (these are represented by S:).
 
