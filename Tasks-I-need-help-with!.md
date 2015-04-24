@@ -8,5 +8,11 @@ or
 
 `roy -exclude @pdfa,@pdfx,@pdfe`
 
-This feature is quite simple - it just looks at any json files in a "sets" directory for definitions of format sets. Any formats with the '@' prefix are expanded to the contents of those sets.
+This feature is quite simple: it just looks at any json files in a "sets" directory for definitions of format sets. Any formats with the '@' prefix are expanded to the contents of those sets. Here is [an example of a sets file for pdf](https://github.com/richardlehane/siegfried/blob/master/cmd/roy/data/sets/pdf.json).
+
+## Where you can help
+
+You've probably guessed by now but defining these sets is a bit tedious! I'd love to be able to have commands like `roy -limit @media` but this, for example, means trawling through PRONOM and identifying and categorising all the audio-visual formats. So, if you've got a bit of spare time and can categorise a corner of PRONOM into a sets file... I'd really appreciate it!
+
+
 
