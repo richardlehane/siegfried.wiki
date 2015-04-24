@@ -8,7 +8,7 @@ or
 
 `roy -exclude @pdfa,@pdfx,@pdfe`
 
-This feature is quite simple: it just looks at any json files in a "sets" directory for definitions of format sets. Any formats with the '@' prefix are expanded to the contents of those sets. Here is [an example of a sets file for pdf](https://github.com/richardlehane/siegfried/blob/master/cmd/roy/data/sets/pdf.json).
+This feature is quite simple: it just looks at any json files in a "sets" directory for definitions of format sets. Any formats with the '@' prefix are expanded to the contents of those sets. Here is [an example of a sets file for pdf](https://github.com/richardlehane/siegfried/blob/master/cmd/roy/data/sets/pdf.json). The design is recursive: you can include sets within larger sets. You can also refer to sets across set files (so could create a separate 'office.json' file that has references to the pdf sets).
 
 ## Where you can help
 
