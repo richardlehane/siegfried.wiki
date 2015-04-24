@@ -20,6 +20,8 @@
 
 ### [Contributing to siegfried](https://github.com/richardlehane/siegfried/wiki/Contributing-to-siegfried)
 
+## [Cool Tasks... things I'd like help with](https://github.com/richardlehane/siegfried/wiki/Cool-Tasks)
+
 ### [Siegfried byte signature format](https://github.com/richardlehane/siegfried/wiki/Siegfried-byte-signature-format)
 
 ### [Release process for PRONOM updates](https://github.com/richardlehane/siegfried/wiki/Release-process-for-PRONOM-updates)
