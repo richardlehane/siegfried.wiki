@@ -27,6 +27,20 @@ In normal usage, the DROID file is only used as a list of all current puids. The
 
 You can, if you prefer, build a signature file without reports and using only the DROID file. To do this, use the flag `-noreports`.
 
+#### Format sets (optional step)
+
+One of the v1.1 features is format sets. This is a convenience mechanism to support signature customisation with `roy`. The `-limit` and `-exclude` flags take comma-separated lists of puids to limit a signature to a selection of puids or to exclude a selection of puids. The sets feature makes these flags a bit more functional by allowing commands like:
+
+`roy -limit @pdf`
+
+or
+
+`roy -exclude @pdfa,@pdfx,@pdfe`
+
+This feature works like a macro: it looks at any json files in a **sets** directory (within your siegfried "home" directory) for definitions of format sets. Any formats with the '@' prefix are expanded to the contents of those sets. Here is [an example of a sets file for pdf](https://github.com/richardlehane/siegfried/blob/master/cmd/roy/data/sets/pdf.json). This expansion is recursive: you can include sets within larger sets. You can also refer to sets across set files (so could create a separate 'office.json' file that has references to the pdf sets).
+
+To use this feature, you'll need to create that **sets** directory and add your own format sets there. You can also copy sets files from the [siegfried repository]([https://github.com/richardlehane/siegfried/blob/master/cmd/roy/data/sets) and use those (currently only for PDF - [contributions welcome](https://github.com/richardlehane/siegfried/wiki/Cool-tasks)).
+
 #### Setup... in three steps
 
 So, to recap, if you want to build your own signature file you need to:
@@ -34,6 +48,7 @@ So, to recap, if you want to build your own signature file you need to:
 1. identify where your **home directory** is located (or select a custom one with the `-home` flag)
 2. copy DROID and container files from the TNA's website into that home directory
 3. invoke the `roy harvest` command to download PRONOM reports
+4. (optional) create a **sets** directory and create/copy format sets there.
 
 ## Build
 
@@ -66,6 +81,18 @@ Here is a selection of the flags you can apply:
 `roy build -container container-signature-2010.xml` (specify a container signature file)
 
 `roy build -nopriority` (build an identifier with no priority rules - this will slow things down but can be useful for debugging e.g. alongside `sf -debug FILE`)
+
+# Format Sets
+
+The `-limit` and `-exclude` flags take comma-separated lists of puids to limit a signature to a selection of puids or to exclude a selection of puids. The sets feature makes these flags a bit more functional by allowing commands like:
+
+`roy -limit @pdf`
+
+or
+
+`roy -exclude @pdfa,@pdfx,@pdfe`
+
+This feature works like a macro: it looks at any json files in a "sets" directory (within your siegfried "home" directory) for definitions of format sets. Any formats with the '@' prefix are expanded to the contents of those sets. Here is [an example of a sets file for pdf](https://github.com/richardlehane/siegfried/blob/master/cmd/roy/data/sets/pdf.json). This expansion is recursive: you can include sets within larger sets. You can also refer to sets across set files (so could create a separate 'office.json' file that has references to the pdf sets).
 
 ## Naming your signature file and your identifier
 
