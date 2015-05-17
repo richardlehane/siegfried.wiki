@@ -1,6 +1,6 @@
 # Format Sets
 
-One of the v1.1 features will be format sets. This is a convenience mechanism to support signature customisation with `roy`. You can currently use roy's `-limit` and `-exclude` flags with comma-separated lists of puids to limit your signature to a selection of puids or exclude a selection of puids. The new sets feature will make these flags a bit more functional by allowing commands like:
+One of the v1.1 features is format sets. This is a convenience mechanism to support signature customisation with `roy`. The `-limit` and `-exclude` flags take comma-separated lists of puids to limit a signature to a selection of puids or to exclude a selection of puids. The sets feature makes these flags a bit more functional by allowing commands like:
 
 `roy -limit @pdf`
 
@@ -8,7 +8,7 @@ or
 
 `roy -exclude @pdfa,@pdfx,@pdfe`
 
-This feature is quite simple: it just looks at any json files in a "sets" directory for definitions of format sets. Any formats with the '@' prefix are expanded to the contents of those sets. Here is [an example of a sets file for pdf](https://github.com/richardlehane/siegfried/blob/master/cmd/roy/data/sets/pdf.json). The design is recursive: you can include sets within larger sets. You can also refer to sets across set files (so could create a separate 'office.json' file that has references to the pdf sets).
+This feature works like a macro: it looks at any json files in a "sets" directory (within your siegfried "home" directory) for definitions of format sets. Any formats with the '@' prefix are expanded to the contents of those sets. Here is [an example of a sets file for pdf](https://github.com/richardlehane/siegfried/blob/master/cmd/roy/data/sets/pdf.json). This expansion is recursive: you can include sets within larger sets. You can also refer to sets across set files (so could create a separate 'office.json' file that has references to the pdf sets).
 
 ## Where you can help
 
