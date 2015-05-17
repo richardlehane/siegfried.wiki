@@ -1,8 +1,8 @@
 # Siegfried signature files
 
-When `sf` runs, it will default to a standard signature file (usually `pronom.gob`). You can choose a custom signature file with this command:
+When `sf` runs, it will default to a standard signature file (usually `pronom.sig`). You can choose a custom signature file with this command:
 
-`sf -sig custom.gob FILE`
+`sf -sig custom.sig FILE`
 
 This guide describes how you can use the `roy` tool to build custom signature files.
 ## Getting started
@@ -37,7 +37,7 @@ So, to recap, if you want to build your own signature file you need to:
 
 ## Build
 
-Once you've done all that, simply invoking `roy build` is enough to create a new signature file. This will build a **pronom.gob** file identical to the signature file distributed by the siegfried update service (`sf -update`).
+Once you've done all that, simply invoking `roy build` is enough to create a new signature file. This will build a **pronom.sig** file identical to the signature file distributed by the siegfried update service (`sf -update`).
 
 ## Customisable
 
@@ -69,13 +69,13 @@ Here is a selection of the flags you can apply:
 
 ## Naming your signature file and your identifier
 
-All of the commands above will work but they will override your default **pronom.gob** file. Since any of these constraints will alter the PRONOM signatures, it is best practice to use a different signature name and a different identifier name.
+All of the commands above will work but they will override your default **pronom.sig** file. Since any of these constraints will alter the PRONOM signatures, it is best practice to use a different signature name and a different identifier name.
 
 For example:
 
-`roy build -name speedy -bof 131072 speedy.gob`
+`roy build -name speedy -bof 131072 speedy.sig`
 
-The last part **speedy.gob** is the signature name and the `-name` flag names the identifier.
+The last part **speedy.sig** is the signature name and the `-name` flag names the identifier.
 
 ## One signature file, multiple identifiers
 
@@ -87,9 +87,9 @@ To create a signature file with multiple identifiers you first use `roy build` t
 
 For example:
 
-`roy build -name latest -nocontainer history.gob` (build a signature file with the latest version of DROID but without containers)
+`roy build -name latest -nocontainer history.sig` (build a signature file with the latest version of DROID but without containers)
 
-`roy add -name "version 10" -droid DroidSignatureFile_Version10.xml -noreports -nocontainer history.gob` (add an additional identifier with an older signature file. Use `-noreports` if you don't have old PRONOM XML reports lying around.)
+`roy add -name "version 10" -droid DroidSignatureFile_Version10.xml -noreports -nocontainer history.sig` (add an additional identifier with an older signature file. Use `-noreports` if you don't have old PRONOM XML reports lying around.)
 
 ## Inspecting your handiwork
 
