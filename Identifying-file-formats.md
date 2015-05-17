@@ -27,6 +27,12 @@ By default, siegfried does not scan within archive formats. To scan within the c
     sf -z file.ext
     sf -z DIR
 
+## Piping a list of files for scanning
+
+If you give `-` instead of a file or directory argument, `sf` will read a list of files from stdin. This allows you to do things like:
+
+    find */*.doc | sf -
+
 ## Help
 
 If you forget a command or option, use `sf -help` for a list of options.
