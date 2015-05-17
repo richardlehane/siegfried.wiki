@@ -27,7 +27,9 @@ By default, siegfried does not scan within archive formats. To scan within the c
     sf -z file.ext
     sf -z DIR
 
-And that's basically all there is to it! If you forget a command or option, use `sf -help` for a list of options.
+## Help
+
+If you forget a command or option, use `sf -help` for a list of options.
 
 # Working with siegfried output
 
