@@ -15,7 +15,7 @@ You should now be able to run `sf` from the [command prompt](http://windows.micr
 
 In order to start identifying files, you will need to install a signature file. `sf` has an update service to manage this. Type `sf -update` at the command prompt and `sf` will download the latest signature file to a "siegfried" folder in your user directory (e.g. `c:\Users\richardl\siegfried`)
 
-> _Troubleshooting:_ If you are having trouble downloading the signature file (e.g. because of a corporate proxy or system security settings), you can manually install the latest signature by downloading [this file](http://www.itforarchivists.com/siegfried/latest), renaming it "pronom.gob", and copying it into a "siegfried" folder in your user directory. If you need to change your home directory, you can do so and can use any alternate directory, but will need to include `sf -home ALTERNATE_HOME_DIR` for every `sf` command you run.
+> _Troubleshooting:_ If you are having trouble downloading the signature file (e.g. because of a corporate proxy or system security settings), you can manually install the latest signature by downloading [this file](http://www.itforarchivists.com/siegfried/latest), renaming it "pronom.sig", and copying it into a "siegfried" folder in your user directory. If you need to change your home directory, you can do so and can use any alternate directory, but will need to include `sf -home ALTERNATE_HOME_DIR` for every `sf` command you run.
 
 **Congratulations, you are all set up and can start [identifying files](https://github.com/richardlehane/siegfried/wiki/Identifying-file-formats)!**
 
