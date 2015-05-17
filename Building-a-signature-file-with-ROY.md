@@ -82,18 +82,6 @@ Here is a selection of the flags you can apply:
 
 `roy build -nopriority` (build an identifier with no priority rules - this will slow things down but can be useful for debugging e.g. alongside `sf -debug FILE`)
 
-# Format Sets
-
-The `-limit` and `-exclude` flags take comma-separated lists of puids to limit a signature to a selection of puids or to exclude a selection of puids. The sets feature makes these flags a bit more functional by allowing commands like:
-
-`roy -limit @pdf`
-
-or
-
-`roy -exclude @pdfa,@pdfx,@pdfe`
-
-This feature works like a macro: it looks at any json files in a "sets" directory (within your siegfried "home" directory) for definitions of format sets. Any formats with the '@' prefix are expanded to the contents of those sets. Here is [an example of a sets file for pdf](https://github.com/richardlehane/siegfried/blob/master/cmd/roy/data/sets/pdf.json). This expansion is recursive: you can include sets within larger sets. You can also refer to sets across set files (so could create a separate 'office.json' file that has references to the pdf sets).
-
 ## Naming your signature file and your identifier
 
 All of the commands above will work but they will override your default **pronom.sig** file. Since any of these constraints will alter the PRONOM signatures, it is best practice to use a different signature name and a different identifier name.
