@@ -1,3 +1,17 @@
+### Version 1.1.0 (17/5/2015)
+- scan within archive formats (zip, tar, gzip) with -z flag
+- format sets (e.g. roy build -exclude @pdfa)
+- leaner, faster signature format
+- support bitmask patterns
+- mirror bof patterns as eof patterns where both roy -bof and -eof limits set
+- bugfix: ([mscfb](https://github.com/richardlehane/mscfb/commit/22552265cefc80b400ff64156155f53a5d5751e6)) reported by [Pascal Aantz](https://github.com/richardlehane/siegfried/issues/32)
+- bufix: race condition in scorer (affected tip golang)
+
+### Version 1.0.0 (22/3/2015)
+- [user documentation](http://github.com/richardlehane/siegfried/wiki)
+- bugfixes (mscfb, match/wac and sf)
+- QA using [comparator](http://github.com/richardlehane/comparator)
+
 ### Version 0.8.2 (22/2/2015)
 - json output
 - server mode
