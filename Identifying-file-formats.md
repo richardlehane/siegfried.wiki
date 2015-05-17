@@ -20,7 +20,14 @@ By default, siegfried will descend down into all the subdirectories of that dire
 
 > _Tip:_ Because `sf` is run from the command line, you can use the standard `ctrl-C` key combination to kill the command if you accidentally start descending down a really big directory tree.
 
-And that's all there is to it! If you forget a command or option, use `sf -help` for a list of options.
+## Scanning archive formats (zip, tar, gzip)
+
+By default, siegfried does not scan within archive formats. To scan within the contents of zip, tar or gzip files use the '-z' flag:
+
+    sf -z file.ext
+    sf -z DIR
+
+And that's basically all there is to it! If you forget a command or option, use `sf -help` for a list of options.
 
 # Working with siegfried output
 
