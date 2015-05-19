@@ -31,8 +31,8 @@ By default, siegfried does not scan within archive formats. To scan within the c
 
 If you give `-` instead of a file or directory argument, `sf` will read a list of files from stdin. This allows you to do things like:
 
-    find */*.doc | sf -
-
+    find */*.doc | sf -     [on Mac or Linux]
+    dir /b /s *.doc | sf -  [on Win]
 ## Help
 
 If you forget a command or option, use `sf -help` for a list of options.
