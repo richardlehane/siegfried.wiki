@@ -5,7 +5,7 @@
 - support bitmask patterns
 - mirror bof patterns as eof patterns where both roy -bof and -eof limits set
 - bugfix: ([mscfb](https://github.com/richardlehane/mscfb/commit/22552265cefc80b400ff64156155f53a5d5751e6)) reported by [Pascal Aantz](https://github.com/richardlehane/siegfried/issues/32)
-- bufix: race condition in scorer (affected tip golang)
+- bugfix: race condition in scorer (affected tip golang)
 
 ### Version 1.0.0 (22/3/2015)
 - [user documentation](http://github.com/richardlehane/siegfried/wiki)
