@@ -1,0 +1,21 @@
+On a digital ocean debian wheezy droplet:
+
+# install debhelper, dh-golang, and relevant archivematica go pkgs
+sudo apt-get install python-software-properties
+sudo add-apt-repository ppa:archivematica/go
+sudo nano /etc/apt/sources.list.d/archivematica-go-wheezy.list
+> change wheezy to trusty
+sudo nano /etc/apt/sources.list
+> add line deb http://http.debian.net/debian wheezy-backports main
+sudo apt-get update
+sudo apt-get install build-essential debhelper dh-make dh-golang quilt golang-richardlehane-match-dev golang-richardlehane-mscfb-dev
+
+# grab latest release and unpack
+wget https://github.com/richardlehane/siegfried/archive/v1.1.0.tar.gz
+mv v1.1.0.tar.gz siegfried-v1.1.0.tar.gz
+tar xvzf siegfried-v1.1.0.targ.gz
+cd siegfried-v1.1.0
+
+# build ??
+?? 
+dpkg-buildpackage -us -uc
