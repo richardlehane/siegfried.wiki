@@ -27,6 +27,13 @@ By default, siegfried does not scan within archive formats. To scan within the c
     sf -z file.ext
     sf -z DIR
 
+## Calculating checksums (md5, sha1, sha256, sha512, crc)
+
+To include file hashes with your identification results, use the '-hash' flag:
+
+    sf -hash md5 file.ext
+    sf -hash sha1 DIR
+
 ## Piping a list of files for scanning
 
 If you give `-` instead of a file or directory argument, `sf` will read a list of files from stdin. This allows you to do things like:
@@ -45,12 +52,13 @@ Siegfried's output has been designed to print nicely in terminals but oftentimes
 
     sf DIR > my_results.yaml
 
-### CSV and JSON
+### JSON, CSV and DROID CSV
 
-I gave my_results a .yaml extension because the default output format is [YAML](http://yaml.org/). You can switch the output to CSV or JSON with the `-csv` and `-json` flags:
+I gave my_results a .yaml extension because the default output format is [YAML](http://yaml.org/). You can switch the output to JSON, CSV or DROID CSV with the `-json`, `-csv` and `droid` flags:
 
-    sf -csv DIR > my_results.csv
     sf -json DIR > my_results.json
+    sf -csv DIR > my_results.csv
+    sf -droid DIR > my_results.csv
 
 ## Interpreting the output
 
@@ -58,7 +66,7 @@ I gave my_results a .yaml extension because the default output format is [YAML](
 
 ### Technical provenance fields
 
-> _Note:_ the JSON and CSV outputs have identical fields to the YAML output, except that the CSV output omits the technical provenance block.
+> _Note:_ the JSON and CSV outputs have identical fields to the YAML output, except that the CSV output omits the technical provenance block. The DROID output mimics the TNA's DROID tool's CSV export.
 
 The first block of information in siegfried output gives a technical provenance for the scan. 
 
