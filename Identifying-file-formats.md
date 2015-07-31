@@ -22,14 +22,14 @@ By default, siegfried will descend down into all the subdirectories of that dire
 
 ## Scanning archive formats (zip, tar, gzip)
 
-By default, siegfried does not scan within archive formats. To scan within the contents of zip, tar or gzip files use the '-z' flag:
+By default, siegfried does not scan within archive formats. To scan within the contents of zip, tar or gzip files use the `-z` flag:
 
     sf -z file.ext
     sf -z DIR
 
 ## Calculating checksums (md5, sha1, sha256, sha512, crc)
 
-To include file hashes with your identification results, use the '-hash' flag:
+To include file hashes with your identification results, use the `-hash` flag:
 
     sf -hash md5 file.ext
     sf -hash sha1 DIR
@@ -54,7 +54,7 @@ Siegfried's output has been designed to print nicely in terminals but oftentimes
 
 ### JSON, CSV and DROID CSV
 
-I gave my_results a .yaml extension because the default output format is [YAML](http://yaml.org/). You can switch the output to JSON, CSV or DROID CSV with the `-json`, `-csv` and `droid` flags:
+I gave my_results a .yaml extension because the default output format is [YAML](http://yaml.org/). You can switch the output to JSON, CSV or DROID CSV with the `-json`, `-csv` and `-droid` flags:
 
     sf -json DIR > my_results.json
     sf -csv DIR > my_results.csv
