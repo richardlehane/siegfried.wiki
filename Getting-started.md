@@ -49,6 +49,6 @@ Downloading and building `sf` and `roy` is then simply:
     go get github.com/richardlehane/siegfried/cmd/sf
     go get github.com/richardlehane/siegfried/cmd/roy
 
-Copy your fresh binaries into a suitable path (somewhere in your PATH) and then install the latest signature file using `sf -update` (full instructions same as for Windows users above).
+Copy your fresh binaries (they will be built in a "bin" folder within your $GOPATH folder) somewhere suitable that is in your system's path (e.g. create a $HOME/bin folder and add the line `PATH=$PATH:$HOME/bin` to your $HOME/.profile file) and then install the latest signature file using `sf -update` (full instructions same as for Windows users above).
 
 [Next up: Identifying file formats](https://github.com/richardlehane/siegfried/wiki/Identifying-file-formats)
