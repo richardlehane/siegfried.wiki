@@ -30,7 +30,7 @@ For OS X:
 
     brew install mistydemeo/digipres/siegfried
 
-For Ubuntu/Debian:
+For Ubuntu/Debian (64 bit):
 
     wget -qO - https://bintray.com/user/downloadSubjectPublicKey?username=bintray | sudo apt-key add -
     echo "deb http://dl.bintray.com/siegfried/debian wheezy main" | sudo tee -a /etc/apt/sources.list
@@ -42,7 +42,7 @@ For Ubuntu/Debian:
 
 ## Installing from source
 
-To install from source, first download and install [golang](https://golang.org/dl/).
+To install from source, first download and install [golang](https://golang.org/dl/). For help setting Go up, read the [Getting Started guide](http://golang.org/doc/install). You'll also need to setup a $GOPATH environment variable, instructions here: [How to Write Go Code](http://golang.org/doc/code.html#GOPATH).
 
 Downloading and building `sf` and `roy` is then simply:
 
