@@ -17,6 +17,8 @@ This guide describes how you can use the `roy` tool to build custom signature fi
 
 In order to build a signature file, `roy` needs to the know the location of DROID and container signature files, as well as PRONOM reports. It also needs to know where the signature file should be loaded from / saved to. The `sf` tool and `roy` both share a **home directory** where all this information is normally located. You can find your home directory by invoking either of those tools with the `-help` flag. You can set a custom home directory for both tools with the `-home` flag.
 
+> Quick setup: Copy and extract the contents of the latest data.zip file on the [releases page](https://github.com/richardlehane/siegfried/) page into your home directory and you'll be ready to start modifying signature files.
+
 #### DROID and container signature files
 
 If you want to build your own signature file, you'll need copies of recent DROID signature and container files in your home directory. You can find these signature files on the TNA's website: [http://www.nationalarchives.gov.uk/aboutapps/pronom/droid-signature-files.htm](http://www.nationalarchives.gov.uk/aboutapps/pronom/droid-signature-files.htm). By default, the latest files in your home directory will be used. You can apply the `-droid` or `-container` flags to choose specific versions.
