@@ -40,6 +40,7 @@ If you give `-` instead of a file or directory argument, `sf` will read a list o
 
     find */*.doc | sf -     [on Mac or Linux]
     dir /b /s *.doc | sf -  [on Win]
+
 ## Help
 
 If you forget a command or option, use `sf -help` for a list of options.
@@ -59,6 +60,16 @@ I gave my_results a .yaml extension because the default output format is [YAML](
     sf -json DIR > my_results.json
     sf -csv DIR > my_results.csv
     sf -droid DIR > my_results.csv
+
+# Knowns and Unknowns
+
+The `-known` and `-unknown` flags output lists of files that are either recognised or not recognised. These flags can be useful when combined with a modified signature (see [Building a signature file with roy](https://github.com/richardlehane/siegfried/wiki/Building-a-signature-file-with-ROY)). For example, using `roy` it is possible to create a signature file that only recognises pdf formats with:
+
+    roy build -limit @pdf -name pdf_only pdf.sig
+
+You could then use `sf` as a way to filter out all the pdf files in a given directory for further processing by some other command, for example:
+
+    sf -sig pdf.sig -known . | java -jar tika-app.jar --text -
 
 ## Interpreting the output
 
