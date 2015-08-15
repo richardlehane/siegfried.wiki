@@ -73,6 +73,10 @@ Using `sf -known` you could then filter all the pdf files in a given directory f
 
     sf -sig pdf.sig -known . | java -jar tika-app.jar --text -
 
+You can even pipe results from these commands back to `sf` itself. For example, using the same modified signature file as above you might run a full identification over all the non-pdf files in the directory:
+
+    sf -sig pdf.sig -unknown | sf -
+
 ## Interpreting the output
 
 ![Siegfried output example](http://www.itforarchivists.com/img/output.png)
