@@ -74,6 +74,8 @@ Here is a selection of the flags you can apply:
 
 `roy build -notext` (build an identifier without a text matcher)
 
+`roy build -noext` (build an identifier without an extension matcher)
+
 `roy build -noreports` (build an identifier using the DROID file alone and not PRONOM XML reports)
 
 `roy build -limit fmt/1,fmt/2,fmt/3` (limit the identifier to certain PUIDs)
