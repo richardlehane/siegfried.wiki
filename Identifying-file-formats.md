@@ -69,9 +69,9 @@ One use for these flags is in combination with a modified signature file (see [B
 
     roy build -limit @pdf -name pdf_only pdf.sig
 
-Using `sf -known` you could then filter all the pdf files in a given directory for further processing by some other command, such as:
+Using `sf -known` you could then filter all the pdf files in a given directory for further processing by some other command, such as tika:
 
-    sf -sig pdf.sig -known . | java -jar tika-app.jar --text -
+    sf -sig pdf.sig -known ~/local/files > temp.out && java -jar tika-app.jar -t -i ~/local/files -o ~/local/out -fileList temp.out
 
 You can even pipe results from these commands back to `sf` itself. For example, using the same modified signature file as above you might run a full identification over all the non-pdf files in the directory:
 
