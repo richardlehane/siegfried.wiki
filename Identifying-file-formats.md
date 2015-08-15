@@ -71,9 +71,13 @@ One use for these flags is in combination with a modified signature file (see [B
 
 Using `sf -known` you could then filter all the pdf files in a given directory for further processing by some other command, such as tika:
 
-    sf -sig pdf.sig -known ~/local/files > temp.out && java -jar tika-app.jar -t -i ~/local/files -o ~/local/out -fileList temp.out
+    sf -sig pdf.sig -known . > temp.out && java -jar tika-app.jar -t -i . -o ~/local/out -fileList temp.out
 
-You can even pipe results from these commands back to `sf` itself. For example, using the same modified signature file as above you might run a full identification over all the non-pdf files in the directory:
+Or you might want to send a list of unknowns to the file command:
+
+    sf -unknown ~/local/files > temp.out && file -f temp.out
+
+You can even pipe results from these commands back to `sf` itself. For example, you might run a full identification over all the non-pdf files in a directory:
 
     sf -sig pdf.sig -unknown . | sf -
 
