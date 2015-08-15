@@ -61,13 +61,15 @@ I gave my_results a .yaml extension because the default output format is [YAML](
     sf -csv DIR > my_results.csv
     sf -droid DIR > my_results.csv
 
-# Knowns and Unknowns
+### Knowns and Unknowns
 
-The `-known` and `-unknown` flags output lists of files that are either recognised or not recognised. These flags can be useful when combined with a modified signature (see [Building a signature file with roy](https://github.com/richardlehane/siegfried/wiki/Building-a-signature-file-with-ROY)). For example, using `roy` it is possible to create a signature file that only recognises pdf formats with:
+The `-known` and `-unknown` flags output lists of files that are either recognised or not recognised. 
+
+One use for these flags is in combination with a modified signature file (see [Building a signature file with roy](https://github.com/richardlehane/siegfried/wiki/Building-a-signature-file-with-ROY)). For example, you could create a signature file that only recognises pdf formats with:
 
     roy build -limit @pdf -name pdf_only pdf.sig
 
-You could then use `sf` as a way to filter out all the pdf files in a given directory for further processing by some other command, for example:
+Using `sf -known` you could then filter all the pdf files in a given directory for further processing by some other command, such as:
 
     sf -sig pdf.sig -known . | java -jar tika-app.jar --text -
 
