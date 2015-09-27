@@ -116,22 +116,7 @@ So what is going wrong?
 
 If we identify the file using the `-debug` flag we get these partial matches:
 
-  >>START CONTAINER MATCHER
-  >>START BYTE MATCHER
-  {BOF sequence hit - index: 270 [0], offset: 0, length: 3}
-  {BOF sequence hit - index: 292 [0], offset: 0, length: 4}
-  {BOF sequence hit - index: 294 [0], offset: 0, length: 4}
-  {BOF sequence hit - index: 296 [0], offset: 0, length: 4}
-  {BOF sequence hit - index: 298 [0], offset: 0, length: 4}
-  {BOF sequence hit - index: 421 [0], offset: 0, length: 4}
-  {BOF sequence hit - index: 423 [0], offset: 0, length: 4}
-  {BOF sequence hit - index: 941 [0], offset: 0, length: 4}
-  {BOF sequence hit - index: 943 [0], offset: 0, length: 4}
-  {BOF sequence hit - index: 932 [0], offset: 42, length: 3}
-  {BOF sequence hit - index: 932 [0], offset: 66, length: 3}
-  {EOF sequence hit - index: 435 [0], offset: 0, length: 1}
-  {EOF sequence hit - index: 222 [0], offset: 0, length: 2}
-  {EOF sequence hit - index: 560 [0], offset: 907, length: 2}
+[!Strikes](http://www.itforarchivists.com/img/strikes.png)
 
 ### Understanding strikes
 
