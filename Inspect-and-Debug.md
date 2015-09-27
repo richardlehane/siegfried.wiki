@@ -120,11 +120,9 @@ If we identify the file using the `-debug` flag we get these partial matches:
 
 ### Understanding strikes
 
-Strikes are hits reported either by the BOF and EOF multiple string matchers or the BOF and EOF frame matchers. The frame matchers are a fallback for signatures that can't be found using simple string matching alone (e.g. [.tar](http://apps.nationalarchives.gov.uk/PRONOM/x-fmt/265)): for these we just do sequential pattern matching. Strikes from frame matchers have "Frame: true". All of the strikes above are string matches as they have "Frame: false".
+Strikes are hits reported either by the BOF and EOF multiple string matchers or the BOF and EOF frame matchers. The frame matchers are a fallback for signatures that can't be found using simple string matching alone (e.g. [.tar](http://apps.nationalarchives.gov.uk/PRONOM/x-fmt/265)): for these we just do sequential pattern matching. Strikes from frame matchers have "frame hit". All of the strikes above are string matches as they have "sequence hit".
 
 The Offset value provides the offset of the hit, calculated either from the beginning or end of the file. The Length is the length of the string match.
-
-Strikes from the BOF matchers (string or frame) have "Reverse: false", strikes from the EOF matchers have "Reverse: true".
 
 The "Final" value lets us know whether a consecutive set of strings have all matched. For example, consider a signature that has "ABC", followed by a number of random bytes, and then "DEF". Siegfried's string matching algorithm will store these two strings as a pair and will only report "DEF" hits if "ABC" has already matched. When "ABC" hits, the strike will have "Final: false". When "DEF" hits, the strike will have "Final: true" to indicate that the whole sequence has now matched. The follow-up test IDs e.g. [667:0] above, represent these sets. The first number (667) is the starting follow-up test for the sequence. The second number (0) represents that string's place in the sequence (0 is first). You calculate the test index by adding the two numbers together. These numbers can be used with `roy inspect` to identify which actual signatures are matched by those follow-up tests. 
 
