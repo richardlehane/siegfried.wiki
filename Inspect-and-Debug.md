@@ -116,7 +116,7 @@ So what is going wrong?
 
 If we identify the file using the `-debug` flag we get these partial matches:
 
-[!Strikes](http://www.itforarchivists.com/img/strikes.png)
+![Strikes](http://www.itforarchivists.com/img/strikes.png)
 
 ### Understanding strikes
 
