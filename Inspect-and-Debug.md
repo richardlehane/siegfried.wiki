@@ -116,33 +116,22 @@ So what is going wrong?
 
 If we identify the file using the `-debug` flag we get these partial matches:
 
-> {STRIKE Test: [278:0], Offset: 0, Length: 3, Reverse: false, Frame: false, Final: true}
-
-> {STRIKE Test: [300:0], Offset: 0, Length: 4, Reverse: false, Frame: false, Final: false}
-
-> {STRIKE Test: [302:0], Offset: 0, Length: 4, Reverse: false, Frame: false, Final: false}
-
-> {STRIKE Test: [304:0], Offset: 0, Length: 4, Reverse: false, Frame: false, Final: false}
-
-> {STRIKE Test: [306:0], Offset: 0, Length: 4, Reverse: false, Frame: false, Final: false}
-
-> {STRIKE Test: [477:0], Offset: 0, Length: 4, Reverse: false, Frame: false, Final: false}
-
-> {STRIKE Test: [479:0], Offset: 0, Length: 4, Reverse: false, Frame: false, Final: false}
-
-> {STRIKE Test: [1093:0], Offset: 0, Length: 4, Reverse: false, Frame: false, Final: false}
-
-> {STRIKE Test: [1095:0], Offset: 0, Length: 4, Reverse: false, Frame: false, Final: false}
-
-> {STRIKE Test: [1084:0], Offset: 42, Length: 3, Reverse: false, Frame: false, Final: true}
-
-> {STRIKE Test: [1084:0], Offset: 66, Length: 3, Reverse: false, Frame: false, Final: true}
-
-> {STRIKE Test: [491:0], Offset: 0, Length: 1, Reverse: true, Frame: false, Final: true}
-
-> {STRIKE Test: [230:0], Offset: 0, Length: 2, Reverse: true, Frame: false, Final: true}
-
-> {STRIKE Test: [667:0], Offset: 907, Length: 2, Reverse: true, Frame: false, Final: true}
+  >>START CONTAINER MATCHER
+  >>START BYTE MATCHER
+  {BOF sequence hit - index: 270 [0], offset: 0, length: 3}
+  {BOF sequence hit - index: 292 [0], offset: 0, length: 4}
+  {BOF sequence hit - index: 294 [0], offset: 0, length: 4}
+  {BOF sequence hit - index: 296 [0], offset: 0, length: 4}
+  {BOF sequence hit - index: 298 [0], offset: 0, length: 4}
+  {BOF sequence hit - index: 421 [0], offset: 0, length: 4}
+  {BOF sequence hit - index: 423 [0], offset: 0, length: 4}
+  {BOF sequence hit - index: 941 [0], offset: 0, length: 4}
+  {BOF sequence hit - index: 943 [0], offset: 0, length: 4}
+  {BOF sequence hit - index: 932 [0], offset: 42, length: 3}
+  {BOF sequence hit - index: 932 [0], offset: 66, length: 3}
+  {EOF sequence hit - index: 435 [0], offset: 0, length: 1}
+  {EOF sequence hit - index: 222 [0], offset: 0, length: 2}
+  {EOF sequence hit - index: 560 [0], offset: 907, length: 2}
 
 ### Understanding strikes
 
