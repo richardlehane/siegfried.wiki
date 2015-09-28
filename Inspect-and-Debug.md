@@ -106,7 +106,7 @@ When running in this mode, `sf` will report any signatures that are delaying ear
 
 ## An example
 
-Running `sf` on large XML files can take a long time as full file scans are necessary. Why can't `sf` identify these files sooner? `sf -slow` can help in this type of analysis. For large files, `sf` will report the indexes of any signatures it is waiting on at a certain point in the scan (around 500,000 bytes from the beginning of file). When a match is finally made, that will be reported too. Below is an example of the slow output for a large XML file.
+Running `sf` on large XML files can take a long time as full file scans are necessary. Why can't `sf` identify these files sooner? `sf -slow` can help in this type of analysis. For large files, `sf` will report the indexes of any signatures it is waiting on at a certain point in the scan (around 500,000 bytes from the beginning of file). `sf` also reports whether a signature is "potentially excludable": this means that the signature could be ruled out if its segments are more closely inspected (this is a data point that might inform future enhancements to `sf` but probably won't have much utility beyond that use). When a match is finally made, that will be reported too. Below is an example of the slow output for a large XML file.
 
 ![Slow](http://www.itforarchivists.com/img/slow.png)
 
