@@ -110,7 +110,9 @@ Running `sf` on large XML files can take a long time as full file scans are nece
 
 ![Slow](http://www.itforarchivists.com/img/slow.png)
 
-We can see that three signatures cause us to wait. You can identify these signatures by giving the index number to `roy inspect`. This tells us that the first signature is [fmt/91](apps.nationalarchives.gov.uk/PRONOM/fmt/91). You can run `roy inspect fmt/91` to get the name associated with this PUID and also view the byte signature. It turns out that all three "slow" XML signatures are SVG signatures that are looking for <svg> at any point in the file (after wildcards). This quick analysis points to improvements that could be made to the PRONOM database to speed up all XML file matching. 
+We can see that three signatures cause us to wait. You can identify these signatures by giving the index number to `roy inspect`. For example `roy inspect 191` tells us that the first signature is [fmt/91](apps.nationalarchives.gov.uk/PRONOM/fmt/91). You can run `roy inspect fmt/91` to get the name associated with this PUID and view its byte signature. 
+
+It turns out that all three "slow" XML signatures are SVG signatures that are looking for &lt;svg&gt; at any point in the file (after wildcards). This quick analysis points to improvements that could be made to the PRONOM database to speed up all XML file matching. 
 
 # Debug mode
 
