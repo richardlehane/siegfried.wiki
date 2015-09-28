@@ -86,15 +86,15 @@ Putting this all together, we see that there are two signatures for fmt/41: the 
 
 ## Inspect partial matches
 
-`roy inspect TEST_INDEX` (this inspect function is used in conjunction with `sf -debug`. In **debug** mode `sf` reports all the raw hits from the byte matcher. You can identify which PUIDs are responsible for these hits by inspecting the follow-up test indexes with `roy`). 
+`roy inspect INDEX` (this inspect function is used in conjunction with `sf -debug` and `sf -slow`. In **debug** mode `sf` reports all the raw hits from the byte matcher. In *slow* mode `sf` reports the indexes of signatures which are delaying an earlier identification. You can identify which PUIDs are responsible for debug or slow hits by inspecting their indexes with `roy`). 
 
-For example, the output of `roy inspect 278` is:
+For example, the output of `roy inspect 270` is:
 
-> Test tree indexes match:
+> Results at 270: pronom: fmt/131 (identifies results reported by -slow)
 
-> pronom: fmt/41
+> Hits at 270: pronom: fmt/41 (identifies hits reported by -debug)
 
-Test indexes have one or more associated PUIDs. A single PUID may require one or more test indexes to be satisfied for a complete match (depending on how many segments the signature has).
+Results have one associated PUID. Hits have one or many associated PUIDs.
 
 # Slow mode
 
@@ -103,6 +103,14 @@ Test indexes have one or more associated PUIDs. A single PUID may require one or
 `sf -slow file.ext | DIR`
 
 When running in this mode, `sf` will report any signatures that are delaying early identification of a file's format. Use the `roy inspect` command to determine which PRONOM formats are represented by the result indexes returned by this command.
+
+## An example
+
+Running `sf` on large XML files can take a long time as full file scans are necessary. Why can't `sf` identify these files sooner? `sf -slow` can help in this type of analysis. For large files, `sf` will report the indexes of any signatures it is waiting on at a certain point in the scan (around 500,000 bytes from the beginning of file). When a match is finally made, that will be reported too. Below is an example of the slow output for a large XML file.
+
+![Slow](http://www.itforarchivists.com/img/slow.png)
+
+We can see that three signatures cause us to wait. You can identify these signatures by giving the index number to `roy inspect`. This tells us that the first signature is [fmt/91](apps.nationalarchives.gov.uk/PRONOM/fmt/91). You can run `roy inspect fmt/91` to get the name associated with this PUID and also view the byte signature. It turns out that all three "slow" XML signatures are SVG signatures that are looking for <svg> at any point in the file (after wildcards). This quick analysis points to improvements that could be made to the PRONOM database to speed up all XML file matching. 
 
 # Debug mode
 
