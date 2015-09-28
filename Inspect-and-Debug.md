@@ -96,6 +96,14 @@ For example, the output of `roy inspect 278` is:
 
 Test indexes have one or more associated PUIDs. A single PUID may require one or more test indexes to be satisfied for a complete match (depending on how many segments the signature has).
 
+# Slow mode
+
+`sf` can be run in slow mode when scanning files or directories:
+
+`sf -slow file.ext | DIR`
+
+When running in this mode, `sf` will report any signatures that are delaying early identification of a file's format. Use the `roy inspect` command to determine which PRONOM formats are represented by the result indexes returned by this command.
+
 # Debug mode
 
 `sf` can be run in debug mode when scanning files (not directories):
