@@ -24,7 +24,7 @@ For example, the following `jq` command will isolate all the error and warning i
 
 # Re-scanning your repo after a PRONOM update
 
-OK, the team at TNA have just released a big new update of PRONOM ... yay! ... however, the last time you scanned your massive repository you were on PRONOM version 77 and it will take days to do full scan with fresh signatures. How about doing that full scan with a signature file that contains only the signatures that have been added or changed since you last did a scan? The [changes set](https://github.com/richardlehane/siegfried/blob/master/cmd/roy/data/sets/changes.json) is designed for this use case.
+OK, the team at TNA have just released a big new update of PRONOM ... yay! ... however, the last time you scanned your massive repository you were on PRONOM version 77 and it will take days to do full scan with fresh signatures. How about doing that full scan with a signature file that contains only the signatures that have been added or changed since you last did a scan? This will be a lot quicker and will also pinpoint all the changes. The [changes set](https://github.com/richardlehane/siegfried/blob/master/cmd/roy/data/sets/changes.json) is designed for this use case.
 
 To build a signature file with all changes since version 77 do:
 
