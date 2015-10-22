@@ -1,3 +1,13 @@
+# Piping unknowns to `file` or `tika`
+
+The `sf -unknown` command returns a list of all the files that `sf` cannot identify. This list can be used as the input for other identification tools such as `file` and `tika`.
+
+For example, on a UNIX or MAC command line, you could do:
+
+`sf -unknown DIR | xargs file`
+
+`sf -unknown DIR | xargs -n 1 java -jar tika-app.jar`
+
 # Filtering and deep scanning PDF files
 
 PRONOM is geared towards finding single, canonical identifiers for files. In certain circumstances, however, we might like to know all the matching signatures for a particular file type e.g. a PDF/X file will also have a PDF version (e.g. 1.6) and we might want that additional information.
