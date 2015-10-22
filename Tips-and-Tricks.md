@@ -57,3 +57,23 @@ To add the full history since version 77, we'd then do (using the -noreports fla
 We could then apply this history file to the subset of files in our repository that are affected by PRONOM changes since version 77 (that we can identify using the filter signature defined in the section above):
 
 `sf -sig changes.sig -known DIR | sf -sig history.sig -`
+
+# Using multiple identifiers to peek within DOCX files
+
+If we trick `sf` into thinking a DOCX file is a zip file, we can use the `sf -z` flag to recurse through the contents of that file. This can be handy, for example, to identify whether DOCX files contain multimedia or other embedded content.
+
+First off, let's create a filter signature that will just isolate DOCX files in a directory:
+
+`roy build -limit fmt/412,fmt/494 -name docxfilter docxfilter.sig`
+
+Our DOCX analyzer signature will contain the full set of PRONOM signatures:
+
+`roy build docxanalyzer.sig`
+
+Let's add a second identifier that can only identify ZIP files (and will therefore think that DOCX files, as well as any other zip-based formats, are ZIPs):
+
+`roy add -limit x-fmt/263 -name unzipper docxanalyzer.sig`
+
+We can now use this command to do a deep scan of all DOCX files in a directory (adding the -z flag to trigger zip scanning):
+
+`sf -sig docxfilter.sig -known DIR | sf -sig docxanalyzer.sig -z -`
