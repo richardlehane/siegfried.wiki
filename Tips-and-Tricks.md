@@ -21,3 +21,17 @@ The @pdfcore set doesn't contain wildcard PDF signatures like PDF/A so runs a lo
 For example, the following `jq` command will isolate all the error and warning information from `sf` results:
 
 `sf -json DIR | jq '.files[] | select(.errors!="" or .matches[].warning!="") | .filename, .errors, .matches[].warning'`
+
+# Re-scanning your repo after a PRONOM update
+
+OK, the team at TNA have just released a big new update of PRONOM ... yay! ... however, the last time you scanned your massive repository you were on PRONOM version 77 and it will take days to do full scan with fresh signatures. How about doing that full scan with a signature file that contains only the signatures that have been added or changed since you last did a scan? The [changes set](https://github.com/richardlehane/siegfried/blob/master/cmd/roy/data/sets/changes.json) is designed for this use case.
+
+To build a signature file with all changes since version 77 do:
+
+`roy build -limit @78,@79,@81,@82 -name changes changes.sig`
+
+_If you're eagle eyed you may have noticed I skipped @80 - that is because there is no version 80 of PRONOM._
+
+What I'd recommend doing next is to use this changes.sig file as a filter over your repository and doing a full identification only of files that get a match. Assuming you've run `sf -update` to update your main pronom.sig signature file, this command is:
+
+`sf -sig changes.sig -known DIR | sf -`
