@@ -10,6 +10,14 @@ Running this with `sf -sig pdfscan.sig DIR` will give us all the matching signat
 
 `roy build -limit @pdfcore -name pdffilter pdffilter.sig`
 
-The @pdfcore set doesn't contain wildcard PDF signatures like PDF/A so runs a lot faster than a full PDF signature set. We can then run this filter over our directory, piping all the PDF files to a second sf process that does the full PDF scan (the `known` flag means we just emit filenames and the `-` at the end of the second command ranges over that list):
+The @pdfcore set doesn't contain wildcard PDF signatures like PDF/A so runs a lot faster than a full PDF signature set. We can then run this filter over our directory, piping all the PDF files to a second `sf` process that does the full PDF scan (the `known` flag means we just emit filenames and the `-` at the end of the second command ranges over that list):
 
 `sf -sig pdffilter.sig -known DIR | sf -sig pdfscan.sig -`
+
+# Using JQ to isolate errors and warnings
+
+[jq](https://stedolan.github.io/jq/) is a command line tool for processing JSON. Since JSON is one of the outputs supported by `sf`, you can use `jq` (or [miller](http://johnkerl.org/miller/) if you prefer working with CSV) to process `sf` output.
+
+For example, you can use `jq` to isolate all the error and warning information from `sf` results with:
+
+sf -json DIR | jq '.files[] | select(.errors!="" or .matches[].warning!="") | .filename, .errors, .matches[].warning'
