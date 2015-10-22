@@ -36,9 +36,9 @@ What I'd recommend doing next is to use this changes.sig file as a filter over y
 
 `sf -sig changes.sig -known DIR | sf -`
 
-# Re-scanning your repo (Part II - Viewing history)
+# Re-scanning your repo after a PRONOM update Part II (viewing history)
 
-We could get even more information when re-scanning our repository by using a signature file that contains multiple identifiers, each of which representing a different PRONOM release.
+We could get even more information when re-scanning our repository by using a signature file that contains multiple identifiers, with each identifier representing a different PRONOM release.
 
 The `roy build` command defaults to the latest available PRONOM signatures so we can build version 88 with this command:
 
