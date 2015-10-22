@@ -18,6 +18,6 @@ The @pdfcore set doesn't contain wildcard PDF signatures like PDF/A so runs a lo
 
 [jq](https://stedolan.github.io/jq/) is a command line tool for processing JSON. Since JSON is one of the outputs supported by `sf`, you can use `jq` (or [miller](http://johnkerl.org/miller/) if you prefer working with CSV) to process `sf` output.
 
-For example, you can use `jq` to isolate all the error and warning information from `sf` results with:
+For example, the following `jq` command will isolate all the error and warning information from `sf` results:
 
-sf -json DIR | jq '.files[] | select(.errors!="" or .matches[].warning!="") | .filename, .errors, .matches[].warning'
+`sf -json DIR | jq '.files[] | select(.errors!="" or .matches[].warning!="") | .filename, .errors, .matches[].warning'`
