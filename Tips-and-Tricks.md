@@ -47,8 +47,11 @@ The `roy build` command defaults to the latest available PRONOM signatures so we
 To add the full history since version 77, we'd then do (using the -noreports flag since we want to build straight from the DROID files):
 
 `roy add -droid DROID_SignatureFile_V81.xml -noreports -container container-signature-20150218.xml -name v81 history.sig`
+
 `roy add -droid DROID_SignatureFile_V79.xml -noreports -container container-signature-20140923.xml -name v79 history.sig`
+
 `roy add -droid DROID_SignatureFile_V78.xml -noreports -container container-signature-20140923.xml -name v78 history.sig`
+
 `roy add -droid DROID_SignatureFile_V77.xml -noreports -container container-signature-20140717.xml -name v77 history.sig`
 
 We could then apply this history file to the subset of files in our repository that are affected by PRONOM changes since version 77 (that we can identify using the filter signature defined in the section above):
