@@ -6,9 +6,7 @@ We can get all matching signatures with `sf` if we turn off signature prioritisa
 
 `roy build -limit @pdf -nopriority -name pdfscan pdfscan.sig`
 
-Running this with `sf -sig pdfscan.sig DIR` will give us all the matching signatures for PDFs in that directory.
-
-But what happens if that directory also contains other file types? We'll end up with a lot of unknowns that we might not want in our output. Let's filter these out by creating a second signature file that just isolates PDF files:
+Running this with `sf -sig pdfscan.sig DIR` will give us all the matching signatures for PDFs in that directory. But what happens if that directory also contains other file types? In that case, we'll end up with a lot of UNKNOWNs that we might not want in our output. Let's filter these out by creating a second signature file that just isolates PDF files:
 
 `roy build -limit @pdfcore -name pdffilter pdffilter.sig`
 
