@@ -1,6 +1,8 @@
 # PDF scanning
 
-PRONOM is geared towards finding single, canonical identifiers for files. In some cases, however, we might like to know all the matching signatures for a file type e.g. a PDF/X file will also have a PDF version (e.g. 1.6). We can retrieve this information with `sf` if we turn off signature prioritisation with `roy build -nopriority`. Scanning in nopriority mode can take a long time. We can speed this up if we limit the signature file to only the PDF signatures:
+PRONOM is geared towards finding single, canonical identifiers for files. In certain circumstances, however, we might like to know all the matching signatures for a particular file type e.g. a PDF/X file will also have a PDF version (e.g. 1.6) and we might want that additional information.
+
+We can get all matching signatures with `sf` if we turn off signature prioritisation (the system that tells us which signatures take priority over other signatures) with `roy build -nopriority`. But scanning in nopriority mode can take a _long_ time. We can speed this up if we limit the signature file to only the PDF signatures:
 
 `roy build -limit @pdf -nopriority -name pdfscan pdfscan.sig`
 
