@@ -2,11 +2,11 @@
 
 The `sf -unknown` command returns a list of all the files that `sf` cannot identify. This list can be used as the input for other identification tools such as `file` and `tika`.
 
-For example, on a UNIX or MAC command line, you could do:
+For example, on a UNIX or MAC command line (need GNU version of xargs), you could do:
 
-`sf -unknown DIR | xargs file`
+`sf -unknown DIR | xargs -d '\n' file`
 
-`sf -unknown DIR | xargs -n 1 java -jar tika-app.jar`
+`sf -unknown DIR | xargs  -d '\n' -n 1 java -jar tika-app.jar`
 
 # Filtering and deep scanning PDF files
 
