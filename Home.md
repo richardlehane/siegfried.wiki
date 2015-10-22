@@ -12,6 +12,9 @@
 
 ### [Inspect and Debug](https://github.com/richardlehane/siegfried/wiki/Inspect-and-Debug)
 
+
+### [Tips and Tricks](https://github.com/richardlehane/siegfried/wiki/Tips-and-Tricks)
+
 ***
 
 ## Contributors' guides
