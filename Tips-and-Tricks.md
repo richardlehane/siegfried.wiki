@@ -6,7 +6,7 @@ For example, on a UNIX or MAC command line (need GNU version of xargs), you coul
 
 `sf -unknown DIR | xargs -d '\n' file`
 
-`sf -unknown DIR | xargs  -d '\n' -n 1 java -jar tika-app.jar`
+`sf -unknown DIR | xargs  -d '\n' -n 1 java -jar tika-app.jar -d`
 
 # Filtering and deep scanning PDF files
 
