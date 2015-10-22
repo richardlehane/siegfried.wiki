@@ -35,3 +35,22 @@ _If you're eagle eyed you may have noticed I skipped @80 - that is because there
 What I'd recommend doing next is to use this changes.sig file as a filter over your repository and doing a full identification only of files that get a match. Assuming you've run `sf -update` to update your main pronom.sig signature file, this command is:
 
 `sf -sig changes.sig -known DIR | sf -`
+
+# Re-scanning your repo (Part II - Viewing history)
+
+We could get even more information when re-scanning our repository by using a signature file that contains multiple identifiers, each of which representing a different PRONOM release.
+
+The `roy build` command defaults to the latest available PRONOM signatures so we can build version 88 with this command:
+
+`roy build -name v88 history.sig`
+
+To add the full history since version 77, we'd then do (using the -noreports flag since we want to build straight from the DROID files):
+
+`roy add -droid DROID_SignatureFile_V81.xml -noreports -container container-signature-20150218.xml -name v81 history.sig`
+`roy add -droid DROID_SignatureFile_V79.xml -noreports -container container-signature-20140923.xml -name v79 history.sig`
+`roy add -droid DROID_SignatureFile_V78.xml -noreports -container container-signature-20140923.xml -name v78 history.sig`
+`roy add -droid DROID_SignatureFile_V77.xml -noreports -container container-signature-20140717.xml -name v77 history.sig`
+
+We could then apply this history file to the subset of files in our repository that are affected by PRONOM changes since version 77 (that we can identify using the filter signature defined in the section above):
+
+`sf -sig changes.sig -known DIR | sf -sig history.sig -`
