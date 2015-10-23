@@ -2,7 +2,7 @@
 
 The `sf -unknown` command returns a list of all the files that `sf` cannot identify. This list can be used as the input for other identification tools such as `file` and `tika`.
 
-For example, on a UNIX or MAC command line (need GNU version of xargs), you could do:
+For example, on a Linux or Mac command line (need GNU version of xargs), you could do:
 
 `sf -unknown DIR | xargs -d '\n' file`
 
@@ -104,3 +104,19 @@ Either way, you can now access the ancillary functions of `sf` and skip the iden
 
 `sf -sig empty.sig -z -csv -hash crc DIR`
 
+# Use `xxd` to understand basis
+
+If you are on Mac or Linux, you can use `xxd` to interpret `sf` basis output.
+
+E.g. given the basis (for a PNG match):
+
+`basis: "extension match; byte match at [[[0 16]] [[37 4]] [[18353 12]]]`
+
+You view the matching bytes with:
+
+`xxd -l 16 FILE`
+`xxd -s 37 -l 4 FILE`
+`xxd -s 18353 -l 12 FILE`
+
+The `-s` flag seeks to the given offset, and the `-l` flag returns the given length in bytes.
+ 
