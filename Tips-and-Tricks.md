@@ -90,7 +90,7 @@ We can now use this command to do a deep scan of all DOCX files in a directory (
 
 # An Empty Identifier
 
-There may be occasions where you'd like to access some of the ancillary functionality of `sf` (listing contents of directories, listing contents of compressed files, computing file hashes) but not perform any identification.
+There may be occasions where you'd like to access some of the ancillary functionality of `sf` (listing contents of directories, listing contents of compressed files, computing file hashes, etc.) but not perform any identification.
 
 Doing this sort of thing will be a lot quicker with an empty identifier. You can create such a signature file by adding a non-puid limit, e.g.:
 
