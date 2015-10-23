@@ -87,3 +87,20 @@ Let's add a second identifier that can only identify ZIP files (and will therefo
 We can now use this command to do a deep scan of all DOCX files in a directory (adding the -z flag to trigger zip scanning):
 
 `sf -sig docxfilter.sig -known DIR | sf -sig docxanalyzer.sig -z -`
+
+# An Empty Identifier
+
+There may be occasions where you'd like to access some of the ancillary functionality of `sf` (listing contents of directories, listing contents of compressed files, computing file hashes) but not perform any identification.
+
+Doing this sort of thing will be a lot quicker with an empty identifier. You can create such a signature file by adding a non-puid limit, e.g.:
+
+`roy build -limit null -name empty empty.sig` [note due to a `roy` bug you'll need to add the -noreports flag to this line unless you are on >= sf 1.3.1]
+
+Another way to do this is to do an -exlude on *all* the puids. The `all.json` sets file is your friend here:
+
+`roy build -exclude @all -name empty empty.sig`
+
+Either way, you can now access the ancillary functions of `sf` and skip the identification step, e.g.:
+
+`sf -sig empty.sig -z -csv -hash crc DIR`
+
