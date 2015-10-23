@@ -42,7 +42,7 @@ To build a signature file with all changes since version 77 do:
 
 _If you're eagle eyed you may have noticed I skipped @80 - that is because there is no version 80 of PRONOM._
 
-What I'd recommend doing next is to use this changes.sig file as a filter over your repository and doing a full identification only of files that get a match. Assuming you've run `sf -update` to update your main pronom.sig signature file, this command is:
+What I'd recommend doing next is to use this changes.sig file as a filter over your repository and only doing a full identification for files that get a match. Assuming you've run `sf -update` to update your main pronom.sig signature file, this command is:
 
 `sf -sig changes.sig -known DIR | sf -`
 
@@ -67,6 +67,8 @@ To add the full history since version 77, we'd then do (using the -noreports fla
 We could then apply this history file to the subset of files in our repository that are affected by PRONOM changes since version 77 (that we can identify using the filter signature defined in the section above):
 
 `sf -sig changes.sig -known DIR | sf -sig history.sig -`
+
+Running this will tell us, for every file affected by changes to PRONOM, what the original (v77) identification was and how each subsequent release (until v82) identifies the file.
 
 # Using multiple identifiers to peek within DOCX files
 
