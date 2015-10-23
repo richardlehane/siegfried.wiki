@@ -1,3 +1,5 @@
+> Most of these tips and tricks require `roy` to have been set up. If you haven't done this yet, follow setup steps for `roy` that are listed [on this page](https://github.com/richardlehane/siegfried/wiki/Building-a-signature-file-with-ROY).
+
 # Piping unknowns to `file` or `tika`
 
 The `sf -unknown` command returns a list of all the files that `sf` cannot identify. This list can be used as the input for other identification tools such as `file` and `tika`.
