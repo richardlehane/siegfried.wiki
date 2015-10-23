@@ -115,7 +115,9 @@ E.g. given the basis (for a PNG match):
 You view the matching bytes with:
 
 `xxd -l 16 FILE`
+
 `xxd -s 37 -l 4 FILE`
+
 `xxd -s 18353 -l 12 FILE`
 
 The `-s` flag seeks to the given offset, and the `-l` flag returns the given length in bytes.
