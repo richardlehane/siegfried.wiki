@@ -1,4 +1,4 @@
-> Most of these tips and tricks require `roy` to have been set up. If you haven't done this yet, follow setup steps for `roy` that are listed [on this page](https://github.com/richardlehane/siegfried/wiki/Building-a-signature-file-with-ROY).
+> Most of these tips and tricks require `roy` to have been set up. If you haven't done this yet, follow the setup steps for `roy` that are listed [on this page](https://github.com/richardlehane/siegfried/wiki/Building-a-signature-file-with-ROY).
 
 # Piping unknowns to `file` or `tika`
 
