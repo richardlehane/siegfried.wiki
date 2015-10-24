@@ -48,11 +48,11 @@ Let's run a first pass over our consignment, choosing csv output so we can do fu
 
 `sf -csv -sig tiff.sig DIR > 1pass.csv`
 
-[Miller](http://johnkerl.org/miller/) is a command-line tool for CSV that works a lot like `jq`. We can use the following command to filter out any files with unknown formats:
+[Miller](http://johnkerl.org/miller/) is a command-line tool for CSV that works a lot like `jq`. If you're on a Mac, you can install it with brew. We can use the following command to filter out any files with unknown formats:
 
 `mlr --csv --rs lf filter '$id == "UNKNOWN"' then cut -f filename 1pass.csv`
 
-*The --rs lf argument tells mlr that we've a csv with UNIX line endings. We apply a cut command to the results of our filter so that we just return filenames.*
+*The --rs lf argument tells mlr that the input csv has UNIX line endings. We apply a cut command to the results of our filter so that we just return filenames.*
 
 If we strip the header line from our output (with the `awk` command below), we can pipe the list of our unknown files back to a second `sf` process, this time testing against the full PRONOM signature set:
 
