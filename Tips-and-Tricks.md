@@ -44,7 +44,7 @@ For example, at my workplace we recently received a consignment that we knew con
 
 If we run `roy inspect tiff.sig` we see that the resulting signature file has automatically inferred a BOF limit of 4096 and an EOF limit of 4101 bytes... so this should run really quick! Any file that isn't a tiff will be reported as UNKNOWN and in this kind of scenario this is a good thing because it prompts us to take a closer look at any of the file types we weren't expecting.
 
-Let's run a first pass over our consignment, choosing csv output so we can to further processing with `mlr`:
+Let's run a first pass over our consignment, choosing csv output so we can do further processing with `mlr`:
 
 `sf -csv -sig tiff.sig DIR > 1pass.csv`
 
