@@ -58,7 +58,9 @@ If we strip the header line from our output (with the `awk` command below), we c
 
 `mlr --csv --rs lf filter '$id == "UNKNOWN"' then cut -f filename 1pass.csv | awk '{if(NR>1)print}' | sf -csv - > 2pass.csv`
 
-Because this second scan is only testing the small number of non-tiff signatures in our consignment, we can save quite a bit of time. We can use `mlr` to merge both passes into a single result file.
+Because this second scan is only testing the small number of non-tiff signatures in our consignment, we can save quite a bit of time. 
+
+Finally, we can use `mlr` to merge both passes into a single result file:
 
 First, create a new file based on the first pass that only contains known formats (i.e. tiffs):
 
