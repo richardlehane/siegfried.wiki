@@ -36,27 +36,37 @@ For example, the following `jq` command will isolate all the error and warning i
 
 # Using `mlr` to do two-pass scanning
 
-If you are doing very large scans, and you want to tune your signature file for better performance, it is usually better to narrow the scope of your signature file (by applying `-limit` to a selection of signatures) than to bluntly apply limits on the number of bytes to be scanned (with the -bof or -eof flags).
+If you are doing very large scans, and you want to tune your signature file for better performance, the best approach is usually to narrow the scope of your signature file with the `-limit` flag.
 
-For example, at my workplace we recently received a consignment that we knew contained hundreds of thousands of tiff images (from a digitisation project). This could take hours with a default signature file but is much quicker with a signature file limited to the tiff formats:
+For example, at my workplace we recently received a consignment that we knew contained hundreds of thousands of tiff images. This job might take hours with a default signature file but is much quicker with a signature file limited to the tiff formats:
 
 `roy build -limit @tiff -name tiff tiff.sig`
 
-If we run `roy inspect tiff.sig` we see that the resulting signature file automatically has a BOF limit of 4096 and and EOF limit of 4101 bytes that it has inferred from the PRONOM tiff signatures... so this should run really quick! Any file that isn't a tiff will be reported as UNKNOWN, but in this kind of scenario this can often be a good thing because it can prompt us to take a closer look at any of the file types we weren't expecting in the particular consignment.
+If we run `roy inspect tiff.sig` we see that the resulting signature file has automatically inferred a BOF limit of 4096 and an EOF limit of 4101 bytes... so this should run really quick! Any file that isn't a tiff will be reported as UNKNOWN and in this kind of scenario this is a good thing because it prompts us to take a closer look at any of the file types we weren't expecting.
 
-Let's run it first pass over our consignment, choosing csv output so we can to further processing with `mlr`:
+Let's run a first pass over our consignment, choosing csv output so we can to further processing with `mlr`:
 
 `sf -csv -sig tiff.sig DIR > 1pass.csv`
 
-[Miller](http://johnkerl.org/miller/) is a tool for CSV that works a lot like `jq`. We can use it to filter out any files with unknown formats:
+[Miller](http://johnkerl.org/miller/) is a command-line tool for CSV that works a lot like `jq`. We can use the following command to filter out any files with unknown formats:
 
 `mlr --csv --rs lf filter '$id == "UNKNOWN"' then cut -f filename 1pass.csv`
 
 *The --rs lf argument tells mlr that we've a csv with UNIX line endings. We apply a cut command to the results of our filter so that we just return filenames.*
 
-If we strip the header line from our output (with the `awk` command), we can pipe the list of our unknown files back to a second `sf` process, this time testing against the full PRONOM signature set:
+If we strip the header line from our output (with the `awk` command below), we can pipe the list of our unknown files back to a second `sf` process, this time testing against the full PRONOM signature set:
 
 `mlr --csv --rs lf filter '$id == "UNKNOWN"' then cut -f filename 1pass.csv | awk '{if(NR>1)print}' | sf -csv - > 2pass.csv`
+
+Because this second scan is only testing the small number of non-tiff signatures in our consignment, we can save quite a bit of time. We can use `mlr` to merge both passes into a single result file.
+
+First, create a new file based on the first pass that only contains known formats (i.e. tiffs):
+
+`mlr --csv --rs lf filter '$id != "UNKNOWN"' > 1pass_known.csv`
+
+Then concatenate those knowns with our second pass:
+
+`mlr --csv --rs lf cat 1pass_known.csv 2pass.csv`
 
 # Re-scanning your repo after a PRONOM update
 
