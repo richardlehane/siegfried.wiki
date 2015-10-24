@@ -28,7 +28,7 @@ The @pdfcore set doesn't contain wildcard PDF signatures like PDF/A so runs a lo
 
 # Using `jq` to isolate errors and warnings
 
-[jq](https://stedolan.github.io/jq/) is a command line tool for processing JSON. Since JSON is one of the outputs supported by `sf`, you can use `jq` (or [miller](http://johnkerl.org/miller/) if you prefer working with CSV) to process `sf` output.
+[jq](https://stedolan.github.io/jq/) is a command line tool for processing JSON. Since JSON is one of the outputs supported by `sf`, you can use `jq` to process `sf` output.
 
 For example, the following `jq` command will isolate all the error and warning information from `sf` results:
 
@@ -42,11 +42,19 @@ For example, at my workplace we recently received a consignment that we knew con
 
 `roy build -limit @tiff -name tiff tiff.sig`
 
-If we run `roy inspect tiff.sig` we see that the resulting signature file automatically has a BOF limit of 4096 and and EOF limit of 4101 bytes that it has inferred from the PRONOM tiff signatures... so this should run really quick!
+If we run `roy inspect tiff.sig` we see that the resulting signature file automatically has a BOF limit of 4096 and and EOF limit of 4101 bytes that it has inferred from the PRONOM tiff signatures... so this should run really quick! Any file that isn't a tiff will be reported as UNKNOWN, but in this kind of scenario this can often be a good thing because it can prompt us to take a closer look at any of the file types we weren't expecting in the particular consignment.
 
-Let's run it as a first pass over our consignment, choosing csv output so we can to further processing with `mlr`:
+Let's run it first pass over our consignment, choosing csv output so we can to further processing with `mlr`:
 
 `sf -csv -sig tiff.sig DIR > 1pass.csv`
+
+[Miller](http://johnkerl.org/miller/) is a tool for CSV that works a lot like `jq`. We can use it to filter out any files with unknown formats:
+
+`mlr --csv --rs lf filter '$id == "UNKNOWN"' then cut -f filename 1pass.csv`
+
+*The --rs lf argument tells mlr that we've a csv with UNIX line endings. We apply a cut command to the results of our filter so that we just return filenames.*
+
+If we strip the header line from our output (with the `awk` command), we can pipe the list of our unknown files back to a second `sf` process, this time testing against the full PRONOM signature set:
 
 `mlr --csv --rs lf filter '$id == "UNKNOWN"' then cut -f filename 1pass.csv | awk '{if(NR>1)print}' | sf -csv - > 2pass.csv`
 
