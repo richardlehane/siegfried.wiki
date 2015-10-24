@@ -68,7 +68,7 @@ First, create a new file based on the first pass that only contains known format
 
 Then concatenate those knowns with our second pass:
 
-`mlr --csv --rs lf cat 1pass_known.csv 2pass.csv`
+`mlr --csv --rs lf cat 1pass_known.csv 2pass.csv > results.csv`
 
 # Re-scanning your repo after a PRONOM update
 
