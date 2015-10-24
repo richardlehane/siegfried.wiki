@@ -62,11 +62,11 @@ Because this second scan is only testing the small number of non-tiff signatures
 
 Finally, we can use `mlr` to merge both passes into a single result file:
 
-First, create a new file based on the first pass that only contains known formats (i.e. tiffs):
+1) create a new file based on the first pass that only contains known formats (i.e. tiffs):
 
 `mlr --csv --rs lf filter '$id != "UNKNOWN"' 1pass.csv > 1pass_known.csv`
 
-Then concatenate those knowns with our second pass:
+2) concatenate those knowns with our second pass:
 
 `mlr --csv --rs lf cat 1pass_known.csv 2pass.csv > results.csv`
 
