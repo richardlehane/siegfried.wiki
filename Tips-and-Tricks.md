@@ -146,7 +146,7 @@ Either way, you can now access the ancillary functions of `sf` and skip the iden
 
 # Use `xxd` to understand basis
 
-If you are on Mac or Linux, you can use `xxd` to interpret `sf` basis output.
+If you are on Mac or Linux, you can use `xxd` (a command line hex dump tool) to interpret `sf` basis output.
 
 E.g. given the basis (for a PNG match):
 
