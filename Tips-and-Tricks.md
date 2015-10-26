@@ -160,5 +160,5 @@ You view the matching bytes with:
 
 `xxd -s 18353 -l 12 FILE`
 
-The `-s` flag seeks to the given offset, and the `-l` flag returns the given length in bytes.
+_The `-s` flag seeks to the given offset, and the `-l` flag returns the given length in bytes._
  
