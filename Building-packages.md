@@ -1,3 +1,5 @@
+# Deb
+
 On a digital ocean debian wheezy droplet:
 
 _install debhelper, dh-golang, and relevant archivematica go pkgs_
@@ -20,3 +22,10 @@ _build ??_
 
     ?? 
     dpkg-buildpackage -us -uc
+
+# Brew
+
+- Fetch latest from mistydemeo/digipres
+- Branch to release
+- Update siegfried.rb
+- Test: brew install ~/Dropbox/programming/projects/siegfried/homebrew-digipres/siegfried.rb
