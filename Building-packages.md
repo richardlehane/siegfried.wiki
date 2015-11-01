@@ -26,6 +26,7 @@ _build ??_
 # Brew
 
 - Fetch latest from mistydemeo/digipres
-- Branch to release
-- Update siegfried.rb
+- Create new branch for release
+- Update siegfried.rb (sha256sum to get hash of tar ball)
 - Test: brew install ~/Dropbox/programming/projects/siegfried/homebrew-digipres/siegfried.rb
+- Push to github & then pull request
