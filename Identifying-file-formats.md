@@ -61,6 +61,29 @@ I gave my_results a .yaml extension because the default output format is [YAML](
     sf -csv DIR > my_results.csv
     sf -droid DIR > my_results.csv
 
+### Logging
+
+The `-log` flag reports progress, errors, warnings, knowns, unknowns, and slow and debug information to either stderr or stdout.
+
+For example, if you're scanning a large directory, you might like to see the progress of your scan. You can do this with `-log progress`:
+
+    sf -log progress -csv DIR > my_results.csv
+
+This command reports progress to stderr (the default output).
+
+The `-log` flag takes the following options:
+
+    progress OR p
+    error OR err OR e
+    warning OR warn OR w
+    known OR k
+    unknown OR u
+    debug OR d
+    slow OR s
+    stdout OR out OR o
+   
+You can combine any of these options in comma-separated strings e.g. `-log e,w` will report all errors and warnings to stderr. `-log u,o` will report all unknowns to stdout (if you direct -log to stdout then normal results reporting is suppressed).
+
 ### Knowns and Unknowns
 
 The `-log known` and `-log unknown` flags output lists of files that are either recognised or not recognised. 
