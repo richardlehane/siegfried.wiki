@@ -90,9 +90,9 @@ Putting this all together, we see that there are two signatures for fmt/41: the 
 
 For example, the output of `roy inspect 270` is:
 
-> Results at 270: pronom: fmt/131 (identifies results reported by -slow)
+> Results at 270: pronom: fmt/131 (identifies results reported by -log slow)
 
-> Hits at 270: pronom: fmt/41 (identifies hits reported by -debug)
+> Hits at 270: pronom: fmt/41 (identifies hits reported by -log debug)
 
 Results have one associated PUID. Hits have one or many associated PUIDs.
 
