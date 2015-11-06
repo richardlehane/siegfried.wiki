@@ -64,6 +64,8 @@ If we strip the header line from our output (with the `awk` command below), we c
 
 Because this second scan is only testing the small number of non-tiff signatures in our consignment, we can save quite a bit of time. 
 
+> **Note** In this example `mlr` is doing all the work but a shorter way to get the same result might be to redirect `-log unknown` when running `sf`. E.g. `sf -csv -sig tiff.sig -log unknown DIR > 1pass.csv 2> unknowns.txt`. You could then get the second pass by simply doing: `sf -csv - <unknowns.txt`. 
+
 Finally, we can use `mlr` to merge both passes into a single result file:
 
 1) create a new file based on the first pass that only contains known formats (i.e. tiffs):
