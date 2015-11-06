@@ -79,7 +79,7 @@ Or you might want to send a list of unknowns to the file command:
 
 You can even pipe results from these commands back to `sf` itself. For example, you might run a full identification over all the non-pdf files in a directory:
 
-    sf -sig pdf.sig -log unknown . > results.yaml | sf -
+    sf -sig pdf.sig -log unknown,stdout . | sf -
 
 ## Interpreting the output
 
