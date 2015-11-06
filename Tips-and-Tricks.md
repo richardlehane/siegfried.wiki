@@ -2,13 +2,13 @@
 
 # Piping unknowns to `file` or `tika`
 
-The `sf -unknown` command returns a list of all the files that `sf` cannot identify. This list can be used as the input for other identification tools such as `file` and `tika`.
+The `sf -log unknown` command returns a list of all the files that `sf` cannot identify. This list can be used as the input for other identification tools such as `file` and `tika`.
 
 For example, on a Linux or Mac command line (need GNU version of xargs), you could do:
 
-`sf -unknown DIR | xargs -d '\n' file`
+`sf -log unknown,stdout DIR | xargs -d '\n' file`
 
-`sf -unknown DIR | xargs  -d '\n' -n 1 java -jar tika-app.jar -d`
+`sf -log unknown,stdout DIR | xargs  -d '\n' -n 1 java -jar tika-app.jar -d`
 
 # Filtering and deep scanning PDF files
 
@@ -24,7 +24,7 @@ Running this with `sf -sig pdfscan.sig DIR` will give us all the matching signat
 
 The @pdfcore set doesn't contain wildcard PDF signatures like PDF/A so runs a lot faster than a full PDF signature set. We can then run this filter over our directory, piping all the PDF files to a second `sf` process that does the full PDF scan (the `known` flag means we just emit filenames and the `-` at the end of the second command ranges over that list):
 
-`sf -sig pdffilter.sig -known DIR | sf -sig pdfscan.sig -`
+`sf -sig pdffilter.sig -log known,stdout DIR | sf -sig pdfscan.sig -`
 
 # Using `jq` to isolate errors and warnings
 
@@ -33,6 +33,10 @@ The @pdfcore set doesn't contain wildcard PDF signatures like PDF/A so runs a lo
 For example, the following `jq` command will isolate all the error and warning information from `sf` results:
 
 `sf -json DIR | jq '.files[] | select(.errors!="" or .matches[].warning!="") | .filename, .errors, .matches[].warning'`
+
+This is useful for post-processing results files. To access errors and warnings during a scan do:
+
+`sf -log e,w -json DIR`.
 
 # Using `mlr` to do two-pass scanning
 
@@ -82,7 +86,7 @@ _If you're eagle eyed you may have noticed I skipped @80 - that is because there
 
 What I'd recommend doing next is to use this changes.sig file as a filter over your repository and only doing a full identification for files that get a match. Assuming you've run `sf -update` to update your main pronom.sig signature file, this command is:
 
-`sf -sig changes.sig -known DIR | sf -`
+`sf -sig changes.sig -log known,stdout DIR | sf -`
 
 # Re-scanning your repo after a PRONOM update Part II (viewing history)
 
@@ -104,7 +108,7 @@ To add the full history since version 77, we'd then do (using the -noreports fla
 
 We could then apply this history file to the subset of files in our repository that are affected by PRONOM changes since version 77 (that we can identify using the filter signature defined in the section above):
 
-`sf -sig changes.sig -known DIR | sf -sig history.sig -`
+`sf -sig changes.sig -log known,stdout DIR | sf -sig history.sig -`
 
 Running this will tell us, for every file affected by changes to PRONOM, what the original (v77) identification was and how each subsequent release (until v82) identifies the file.
 
@@ -126,7 +130,7 @@ Let's add a second identifier that can only identify ZIP files (and will therefo
 
 We can now use this command to do a deep scan of all DOCX files in a directory (adding the -z flag to trigger zip scanning):
 
-`sf -sig docxfilter.sig -known DIR | sf -sig docxanalyzer.sig -z -`
+`sf -sig docxfilter.sig -log known,stdout DIR | sf -sig docxanalyzer.sig -z -`
 
 # An Empty Identifier
 
