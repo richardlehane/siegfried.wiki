@@ -1,4 +1,4 @@
-This guide describes how you can use the `roy` tool to inspect file format signatures and signature files and the `sf -slow` and `sf -debug` commands for debugging identification processes.
+This guide describes how you can use the `roy` tool to inspect file format signatures and signature files and the `sf -log slow` and `sf -log debug` commands for debugging identification processes.
 
 > If you haven't already set up the `roy` tool, follow the instructions [here](https://github.com/richardlehane/siegfried/wiki/Building-a-signature-file-with-ROY)
 
