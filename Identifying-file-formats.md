@@ -82,7 +82,7 @@ The `-log` flag takes the following options:
     slow OR s
     stdout OR out OR o
    
-You can combine any of these options in comma-separated strings e.g. `-log e,w` will report all errors and warnings to stderr. `-log u,o` will report all unknowns to stdout (if you direct -log to stdout then normal results reporting is suppressed).
+You can combine any of these options in comma-separated strings e.g. `-log e,w` will report all errors and warnings to stderr. `-log u,o` will report all unknowns to stdout (when you direct `-log` to stdout it takes the place of the normal result output).
 
 ### Knowns and Unknowns
 
