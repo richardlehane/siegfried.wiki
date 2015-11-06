@@ -86,7 +86,7 @@ Putting this all together, we see that there are two signatures for fmt/41: the 
 
 ## Inspect partial matches
 
-`roy inspect INDEX` (this inspect function is used in conjunction with `sf -debug` and `sf -slow`. In **debug** mode `sf` reports all the raw hits from the byte matcher. In *slow* mode `sf` reports the indexes of signatures which are delaying an earlier identification. You can identify which PUIDs are responsible for debug or slow hits by inspecting their indexes with `roy`). 
+`roy inspect INDEX` (this inspect function is used in conjunction with `sf -log debug` and `sf -log slow`. In **debug** mode `sf` reports all the raw hits from the byte matcher. In *slow* mode `sf` reports the indexes of signatures which are delaying an earlier identification. You can identify which PUIDs are responsible for debug or slow hits by inspecting their indexes with `roy`). 
 
 For example, the output of `roy inspect 270` is:
 
@@ -100,7 +100,7 @@ Results have one associated PUID. Hits have one or many associated PUIDs.
 
 `sf` can be run in slow mode when scanning files or directories:
 
-`sf -slow file.ext | DIR`
+`sf -log slow,stdout file.ext | DIR`
 
 When running in this mode, `sf` will report any signatures that are delaying early identification of a file's format. Use the `roy inspect` command to determine which PRONOM formats are represented by the result indexes returned by this command.
 
@@ -116,15 +116,15 @@ It turns out that all three "slow" XML signatures are SVG signatures that are lo
 
 # Debug mode
 
-`sf` can be run in debug mode when scanning files (not directories):
+`sf` can be run in debug mode when scanning files or directories:
 
-`sf -debug file.ext`
+`sf -log debug,stdout file.ext`
 
 When running in this mode, `sf` will report any hits reported by the byte matchers (the container byte matchers as well as the primary byte matcher). You can use the `roy inspect` command to determine which formats are partially matched by these hits (_but only for hits from the primary byte matcher, container hits cannot be traced in this way_).
 
 ## An example
 
-`sf -debug` has a number of different uses. It can be used to identify 'noisy' signatures (signatures that cause a lot of false positives and slow down identification for all formats). I use it to debug siegfried itself. It also provides a head start when following-up on format identification failures. For example, consider this JPEG below:
+`sf -log debug` has a number of different uses. It can be used to identify 'noisy' signatures (signatures that cause a lot of false positives and slow down identification for all formats). I use it to debug siegfried itself. It also provides a head start when following-up on format identification failures. For example, consider this JPEG below:
 
 ![Debug JPEG](http://www.itforarchivists.com/img/debug.jpg)
 
@@ -132,7 +132,7 @@ PRONOM's JPEG signatures currently don't match this image. `sf` gives [this resu
 
 So what is going wrong?
 
-If we identify the file using the `-debug` flag we get these partial matches:
+If we identify the file using the `-log debug` flag we get these partial matches:
 
 ![Strikes](http://www.itforarchivists.com/img/strikes.png)
 
