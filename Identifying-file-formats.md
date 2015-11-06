@@ -63,7 +63,7 @@ I gave my_results a .yaml extension because the default output format is [YAML](
 
 ### Knowns and Unknowns
 
-The `-known` and `-unknown` flags output lists of files that are either recognised or not recognised. 
+The `-log known` and `-log unknown` flags output lists of files that are either recognised or not recognised. 
 
 One use for these flags is in combination with a modified signature file (see [Building a signature file with roy](https://github.com/richardlehane/siegfried/wiki/Building-a-signature-file-with-ROY)). For example, you could create a signature file that only recognises pdf formats with:
 
@@ -71,15 +71,15 @@ One use for these flags is in combination with a modified signature file (see [B
 
 Using `sf -known` you could then filter all the pdf files in a given directory for further processing by some other command, such as tika:
 
-    sf -sig pdf.sig -known . > temp.out && java -jar tika-app.jar -t -i . -o ~/local/out -fileList temp.out
+    sf -sig pdf.sig -log known,stdout . > temp.out && java -jar tika-app.jar -t -i . -o ~/local/out -fileList temp.out
 
 Or you might want to send a list of unknowns to the file command:
 
-    sf -unknown ~/local/files > temp.out && file -f temp.out
+    sf -log unknown ~/local/files 2> temp.out && file -f temp.out
 
 You can even pipe results from these commands back to `sf` itself. For example, you might run a full identification over all the non-pdf files in a directory:
 
-    sf -sig pdf.sig -unknown . | sf -
+    sf -sig pdf.sig -log unknown . > results.yaml | sf -
 
 ## Interpreting the output
 
