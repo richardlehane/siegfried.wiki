@@ -86,13 +86,13 @@ You can combine any of these options in comma-separated strings e.g. `-log e,w` 
 
 ### Knowns and Unknowns
 
-The `-log known` and `-log unknown` flags output lists of files that are either recognised or not recognised. 
+The `-log known` and `-log unknown` commands output lists of files that are either recognised or not recognised. 
 
-One use for these flags is in combination with a modified signature file (see [Building a signature file with roy](https://github.com/richardlehane/siegfried/wiki/Building-a-signature-file-with-ROY)). For example, you could create a signature file that only recognises pdf formats with:
+One use for these commands is in combination with a modified signature file (see [Building a signature file with roy](https://github.com/richardlehane/siegfried/wiki/Building-a-signature-file-with-ROY)). For example, you could create a signature file that only recognises pdf formats with:
 
     roy build -limit @pdf -name pdf_only pdf.sig
 
-Using `sf -known` you could then filter all the pdf files in a given directory for further processing by some other command, such as tika:
+Using `sf -log known` you could then filter all the pdf files in a given directory for further processing by some other command, such as tika:
 
     sf -sig pdf.sig -log known,stdout . > temp.out && java -jar tika-app.jar -t -i . -o ~/local/out -fileList temp.out
 
