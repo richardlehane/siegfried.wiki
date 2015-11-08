@@ -20,6 +20,20 @@ By default, siegfried will descend down into all the subdirectories of that dire
 
 > _Tip:_ Because `sf` is run from the command line, you can use the standard `ctrl-C` key combination to kill the command if you accidentally start descending down a really big directory tree.
 
+## Saving output to files
+
+Siegfried's output has been designed to print nicely in terminals but oftentimes you'll want to keep the scan results. To do this, simply **redirect** (`>`) the output to a results file:
+
+    sf file.ext or DIR > my_results.yaml
+
+### JSON, CSV and DROID CSV
+
+I gave my_results a .yaml extension because the default output format is [YAML](http://yaml.org/). You can switch the output to JSON, CSV or DROID CSV with the `-json`, `-csv` and `-droid` flags:
+
+    sf -json DIR > my_results.json
+    sf -csv DIR > my_results.csv
+    sf -droid DIR > my_results.csv
+
 ## Scanning archive formats (zip, tar, gzip, warc, arc)
 
 By default, siegfried does not scan within archive formats. To scan within the contents of zip, tar, gzip, warc or arc files use the `-z` flag:
@@ -46,21 +60,6 @@ If you give `-` instead of a file or directory argument, `sf` will read a list o
 If you forget a command or option, use `sf -help` for a list of options.
 
 # Working with siegfried output
-
-## Saving output to files
-
-Siegfried's output has been designed to print nicely in terminals but oftentimes you'll want to keep the scan results. To do this, simply **redirect** (`>`) the output to a results file:
-
-    sf DIR > my_results.yaml
-
-### JSON, CSV and DROID CSV
-
-I gave my_results a .yaml extension because the default output format is [YAML](http://yaml.org/). You can switch the output to JSON, CSV or DROID CSV with the `-json`, `-csv` and `-droid` flags:
-
-    sf -json DIR > my_results.json
-    sf -csv DIR > my_results.csv
-    sf -droid DIR > my_results.csv
-
 ### Logging
 
 The `-log` flag reports progress, errors, warnings, knowns, unknowns, and slow and debug information to either stderr or stdout.
