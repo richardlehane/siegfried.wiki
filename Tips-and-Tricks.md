@@ -22,7 +22,7 @@ Running this with `sf -sig pdfscan.sig DIR` will give us all the matching signat
 
 `roy build -limit @pdfcore -name pdffilter pdffilter.sig`
 
-The @pdfcore set doesn't contain wildcard PDF signatures like PDF/A so runs a lot faster than a full PDF signature set. We can then run this filter over our directory, piping all the PDF files to a second `sf` process that does the full PDF scan (the `known` flag means we just emit filenames and the `-` at the end of the second command ranges over that list):
+The @pdfcore set doesn't contain wildcard PDF signatures like PDF/A so runs a lot faster than a full PDF signature set. We can then run this filter over our directory, piping all the PDF files to a second `sf` process that does the full PDF scan (the `-log known,stdout` command means we just emit filenames to stdout and the `-` flag at the end of the second command ranges over that list):
 
 `sf -sig pdffilter.sig -log known,stdout DIR | sf -sig pdfscan.sig -`
 
@@ -36,7 +36,7 @@ For example, the following `jq` command will isolate all the error and warning i
 
 This is useful for post-processing results files. To access errors and warnings during a scan do:
 
-`sf -log e,w -json DIR`.
+`sf -log e,w -json DIR > my_results.json`.
 
 # Using `mlr` to do two-pass scanning
 
