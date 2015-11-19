@@ -91,9 +91,9 @@ Finally, we can use `mlr` to merge both passes into a single result file:
 
 OK, the team at TNA have just released a big new update of PRONOM ... yay! ... however, the last time you scanned your massive repository you were on PRONOM version 77 and it will take days to do full scan with fresh signatures. 
 
-_How about doing that full scan with a signature file that contains only the signatures that have been added or changed since you last did a scan?_ 
+How about doing that full scan with a signature file that contains _only_ the signatures that have been added or changed since you last did a scan? 
 
-This will be a lot quicker and will also pinpoint all the changes. The [changes set](https://github.com/richardlehane/siegfried/blob/master/cmd/roy/data/sets/changes.json) is designed for this use case.
+This will be _a lot_ quicker and will also pinpoint all the changes. The [changes set](https://github.com/richardlehane/siegfried/blob/master/cmd/roy/data/sets/changes.json) is designed for this use case.
 
 To build a signature file with all changes since version 77 do:
 
