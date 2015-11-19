@@ -6,7 +6,7 @@ The 'filename' field in `sf` results is based on the file path that you give as 
 
 You might prefer absolute paths here instead, such as "filename: c:\Users\richardl\docs\myfile.txt". To get absolute paths you need to give absolute paths as input, e.g. `sf c:\Users\richardl\docs`. 
 
-Rather than type out the full paths, you can use these shortcut (assuming you are already in the right path within your terminal) to get absolute file names in your results:
+Rather than type out the full paths, you can use the following shortcuts (assuming you are already in the right path within your terminal) to get absolute file names in your results:
 
     sf %cd%\docs [on Windows]
     sf $PWD/docs [on unix]
