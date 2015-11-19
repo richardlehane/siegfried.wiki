@@ -2,7 +2,9 @@
 
 # Getting absolute file names in your results
 
-The 'filename' field in `sf` results is based on the file path that you give as input to `sf`. For example, if you give `sf` a relative path as input, such as `sf docs`, you'll get relative paths in your results like "filename: docs\myfile.txt". You might prefer absolute paths here instead, such as "filename: c:\Users\richardl\docs\myfile.txt". To get absolute paths you need to give absolute paths as input, e.g. `sf c:\Users\richardl\docs`. 
+The 'filename' field in `sf` results is based on the file path that you give as input to `sf`. For example, if you give `sf` a relative path as input, such as `sf docs`, you'll get relative paths in your results like "filename: docs\myfile.txt". 
+
+You might prefer absolute paths here instead, such as "filename: c:\Users\richardl\docs\myfile.txt". To get absolute paths you need to give absolute paths as input, e.g. `sf c:\Users\richardl\docs`. 
 
 Rather than type out the full paths, you can use these shortcut (assuming you are already in the right path within your terminal) to get absolute file names in your results:
 
