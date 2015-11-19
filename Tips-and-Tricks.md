@@ -29,11 +29,11 @@ We can get all matching signatures with `sf` if we turn off signature prioritisa
 
 `roy build -limit @pdf -nopriority -name pdfscan pdfscan.sig`
 
-Running this with `sf -sig pdfscan.sig DIR` will give us all the matching signatures for PDFs in that directory. But what happens if that directory also contains other file types? In that case, we'll end up with a lot of UNKNOWNs that we might not want in our output. Let's filter these out by creating a second signature file that just isolates PDF files:
+Running this with `sf -sig pdfscan.sig DIR` will give us all the matching signatures for PDFs in that directory. But what happens if that directory also contains other file types? In that case, we'll end up with many UNKNOWNs that we might not want in our output. Let's filter these out by creating a second signature file that just isolates PDF files:
 
 `roy build -limit @pdfcore -name pdffilter pdffilter.sig`
 
-The @pdfcore set doesn't contain wildcard PDF signatures like PDF/A so runs a lot faster than a full PDF signature set. We can then run this filter over our directory, piping all the PDF files to a second `sf` process that does the full PDF scan (the `-log known,stdout` command means we just emit filenames to stdout and the `-` flag at the end of the second command ranges over that list):
+The @pdfcore set doesn't contain wildcard PDF signatures like PDF/A so runs much faster than a full PDF signature set. We can then run this filter over our directory, piping all the PDF files to a second `sf` process that does the full PDF scan (the `-log known,stdout` command means we just emit filenames to stdout and the `-` flag at the end of the second command ranges over that list):
 
 `sf -sig pdffilter.sig -log known,stdout DIR | sf -sig pdfscan.sig -`
 
@@ -153,7 +153,7 @@ We can now use this command to do a deep scan of all DOCX files in a directory (
 
 There may be occasions where you'd like to access some of the ancillary functionality of `sf` (listing contents of directories, listing contents of compressed files, computing file hashes, etc.) but not perform any identification.
 
-Doing this sort of thing will be a lot quicker with an empty identifier. You can create such a signature file by adding a non-puid limit, e.g.:
+Doing this sort of thing will be quicker with an empty identifier. You can create such a signature file by adding a non-puid limit, e.g.:
 
 `roy build -limit null -name empty empty.sig` [note due to a `roy` bug you'll need to add the -noreports flag to this line unless you are on >= sf 1.3.1]
 
