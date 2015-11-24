@@ -57,11 +57,13 @@ If you give `-` instead of a file or directory argument, `sf` will read a list o
 
 ## Throttling directory scans
 
-If you use the `throttle [Duration]` flag, `sf` will pause between files when scanning directories. For example:
+If you use the `-throttle [Duration]` flag, `sf` will pause between files when scanning directories. For example:
 
     sf -throttle 50ms DIR
 
-will pause for 50 milliseconds between each file. This flag can be useful if you encounter bandwidth issues running `sf`.
+will pause for 50 milliseconds between each file scan.
+
+This flag can be useful if you encounter bandwidth issues running `sf`.
 
 ## Help
 
