@@ -55,6 +55,14 @@ If you give `-` instead of a file or directory argument, `sf` will read a list o
     find */*.doc | sf -     [on Mac or Linux]
     dir /b /s *.doc | sf -  [on Win]
 
+## Throttling directory scans
+
+If you use the `throttle [Duration]` flag, `sf` will pause between files when scanning directories. For example:
+
+    sf -throttle 50ms DIR
+
+will pause for 50 milliseconds between each file. This flag can be useful if you encounter bandwidth issues running `sf`.
+
 ## Help
 
 If you forget a command or option, use `sf -help` for a list of options.
