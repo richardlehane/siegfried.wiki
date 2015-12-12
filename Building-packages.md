@@ -1,5 +1,9 @@
 # Deb
 
+Try: 
+  
+    https://github.com/Debian/dh-make-golang
+    https://people.debian.org/~stapelberg//2015/07/27/dh-make-golang.html
 On a digital ocean debian wheezy droplet:
 
 _install debhelper, dh-golang, and relevant archivematica go pkgs_
