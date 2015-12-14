@@ -1,31 +1,17 @@
 # Deb
 
-Try: 
-  
-    https://github.com/Debian/dh-make-golang
-    https://people.debian.org/~stapelberg//2015/07/27/dh-make-golang.html
-On a digital ocean debian wheezy droplet:
+Minimal binary packaging following: http://ubuntuforums.org/showthread.php?t=910717
 
-_install debhelper, dh-golang, and relevant archivematica go pkgs_
-
-    sudo apt-get install python-software-properties
-    sudo add-apt-repository ppa:archivematica/go
-    sudo nano /etc/apt/sources.list.d/archivematica-go-wheezy.list (change wheezy to trusty)
-    sudo nano /etc/apt/sources.list (add line deb http://http.debian.net/debian wheezy-backports main)
-    sudo apt-get update
-    sudo apt-get install build-essential debhelper dh-make dh-golang quilt golang-richardlehane-match-dev golang-richardlehane-mscfb-dev
-
-_grab latest release and unpack_
-
-    wget https://github.com/richardlehane/siegfried/archive/v1.1.0.tar.gz
-    mv v1.1.0.tar.gz siegfried-v1.1.0.tar.gz
-    tar xvzf siegfried-v1.1.0.targ.gz
-    cd siegfried-v1.1.0
-
-_build ??_
-
-    ?? 
-    dpkg-buildpackage -us -uc
+Steps:
+1. checkout master
+2. build with the brew tag `go install -a -tags brew`
+3. in DEBIAN/control: update version and size (use `du -s /usr`)
+4. build: `dpkg-deb --build siegfried_1.4.2-1`
+5. test: `sudo dpkg -i siegfried_1.4.2-1.deb`
+6. clean: `sudo dpkg -r siegfried` to remove
+7. rename with _amd64 
+8. finally: `gpg --armor --detach-sign siegfried_1.4.2-1_amd64.deb`
+9. publish: in bintray, create new version (with release notes) and upload files (selecting wheezy, main, amd64)
 
 # Brew
 
