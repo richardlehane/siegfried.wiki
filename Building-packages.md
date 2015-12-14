@@ -3,6 +3,7 @@
 Minimal binary packaging following: http://ubuntuforums.org/showthread.php?t=910717
 
 Steps:
+
 1. checkout master
 2. build with the brew tag `go install -a -tags brew`
 3. in DEBIAN/control: update version and size (use `du -s /usr`)
