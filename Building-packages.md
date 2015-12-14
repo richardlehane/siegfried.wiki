@@ -1,4 +1,4 @@
-# Deb
+# Debian Bintray
 
 Minimal binary packaging following: http://ubuntuforums.org/showthread.php?t=910717
 
