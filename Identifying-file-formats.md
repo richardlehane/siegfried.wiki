@@ -72,7 +72,7 @@ If you forget a command or option, use `sf -help` for a list of options.
 # Working with siegfried output
 ### Logging
 
-The `-log` flag reports progress, errors, warnings, knowns, unknowns, and slow and debug information to either stderr or stdout.
+The `-log` flag reports progress, time, errors, warnings, knowns, unknowns, and slow and debug information to either stderr or stdout.
 
 For example, if you're scanning a large directory, you might like to see the progress of your scan. You can do this with `-log progress`:
 
@@ -83,6 +83,7 @@ This command reports progress to stderr (the default output).
 The `-log` flag takes the following options:
 
     progress OR p
+    time or t
     error OR err OR e
     warning OR warn OR w
     known OR k
@@ -91,7 +92,7 @@ The `-log` flag takes the following options:
     slow OR s
     stdout OR out OR o
    
-You can combine any of these options in comma-separated strings e.g. `-log e,w` will report all errors and warnings to stderr. `-log u,o` will report all unknowns to stdout (when you direct `-log` to stdout it takes the place of the normal result output).
+You can combine any of these options in comma-separated strings e.g. `-log e,w` reports all errors and warnings to stderr. `-log p,t,e` reports progress, errors and time elapsed. `-log u,o` reports unknowns to stdout (when you direct `-log` to stdout it replaces the normal result output).
 
 ### Knowns and Unknowns
 
