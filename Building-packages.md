@@ -4,11 +4,11 @@
 
 `git merge develop`
 
-`git tag -a v1.4.3 -m "Version 1.4.3"`
-
 `git push origin master`
 
 `git checkout develop`
+
+(Within github UI create release.)
 
 # Debian Bintray
 
