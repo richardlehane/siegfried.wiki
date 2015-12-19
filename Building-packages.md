@@ -1,9 +1,13 @@
 # Git
 
 `git checkout master`
+
 `git merge develop`
+
 `git tag -a v1.4.3 -m "Version 1.4.3"`
+
 `git push origin master`
+
 `git checkout develop`
 
 # Debian Bintray
