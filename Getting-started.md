@@ -7,7 +7,7 @@ If you are on a Windows system (32-bit or 64-bit), the easiest way to install si
 1.  download the latest install package from the [releases page](https://github.com/richardlehane/siegfried/releases) and 
 2. copy the executable files into a location in your system's path. 
 
-E.g. create a `c:\utils` folder and copy the executable files (sf.exe and roy.exe) there. Follow this [guide](http://www.computerhope.com/issues/ch000549.htm) to add `c:\utils` to your system's path.
+> E.g. create a `c:\utils` folder and copy the executable files (sf.exe and roy.exe) there. Follow this [guide](http://www.computerhope.com/issues/ch000549.htm) to add `c:\utils` to your system's path.
 
 You should now be able to run `sf` from the [command prompt](http://windows.microsoft.com/en-au/windows-vista/open-a-command-prompt-window).
 
