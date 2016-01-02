@@ -26,11 +26,11 @@ In order to start identifying files, you will need to install a signature file. 
 
 The simplest way to install on OSX and Linux (ubuntu), is to use the [brew](http://brew.sh/) or ubuntu packages.
 
-For OS X:
+### Mac Homebrew (or [Linuxbrew](http://brew.sh/linuxbrew/)):
 
     brew install mistydemeo/digipres/siegfried
 
-For Ubuntu/Debian (64 bit):
+### Ubuntu/Debian (64 bit):
 
     wget -qO - https://bintray.com/user/downloadSubjectPublicKey?username=bintray | sudo apt-key add -
     echo "deb http://dl.bintray.com/siegfried/debian wheezy main" | sudo tee -a /etc/apt/sources.list
