@@ -1,3 +1,11 @@
+# Prep
+
+Update readme
+
+Update config
+
+`go test github.com/richardlehane/siegfried/cmd/roy` (update sigs)
+
 # Git
 
 `git checkout master`
