@@ -37,6 +37,8 @@ Steps:
 # Brew
 
 - Fetch latest from mistydemeo/digipres (https://help.github.com/articles/merging-an-upstream-repository-into-your-fork/)
+  1. `git checkout master`
+  2. `git pull https://github.com/mistydemeo/homebrew-digipres.git master`
 - Create new branch for release e.g. `git checkout -b sf143`
 - Update siegfried.rb (sha256sum to get hash of tar ball / or `shasum -a 256 ...`)
 - Test: brew install ~/Dropbox/programming/projects/siegfried/homebrew-digipres/siegfried.rb
