@@ -183,3 +183,19 @@ You view the matching bytes with:
 
 _The `-s` flag seeks to the given offset, and the `-l` flag returns the given length in bytes._
  
+# Identifying plain text encodings
+
+Siegfried runs its text matching algorithm if a file has a ".txt" extension or if it will otherwise be reported as UNKNOWN. Text matching doesn't run when a file has been matched by its extension because we don't want to override potentially more precise identifications (like javascript or css) with a generic plain text identification.
+
+However, there may be cases where you would like to run text matching anyway, for example because you are uncertain that the extension-based matches you are getting are accurate or if you'd like information about the type of text encoding (ASCII, UTF8 etc.) used in text-based formats.
+
+You can force text matching to run in all cases by adding a second, text-only identifier to your signature file:
+
+`roy add -limit x-fmt/111 -name "text only"`
+
+This will result in two identifications for each file: 1) a PRONOM identification and 2) a text identification. Encoding information, if text is detected, will be in the basis field.
+
+You can also run `sf` as a standalone text identification tool by making a text-only signature file:
+
+`roy build -limit x-fmt/111 -name "text only" text.sig`
+`sf -sig text.sig DIR`
