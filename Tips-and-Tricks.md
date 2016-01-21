@@ -195,8 +195,10 @@ You can force text matching to run in all cases by adding a second, text-only id
 
 This will result in two identifications for each file: 1) a PRONOM identification and 2) a text identification. Encoding information, if text is detected, will be in the basis field of the text identification.
 
-You can also run `sf` as a standalone text identification tool by making a text-only signature file:
+You can also run `sf` as a standalone text identification tool by building a text-only signature file:
 
 `roy build -limit x-fmt/111 -name "text only" text.sig`
 
 `sf -sig text.sig DIR`
+
+** This tip inspired by Ross Spencer query: [https://github.com/richardlehane/siegfried/issues/67](https://github.com/richardlehane/siegfried/issues/67) **
