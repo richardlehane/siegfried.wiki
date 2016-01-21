@@ -201,4 +201,4 @@ You can also run `sf` as a standalone text identification tool by building a tex
 
 `sf -sig text.sig DIR`
 
-** This tip inspired by Ross Spencer query: [https://github.com/richardlehane/siegfried/issues/67](https://github.com/richardlehane/siegfried/issues/67) **
+*This tip inspired by Ross Spencer query: [https://github.com/richardlehane/siegfried/issues/67](https://github.com/richardlehane/siegfried/issues/67)*
