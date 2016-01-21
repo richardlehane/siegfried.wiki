@@ -198,4 +198,5 @@ This will result in two identifications for each file: 1) a PRONOM identificatio
 You can also run `sf` as a standalone text identification tool by making a text-only signature file:
 
 `roy build -limit x-fmt/111 -name "text only" text.sig`
+
 `sf -sig text.sig DIR`
