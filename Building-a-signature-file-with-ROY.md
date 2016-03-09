@@ -100,9 +100,9 @@ Here are the flags you can apply:
 
 `roy build -noreports` (build an identifier using the DROID file alone and not PRONOM XML reports)
 
-`roy build -limit fmt/1,fmt/2,fmt/3` (limit the identifier to certain format IDs)
+`roy build -limit fmt/1,fmt/2,fmt/3` (limit the identifier to certain formats)
 
-`roy build -exclude fmt/1,fmt/2,fmt/3` (exclude format IDS from the identifier)
+`roy build -exclude fmt/1,fmt/2,fmt/3` (exclude formats from the identifier)
 
 `roy build -extend custom-fmt1.xml,custom-fmt2.xml` (add custom signatures in DROID format e.g. using [this utility](http://exponentialdecay.co.uk/sd/index.htm). Custom signature should be placed in a **custom** directory within your **home** directory)
 
