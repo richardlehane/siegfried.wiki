@@ -124,6 +124,12 @@ For example:
 
 The last part **speedy.sig** is the signature name and the `-name` flag names the identifier.
 
+## Describing your modifications
+
+When `roy` builds your signature file it will automatically populate a "details" field with information about all the modifications you have made. This information goes into the provenance block at the beginning of `sf` results. You can override this "details" field, to provide your own description, with the `-details` flag. 
+
+E.g. `roy build -exclude @pdf -details "Sorry posterity... I don't care about provenance!" evil.sig`
+
 ## One signature file, multiple identifiers
 
 A single signature file can contain one or more identifiers. 
@@ -139,6 +145,5 @@ For example:
 `roy add -name "version 10" -droid DroidSignatureFile_Version10.xml -noreports -nocontainer history.sig` (add an additional identifier with an older signature file. Use `-noreports` if you don't have old PRONOM XML reports lying around.)
 
 ## Inspecting your handiwork
-
 
 `roy` has an `inspect` command for viewing the contents of signature files, see [Inspect and Debug](https://github.com/richardlehane/siegfried/wiki/Inspect-and-Debug)
