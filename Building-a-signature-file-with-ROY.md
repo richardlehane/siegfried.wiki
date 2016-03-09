@@ -16,7 +16,7 @@ This guide describes how you can use the `roy` tool to build custom signature fi
 
 #### Home directory
 
-In order to build a signature file, `roy` needs to the know the location of source signature files (e.g. DROID, DROID container, PRONOM reports, and Tika and freedesktop.org MIME Info files). It also needs to know where the signature file should be loaded from / saved to. The `sf` tool and `roy` both share a **home directory** where all this information is normally located. You can find your home directory by invoking either of those tools with the `-help` flag. You can set a custom home directory for both tools with the `-home` flag.
+In order to build a signature file, `roy` needs to the know the location of source signature files (e.g. DROID, DROID container, PRONOM reports, and Tika and freedesktop.org MIME-info files). It also needs to know where the signature file should be loaded from / saved to. The `sf` tool and `roy` both share a **home directory** where all this information is normally located. You can find your home directory by invoking either of those tools with the `-help` flag. You can set a custom home directory for both tools with the `-home` flag.
 
 > **Quick setup**: Copy and extract the contents of the latest data.zip file on the [releases page](https://github.com/richardlehane/siegfried/) page into your home directory and you can skip the rest of this section and start modifying signature files.
 
@@ -30,15 +30,15 @@ In normal usage, the DROID file is only used as a list of all current puids. The
 
 You can, if you prefer, build a PRONOM signature file without reports and using only the DROID file. To do this, use the flag `-noreports`.
 
-#### Apache Tika and freedesktop.org MIME Info signature files
+#### Apache Tika and freedesktop.org MIME-info signature files
 
-If you want to build a MIME Info signature file, you'll need a copy of the latest signatures from Apache Tika or freedesktop.org.
+If you want to build a MIME-info signature file, you'll need a copy of the latest signatures from Apache Tika or freedesktop.org.
 
-Apache Tika MIME Info files (tika-mimetypes.xml) are available for download with Tika source code: [http://tika.apache.org/download.html](http://tika.apache.org/download.html). The freedesktop.org MIME Info files are available at: [https://freedesktop.org/wiki/Software/shared-mime-info/](https://freedesktop.org/wiki/Software/shared-mime-info/).
+Apache Tika MIME-info files (tika-mimetypes.xml) are available for download with the Tika source code: [http://tika.apache.org/download.html](http://tika.apache.org/download.html). The freedesktop.org MIME-info files are available at: [https://freedesktop.org/wiki/Software/shared-mime-info/](https://freedesktop.org/wiki/Software/shared-mime-info/).
 
 #### Format sets (optional step)
 
-One of the v1.1 features is format sets. This is a convenience mechanism to support signature customisation with `roy`. The `-limit` and `-exclude` flags take comma-separated lists of puids to limit a signature to a selection of puids or to exclude a selection of puids. The sets feature makes these flags a bit more functional by allowing commands like:
+Format sets are a convenience mechanism to support signature customisation with `roy`. The `-limit` and `-exclude` flags take comma-separated lists of format IDs to limit a signature to a selection of formats or to exclude a selection. The sets feature makes these flags a bit more functional by allowing commands like:
 
 `roy build -limit @pdf`
 
@@ -52,18 +52,29 @@ The sets feature works like a macro: it looks at any json files in a **sets** di
 
 To use this feature, you'll need to create that **sets** directory and add your own format sets there. You can also copy sets files from the [siegfried repository]([https://github.com/richardlehane/siegfried/blob/master/cmd/roy/data/sets) and use those (currently only for PDF - [contributions welcome](https://github.com/richardlehane/siegfried/wiki/Cool-tasks)).
 
-#### Setup... in three steps
+#### Setup... in five steps
 
 So, to recap, if you want to build your own signature file you need to:
 
 1. identify where your **home directory** is located (or select a custom one with the `-home` flag)
 2. copy DROID and container files from the TNA's website into that home directory
 3. invoke the `roy harvest` command to download PRONOM reports
-4. (optional) create a **sets** directory and create/copy format sets there.
+4. download the Apache Tika and freedesktop.org MIME-info files
+5. (optional) create a **sets** directory and create/copy format sets there.
 
 ## Build
 
-Once you've done all that, simply invoking `roy build` is enough to create a new signature file. This will build a **pronom.sig** file identical to the signature file distributed by the siegfried update service (`sf -update`).
+Once you've done all that, simply invoking `roy build` is enough to create a new signature file. This will build a **default.sig** file identical to the signature file distributed by the siegfried update service (`sf -update`). The default signature file contains a single identifier based on the latest release of the PRONOM database.
+
+## Building a MIME-info signature file
+
+The `roy build` command assumes that you are creating a PRONOM signature file by default. To build a MIME-info signature file instead, use the `-mi` flag with the name of the MIME-info signature file: 
+
+e.g. `roy build -mi tika-mimetypes.xml`
+
+As a convenience, you can just use "tika" instead of "tika-mimetypes.xml" and "freedesktop" instead of "freedesktop.org.xml". The `-mi` flag also works with the `roy add` command (which is described further below):
+
+e.g. `roy add -mi freedesktop`
 
 ## Customisable
 
@@ -71,23 +82,25 @@ You may, of course, want to do more with your signature file and `roy` has a num
 
 Here is a selection of the flags you can apply:
 
-`roy build -bof 16000` (set a maximum beginning of file offset for sequence matching)
+`roy build -bof 16000` (set a maximum beginning of file offset for byte sequence matching)
 
-`roy build -eof 8000` (set a maximum end of file offset for sequence matching)
+`roy build -eof 8000` (set a maximum end of file offset for byte sequence matching)
 
-`roy build -noeof` (trim end of file segments from signatures)
+`roy build -noeof` (trim end of file segments from byte signatures)
 
 `roy build -nocontainer` (build an identifier without container signatures)
 
 `roy build -notext` (build an identifier without a text matcher)
 
-`roy build -noext` (build an identifier without an extension matcher)
+`roy build -noname` (build an identifier without a filename matcher)
+
+`roy build -noxml` (build an identifier without an XML matcher)
 
 `roy build -noreports` (build an identifier using the DROID file alone and not PRONOM XML reports)
 
-`roy build -limit fmt/1,fmt/2,fmt/3` (limit the identifier to certain PUIDs)
+`roy build -limit fmt/1,fmt/2,fmt/3` (limit the identifier to certain format IDs)
 
-`roy build -exclude fmt/1,fmt/2,fmt/3` (exclude PUIDS from the identifier)
+`roy build -exclude fmt/1,fmt/2,fmt/3` (exclude format IDS from the identifier)
 
 `roy build -extend custom-fmt1.xml,custom-fmt2.xml` (add custom signatures in DROID format e.g. using [this utility](http://exponentialdecay.co.uk/sd/index.htm). Custom signature should be placed in a **custom** directory within your **home** directory)
 
@@ -101,7 +114,7 @@ Here is a selection of the flags you can apply:
 
 ## Naming your signature file and your identifier
 
-All of the commands above will work but they will override your default **pronom.sig** file. Since any of these constraints will alter the PRONOM signatures, it is best practice to use a different signature name and a different identifier name.
+All of the commands above will work but they will override your default **default.sig** file. Since any of these constraints will alter the PRONOM signatures, it is best practice to use a different signature name and a different identifier name.
 
 For example:
 
@@ -113,7 +126,7 @@ The last part **speedy.sig** is the signature name and the `-name` flag names th
 
 A single signature file can contain one or more identifiers. 
 
-**Identifiers** are sets of format signatures with a common identity. When you run the `sf` tool, all the identifiers are listed in the "provenance" block at the head of the results and each identifier will report its results for every file matched. Siegfried's design means you can add additional identifiers without incurring significant additional runtime cost (i.e. a second identifier won't double the matching time). The main purpose of this feature is to enable future support for additional signature formats. But you may want to build signature files with multiple identifiers for other reasons: for example, to view changes in signature files over time or to test the effects of various signature customisations on sample files. 
+**Identifiers** are sets of format signatures with a common identity. When you run the `sf` tool, all the identifiers are listed in the "provenance" block at the head of the results and each identifier will report its results for every file matched. Siegfried's design means you can add additional identifiers without incurring significant additional runtime cost (i.e. a second identifier won't double the matching time). The main purpose of this feature is to enable support for additional signature formats. But you may want to build signature files with multiple identifiers for other reasons: for example, to view changes in signature files over time or to test the effects of various signature customisations on sample files. 
 
 To create a signature file with multiple identifiers you first use `roy build` to create a signature file with one identifier and then `roy add` to add additional identifiers. `roy add` accepts the same arguments as `roy build`: the only difference is that `roy build` creates a new signature file while `roy add` adds a new identifier to an existing signature file.
 
