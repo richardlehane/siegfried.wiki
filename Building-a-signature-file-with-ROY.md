@@ -52,7 +52,7 @@ Sets can also be used with the `-extend` and `-extendc` flags for adding lists o
 
 The sets feature works like a macro: it looks at any json files in a **sets** directory (within your siegfried "home" directory) for definitions of format sets. Any formats with the '@' prefix are expanded to the contents of those sets. Here is [an example of a sets file for pdf](https://github.com/richardlehane/siegfried/blob/master/cmd/roy/data/sets/pdf.json). This expansion is recursive: you can include sets within larger sets. You can also refer to sets across set files (so could create a separate 'office.json' file that has references to the pdf sets).
 
-To use this feature, you'll need to create that **sets** directory and add your own format sets there. You can also copy sets files from the [siegfried repository]([https://github.com/richardlehane/siegfried/blob/master/cmd/roy/data/sets) and use those (currently only for PDF - [contributions welcome](https://github.com/richardlehane/siegfried/wiki/Cool-tasks)).
+To use this feature, you'll need to create that **sets** directory and add your own format sets there. You can also copy sets files from the [siegfried repository]([https://github.com/richardlehane/siegfried/blob/master/cmd/roy/data/sets) ([contributions welcome](https://github.com/richardlehane/siegfried/wiki/Cool-tasks)).
 
 ### Setup... in five steps
 
