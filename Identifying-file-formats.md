@@ -124,7 +124,7 @@ You can even pipe results from these commands back to `sf` itself. For example, 
 
 The first block of information in siegfried output gives a technical provenance for the scan. 
 
-This includes information about siegfried (version number), about the date and time of the scan, about the signature file (name and date created), and about the identifiers within that signature file. The default signature file (pronom.sig) includes a single identifier named "pronom". In the "details" field for an identifier you'll see the versions of DROID signature files used to create the identifier as well as any modifications made to it (e.g. limited BOF, extensions etc.). No modifications are made to the default signature file's PRONOM identifier.
+This includes information about siegfried (version number), about the date and time of the scan, about the signature file (name and date created), and about the identifiers within that signature file. The default signature file (default.sig) includes a single identifier named "pronom". In the "details" field for an identifier you'll see the versions of DROID signature files used to create the identifier as well as any modifications made to it (e.g. limited BOF, extensions etc.). No modifications are made to the default signature file's PRONOM identifier.
 
 ### File fields
 
@@ -138,7 +138,7 @@ The third block of information in siegfried output is a list of matches reported
 
 For each match you will see:
 *  the name of the identifier returning the match (just "pronom" if you are using the default signature file)
-*  the puid (a unique [PRONOM](http://apps.nationalarchives.gov.uk/pronom) identifier or the special value "UNKNOWN")
+*  the format ID (a unique identifier or the special value "UNKNOWN")
 * the format's name, version and MIME type
 * the basis for the match
 * and any warnings.
