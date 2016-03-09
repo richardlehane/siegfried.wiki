@@ -1,42 +1,44 @@
-# Siegfried signature files
-
-When `sf` runs, it defaults to a standard signature file (usually `defaults.sig`). You can choose a custom signature file with this command:
-
-`sf -sig custom.sig FILE`
-
 This guide describes how you can use the `roy` tool to build custom signature files.
 
-## Getting started
+> **Note**: When `sf` runs, it defaults to a standard signature file (usually `defaults.sig`). You can choose a custom signature file with the `-sig` flag `sf -sig custom.sig FILE`.
 
-### Install
+# Getting started
 
-`roy` is bundled with the windows releases. Simply copy the executable into a location in your PATH. If you are on Ubuntu or OS/X, `roy` is installed with the homebrew and Ubuntu packages. If you are on a different OS, you can compile `roy` with [golang](http://www.golang.org) installed. Just use `go install github.com/richardlehane/siegfried/cmd/roy`.
+## Install
 
-### Setup
+`roy` is bundled with the windows releases. Simply copy the executable into a location in your PATH. 
 
-#### Home directory
+If you are on Ubuntu or OS/X, `roy` is installed with the homebrew and Ubuntu packages. 
+
+If you are on a different OS, you can compile `roy` with [golang](http://www.golang.org) installed. Just use `go install github.com/richardlehane/siegfried/cmd/roy`.
+
+## Setup
+
+### Home directory
 
 In order to build a signature file, `roy` needs to the know the location of source signature files (e.g. DROID, DROID container, PRONOM reports, and Tika and freedesktop.org MIME-info files). It also needs to know where the signature file should be loaded from / saved to. The `sf` tool and `roy` both share a **home directory** where all this information is normally located. You can find your home directory by invoking either of those tools with the `-help` flag. You can set a custom home directory for both tools with the `-home` flag.
 
 > **Quick setup**: Copy and extract the contents of the latest data.zip file on the [releases page](https://github.com/richardlehane/siegfried/) page into your home directory and you can skip the rest of this section and start modifying signature files.
 
-#### DROID and container signature files
+### DROID and container signature files
 
 If you want to build your own PRONOM signature file, you'll need copies of recent DROID signature and container files in your home directory. You can find these signature files on the TNA's website: [http://www.nationalarchives.gov.uk/aboutapps/pronom/droid-signature-files.htm](http://www.nationalarchives.gov.uk/aboutapps/pronom/droid-signature-files.htm). By default, the latest files in your home directory will be used. You can apply the `-droid` or `-container` flags to choose specific versions.
 
-#### PRONOM reports
+### PRONOM reports
 
 In normal usage, the DROID file is only used as a list of all current puids. The XML Report files from the TNA's [PRONOM website](http://apps.nationalarchives.gov.uk/PRONOM/Default.aspx) are preferred as the primary sources for building the signature. In order to build a signature in this way you need copies of all these reports. The `roy harvest` command will download these for you into a **reports directory** within your home directory. This runs fairly quickly but if you are on a slow connection you may find it times out before completion. You can use the timeout flag (`roy harvest -timeout 5m`). You can select a different reports directory with the `-reports` flag. 
 
 You can, if you prefer, build a PRONOM signature file without reports and using only the DROID file. To do this, use the flag `-noreports`.
 
-#### Apache Tika and freedesktop.org MIME-info signature files
+### Apache Tika and freedesktop.org MIME-info signature files
 
-If you want to build a MIME-info signature file, you'll need a copy of the latest signatures from Apache Tika or freedesktop.org.
+If you want to build a MIME-info signature file, you'll need a copy of the latest signature files from Apache Tika or freedesktop.org.
 
-Apache Tika MIME-info files (tika-mimetypes.xml) are available for download with the Tika source code: [http://tika.apache.org/download.html](http://tika.apache.org/download.html). The freedesktop.org MIME-info files are available at: [https://freedesktop.org/wiki/Software/shared-mime-info/](https://freedesktop.org/wiki/Software/shared-mime-info/).
+Apache Tika MIME-info files (tika-mimetypes.xml) are available for download with the Tika source code: [http://tika.apache.org/download.html](http://tika.apache.org/download.html). 
 
-#### Format sets (optional step)
+The freedesktop.org MIME-info files are available at: [https://freedesktop.org/wiki/Software/shared-mime-info/](https://freedesktop.org/wiki/Software/shared-mime-info/).
+
+### Format sets (optional step)
 
 Format sets are a convenience mechanism to support signature customisation with `roy`. The `-limit` and `-exclude` flags take comma-separated lists of format IDs to limit a signature to a selection of formats or to exclude a selection. The sets feature makes these flags a bit more functional by allowing commands like:
 
@@ -52,7 +54,7 @@ The sets feature works like a macro: it looks at any json files in a **sets** di
 
 To use this feature, you'll need to create that **sets** directory and add your own format sets there. You can also copy sets files from the [siegfried repository]([https://github.com/richardlehane/siegfried/blob/master/cmd/roy/data/sets) and use those (currently only for PDF - [contributions welcome](https://github.com/richardlehane/siegfried/wiki/Cool-tasks)).
 
-#### Setup... in five steps
+### Setup... in five steps
 
 So, to recap, if you want to build your own signature file you need to:
 
@@ -66,7 +68,7 @@ So, to recap, if you want to build your own signature file you need to:
 
 Once you've done all that, simply invoking `roy build` is enough to create a new signature file. This will build a **default.sig** file identical to the signature file distributed by the siegfried update service (`sf -update`). The default signature file contains a single identifier based on the latest release of the PRONOM database.
 
-## Building a MIME-info signature file
+### A MIME-info signature file
 
 The `roy build` command assumes that you are creating a PRONOM signature file by default. To build a MIME-info signature file instead, use the `-mi` flag with the name of the MIME-info signature file: 
 
@@ -78,9 +80,9 @@ e.g. `roy add -mi freedesktop`
 
 ## Customisable
 
-You may, of course, want to do more with your signature file and `roy` has a number of options that you can apply during the build process.
+`roy` has a number of options for further customising your signature files.
 
-Here is a selection of the flags you can apply:
+Here are the flags you can apply:
 
 `roy build -bof 16000` (set a maximum beginning of file offset for byte sequence matching)
 
@@ -114,7 +116,7 @@ Here is a selection of the flags you can apply:
 
 ## Naming your signature file and your identifier
 
-All of the commands above will work but they will override your default **default.sig** file. Since any of these constraints will alter the PRONOM signatures, it is best practice to use a different signature name and a different identifier name.
+All of the commands above will work but they will override your default **default.sig** file. Since many of these constraints will alter the way that files are identified, it is best practice to use a different signature name and a different identifier name.
 
 For example:
 
