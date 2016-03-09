@@ -2,6 +2,10 @@ This guide describes how you can use the `roy` tool to build custom signature fi
 
 > **Note**: When `sf` runs, it defaults to a standard signature file (usually `defaults.sig`). You can choose a custom signature file with the `-sig` flag, i.e. `sf -sig custom.sig FILE`.
 
+## Example
+
+[![asciicast](https://asciinema.org/a/ernm49loq5ofuj48ywlvg7xq6.png)](https://asciinema.org/a/ernm49loq5ofuj48ywlvg7xq6)
+
 # Getting started
 
 ## Install
