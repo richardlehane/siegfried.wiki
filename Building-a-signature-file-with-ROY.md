@@ -1,10 +1,11 @@
 # Siegfried signature files
 
-When `sf` runs, it will default to a standard signature file (usually `pronom.sig`). You can choose a custom signature file with this command:
+When `sf` runs, it defaults to a standard signature file (usually `defaults.sig`). You can choose a custom signature file with this command:
 
 `sf -sig custom.sig FILE`
 
 This guide describes how you can use the `roy` tool to build custom signature files.
+
 ## Getting started
 
 ### Install
@@ -15,19 +16,25 @@ This guide describes how you can use the `roy` tool to build custom signature fi
 
 #### Home directory
 
-In order to build a signature file, `roy` needs to the know the location of DROID and container signature files, as well as PRONOM reports. It also needs to know where the signature file should be loaded from / saved to. The `sf` tool and `roy` both share a **home directory** where all this information is normally located. You can find your home directory by invoking either of those tools with the `-help` flag. You can set a custom home directory for both tools with the `-home` flag.
+In order to build a signature file, `roy` needs to the know the location of source signature files (e.g. DROID, DROID container, PRONOM reports, and Tika and freedesktop.org MIME Info files). It also needs to know where the signature file should be loaded from / saved to. The `sf` tool and `roy` both share a **home directory** where all this information is normally located. You can find your home directory by invoking either of those tools with the `-help` flag. You can set a custom home directory for both tools with the `-home` flag.
 
 > **Quick setup**: Copy and extract the contents of the latest data.zip file on the [releases page](https://github.com/richardlehane/siegfried/) page into your home directory and you can skip the rest of this section and start modifying signature files.
 
 #### DROID and container signature files
 
-If you want to build your own signature file, you'll need copies of recent DROID signature and container files in your home directory. You can find these signature files on the TNA's website: [http://www.nationalarchives.gov.uk/aboutapps/pronom/droid-signature-files.htm](http://www.nationalarchives.gov.uk/aboutapps/pronom/droid-signature-files.htm). By default, the latest files in your home directory will be used. You can apply the `-droid` or `-container` flags to choose specific versions.
+If you want to build your own PRONOM signature file, you'll need copies of recent DROID signature and container files in your home directory. You can find these signature files on the TNA's website: [http://www.nationalarchives.gov.uk/aboutapps/pronom/droid-signature-files.htm](http://www.nationalarchives.gov.uk/aboutapps/pronom/droid-signature-files.htm). By default, the latest files in your home directory will be used. You can apply the `-droid` or `-container` flags to choose specific versions.
 
 #### PRONOM reports
 
 In normal usage, the DROID file is only used as a list of all current puids. The XML Report files from the TNA's [PRONOM website](http://apps.nationalarchives.gov.uk/PRONOM/Default.aspx) are preferred as the primary sources for building the signature. In order to build a signature in this way you need copies of all these reports. The `roy harvest` command will download these for you into a **reports directory** within your home directory. This runs fairly quickly but if you are on a slow connection you may find it times out before completion. You can use the timeout flag (`roy harvest -timeout 5m`). You can select a different reports directory with the `-reports` flag. 
 
-You can, if you prefer, build a signature file without reports and using only the DROID file. To do this, use the flag `-noreports`.
+You can, if you prefer, build a PRONOM signature file without reports and using only the DROID file. To do this, use the flag `-noreports`.
+
+#### Apache Tika and freedesktop.org MIME Info signature files
+
+If you want to build a MIME Info signature file, you'll need a copy of the latest signatures from Apache Tika or freedesktop.org.
+
+Apache Tika MIME Info files (tika-mimetypes.xml) are available for download with Tika source code: [http://tika.apache.org/download.html](http://tika.apache.org/download.html). The freedesktop.org MIME Info files are available at: [https://freedesktop.org/wiki/Software/shared-mime-info/](https://freedesktop.org/wiki/Software/shared-mime-info/).
 
 #### Format sets (optional step)
 
