@@ -4,7 +4,8 @@ This guide describes how you can use the `roy` tool to build custom signature fi
 
 ## Example
 
-[![asciicast](https://asciinema.org/a/ernm49loq5ofuj48ywlvg7xq6.png)](https://asciinema.org/a/ernm49loq5ofuj48ywlvg7xq6)
+
+[![asciicast](https://asciinema.org/a/39270.png)](https://asciinema.org/a/39270)
 
 # Getting started
 
