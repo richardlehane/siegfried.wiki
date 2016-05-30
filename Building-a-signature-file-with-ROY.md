@@ -43,6 +43,8 @@ Apache Tika MIME-info files (tika-mimetypes.xml) are available for download with
 
 The freedesktop.org MIME-info files are available at: [https://freedesktop.org/wiki/Software/shared-mime-info/](https://freedesktop.org/wiki/Software/shared-mime-info/).
 
+> Some other software projects maintain their own, custom MIME-info signature files, for example [UFRaw](http://ufraw.sourceforge.net/). You can use any valid MIME-info file as a source when building signatures. 
+
 ### Format sets (optional step)
 
 Format sets are a convenience mechanism to support signature customisation with `roy`. The `-limit` and `-exclude` flags take comma-separated lists of format IDs to limit a signature to a selection of formats or to exclude a selection. The sets feature makes these flags a bit more functional by allowing commands like:
