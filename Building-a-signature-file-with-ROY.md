@@ -43,7 +43,7 @@ Apache Tika MIME-info files (tika-mimetypes.xml) are available for download with
 
 The freedesktop.org MIME-info files are available at: [https://freedesktop.org/wiki/Software/shared-mime-info/](https://freedesktop.org/wiki/Software/shared-mime-info/).
 
-> Some other software projects maintain their own, custom MIME-info signature files, for example [UFRaw](http://ufraw.sourceforge.net/). You can use any valid MIME-info file as a source when building signatures. 
+> Some other software projects maintain their own, custom MIME-info signature files, for example [UFRaw](http://ufraw.sourceforge.net/) (UFRaw's MIME-info files can be found within the project's source code e.g. [v0.22](https://sourceforge.net/projects/ufraw/files/ufraw/ufraw-0.22/)). You can use any valid MIME-info file as a source when building signatures. 
 
 ### Format sets (optional step)
 
