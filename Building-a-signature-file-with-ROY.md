@@ -115,7 +115,9 @@ Here are the flags you can apply:
 
 `roy build -extend custom-fmt1.xml,custom-fmt2.xml` (add custom signatures in DROID format e.g. using [this utility](http://exponentialdecay.co.uk/sd/index.htm). Custom signature should be placed in a **custom** directory within your **home** directory)
 
-`roy build -nopriority` (build an identifier with no priority rules - this will slow things down but can be useful for debugging e.g. alongside `sf -debug FILE`)
+`roy build -multi exhaustive` (build an identifier that ignores format weights and returns all results - this will slow things down but can be useful for debugging e.g. alongside `sf -debug FILE`)
+
+`roy build -multi single` (build an identifier that is guaranteed to return a single result. In the event of a tie, UNKNOWN is returned with a descriptive warning)
 
 `roy build -extend custom-fmt1.xml -extendc -custom-container-fmt1.xml` (add custom signatures in DROID container format. The DROID container format doesn't include format details such as name and mimetype so these need to be provided in a matching normal DROID extension file. Read this [post](http://openpreservation.org/blog/2016/01/07/droid-container-signature-files-what-they-are-and-how-to-create-them-a-template-and-an-example-or-few/) for more information. Custom signature should be placed in a **custom** directory within your **home** directory) 
 
