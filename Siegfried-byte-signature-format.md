@@ -3,7 +3,7 @@ The Siegfried signature format is implemented using [Go interfaces](http://golan
 # Patterns
 A pattern is a test that is applied to a sequence of bytes.
 
-See the set of methods you need to implement for a pattern here: [http://godoc.org/github.com/richardlehane/siegfried/pkg/core/bytematcher/patterns](http://godoc.org/github.com/richardlehane/siegfried/pkg/core/bytematcher/patterns).
+See the set of methods you need to implement for a pattern here: [http://godoc.org/github.com/richardlehane/siegfried/pkg/core/bytematcher/patterns](https://godoc.org/github.com/richardlehane/siegfried/pkg/core/bytematcher/patterns#Pattern).
 
 # Frames
 A frame encapsulates a pattern with offset information, mediating between the pattern and the bytestream. Offsets can be relative to the start or end of file or relative to a preceding or succeeding frame.
