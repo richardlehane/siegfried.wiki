@@ -45,6 +45,12 @@ The freedesktop.org MIME-info files are available at: [https://freedesktop.org/w
 
 > Some other software projects maintain their own, custom MIME-info signature files, for example [UFRaw](http://ufraw.sourceforge.net/) (UFRaw's MIME-info files can be found within the project's source code e.g. [v0.22](https://sourceforge.net/projects/ufraw/files/ufraw/ufraw-0.22/)). You can use any valid MIME-info file as a source when building signatures. 
 
+### Library of Congress FDDs
+
+To build a Library of Congress FDD signature file, download the latest fddXML.zip from the Library of Congress website at:
+[http://www.digitalpreservation.gov/formats/fddXML.zip](http://www.digitalpreservation.gov/formats/fddXML.zip
+)
+
 ### Format sets (optional step)
 
 Format sets are a convenience mechanism to support signature customisation with `roy`. The `-limit` and `-exclude` flags take comma-separated lists of format IDs to limit a signature to a selection of formats or to exclude a selection. The sets feature makes these flags a bit more functional by allowing commands like:
@@ -61,7 +67,7 @@ The sets feature works like a macro: it looks at any json files in a **sets** di
 
 To use this feature, you'll need to create that **sets** directory and add your own format sets there. You can also copy sets files from the [siegfried repository]([https://github.com/richardlehane/siegfried/blob/master/cmd/roy/data/sets) ([contributions welcome](https://github.com/richardlehane/siegfried/wiki/Cool-tasks)).
 
-### Setup... in five steps
+### Setup... in six steps
 
 So, to recap, if you want to build your own signature file you need to:
 
@@ -69,7 +75,8 @@ So, to recap, if you want to build your own signature file you need to:
 2. copy DROID and container files from the TNA's website into that home directory
 3. invoke the `roy harvest` command to download PRONOM reports
 4. download the Apache Tika and freedesktop.org MIME-info files
-5. (optional) create a **sets** directory and create/copy format sets there.
+5. download the Library of Congress FDD signatures
+6. (optional) create a **sets** directory and create/copy format sets there.
 
 ## Build
 
@@ -84,6 +91,14 @@ e.g. `roy build -mi tika-mimetypes.xml`
 As a convenience, you can just use "tika" instead of "tika-mimetypes.xml" and "freedesktop" instead of "freedesktop.org.xml". The `-mi` flag also works with the `roy add` command (which is described further below):
 
 e.g. `roy add -mi freedesktop`
+
+### A Library of Congress FDD signature file
+
+To build a FDD signature file do:
+
+`roy build -loc` or `roy add -loc`
+
+Where FDD signatures reference PRONOM IDs, PRONOM signatures are imported into the LOC identifier. You can override this behaviour so that only LOC magic is used with the `-nopronom` flag i.e. `roy build -loc -nopronom`
 
 ## Customisable
 
