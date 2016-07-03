@@ -14,9 +14,13 @@ Update config
 
 `git push origin master`
 
+`git tag v1.6.0`
+
+`git push origin v1.6.0`
+
 `git checkout develop`
 
-(Within github UI create release.)
+(win build is triggered from the tag: within github UI update release description from readme, then publish)
 
 # Debian Bintray
 
