@@ -8,15 +8,15 @@ Update config
 
 # Git
 
+// make sure to do `git config --global push.followTags true`
+
 `git checkout master`
 
 `git merge develop`
 
+`git tag -a v1.6.0 -m "Version 1.6.0"`
+
 `git push origin master`
-
-`git tag v1.6.0`
-
-`git push origin v1.6.0`
 
 `git checkout develop`
 
