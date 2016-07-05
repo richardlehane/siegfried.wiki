@@ -3,7 +3,7 @@
 - Update latest.md
 - Update readme
 - Update CHANGELOG
-- Update config
+- Update config - sf version
 - `go test github.com/richardlehane/siegfried/cmd/roy` (to update sigs)
 
 # Git
