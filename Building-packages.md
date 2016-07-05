@@ -1,42 +1,26 @@
 # Prep
 
-Update readme
-
-Update config
-
-`go test github.com/richardlehane/siegfried/cmd/roy` (update sigs)
+- Update latest.md
+- Update readme
+- Update CHANGELOG
+- Update config
+- `go test github.com/richardlehane/siegfried/cmd/roy` (to update sigs)
 
 # Git
 
-// make sure to do `git config --global push.followTags true`
+// make sure configured with `git config --global push.followTags true`
 
 `git checkout master`
 
 `git merge develop`
 
-`git tag -a v1.6.0 -m "Version 1.6.0"`
+`git tag -a v1.6.0 -m "see CHANGELOG.md"`
 
 `git push origin master`
 
 `git checkout develop`
 
-(win build is triggered from the tag: within github UI update release description from readme, then publish)
-
-# Debian Bintray
-
-Minimal binary packaging following: http://ubuntuforums.org/showthread.php?t=910717
-
-Steps:
-
-1. checkout master
-2. build with the brew tag `go install -a -tags brew`
-3. in DEBIAN/control: update version and size (use `du -s /usr`)
-4. build: `dpkg-deb --build siegfried_1.4.2-1`
-5. test: `sudo dpkg -i siegfried_1.4.2-1.deb`
-6. clean: `sudo dpkg -r siegfried` to remove
-7. rename with _amd64 
-8. finally: `gpg --armor --detach-sign siegfried_1.4.2-1_amd64.deb`
-9. publish: in bintray, create new version (with release notes) and upload files (selecting wheezy, main, amd64)
+(win and deb builds are deployed by CI agents appveyor and travis triggered from the tag)
 
 # Brew
 
