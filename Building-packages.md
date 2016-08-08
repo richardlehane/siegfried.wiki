@@ -4,6 +4,8 @@
 - Update CHANGELOG
 - Update config - sf version
 - `go test github.com/richardlehane/siegfried/cmd/roy` (to update sigs)
+- `glide update --update-vendored`
+- Commit changes to develop branch
 
 # Git
 
@@ -29,4 +31,5 @@
 - Create new branch for release e.g. `git checkout -b sf143`
 - Update siegfried.rb (sha256sum to get hash of tar ball / or `shasum -a 256 ...`)
 - Test: brew install ~/Dropbox/programming/projects/siegfried/homebrew-digipres/siegfried.rb
+- merge to master (fork)
 - Push to github & then pull request
