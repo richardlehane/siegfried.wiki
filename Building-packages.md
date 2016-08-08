@@ -1,7 +1,6 @@
 # Prep
 
-- Update latest.md
-- Update readme
+- Update README
 - Update CHANGELOG
 - Update config - sf version
 - `go test github.com/richardlehane/siegfried/cmd/roy` (to update sigs)
