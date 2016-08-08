@@ -33,3 +33,7 @@
 - Test: brew install ~/Dropbox/programming/projects/siegfried/homebrew-digipres/siegfried.rb
 - merge to master (fork)
 - Push to github & then pull request
+
+# Announce
+
+Send snippet from Changelog to the Google Group
