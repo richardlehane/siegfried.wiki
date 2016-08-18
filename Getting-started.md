@@ -30,6 +30,10 @@ The simplest way to install on OSX and Linux (ubuntu), is to use the [brew](http
 
     brew install mistydemeo/digipres/siegfried
 
+Or, for the most recent updates, you can install from this fork:
+
+    brew install richardlehane/digipres/siegfried
+
 ### Ubuntu/Debian (64 bit):
 
     wget -qO - https://bintray.com/user/downloadSubjectPublicKey?username=bintray | sudo apt-key add -
