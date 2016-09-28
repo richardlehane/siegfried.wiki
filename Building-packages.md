@@ -4,7 +4,7 @@
 - Update CHANGELOG
 - Update config - sf version
 - `go test github.com/richardlehane/siegfried/cmd/roy` (to update sigs)
-- `glide update --update-vendored`
+- `glide update`
 - Commit changes to develop branch
 
 # Git
