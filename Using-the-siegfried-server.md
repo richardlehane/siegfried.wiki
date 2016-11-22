@@ -2,6 +2,12 @@
 
 The siegfried server is built into the `sf` tool. Simply run `sf -serve` and provide a hostname:port. E.g. `sf -serve localhost:5138`.
 
+## Default settings
+
+When starting the server, you can use regular `sf` flags to set defaults for the *nr*, *format*, *hash*, *z*, and *sig* parameters that will apply to all requests unless overriden. Logging options can also be set.
+
+E.g. `sf -nr -z -hash md5 -sig pronom-tika.sig -log p,w,e -serve localhost:5138`
+
 ## Identifying files
 
 The siegfried server has two modes of identification: 
