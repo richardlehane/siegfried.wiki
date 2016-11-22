@@ -10,22 +10,36 @@ The siegfried server has two modes of identification:
 
 ## GET request
 
-`GET /identify/base64_encoded_file_name_or_directory(?nr=true&format=csv|yaml|json)`
+`GET /identify/[file or folder name (percent encoded)](?nr=true&format=yaml&hash=md5&z=true&sig=locfdd.sig)`
 
-E.g. `http://localhost:5138/identify/YzpcTXkgRG9jdW1lbnRzXGhlbGxvX3dvcmxkLmRvYw==`
+E.g. `http://localhost:5138/identify/c%3A%2FUsers%2Frichardl%2FMy%20Documents%2Fhello%20world.docx?format=json`
 
 ### Parameters
 
-`nr` (optional) - this parameter can be used to stop sub-directory recursion when a directory path is given.
+`base64` (optional) - use [URL-safe base64 encoding](https://tools.ietf.org/html/rfc4648#section-5) for the file or folder name with base64=true.
 
-`format` (optional) - this parameter can be used to select the output format (csv, yaml, json). Default is json. Alternatively, HTTP content negotiation can be used.
+`nr` (optional) - stop sub-directory recursion when a directory path is given with nr=true.
+
+`format` (optional) - select the output format (csv, yaml, json, droid). Default is yaml. Alternatively, HTTP content negotiation can be used.
+
+`hash` (optional) - calculate file checksum (md5, sha1, sha256, sha512, crc)
+
+`z` (optional) - scan archive formats (zip, tar, gzip, warc, arc) with z=true. Default is false.
+
+`sig` (optional) - load a specific signature file. Default is default.sig.
 
 ## POST request
 
-`POST /identify(?format=csv|yaml|json)` Attach a file as form-data with the key "file".
+`POST /identify(?format=yaml&hash=md5&z=true&sig=locfdd.sig)` Attach a file as form-data with the key "file".
 
-E.g. `curl localhost:5138/identify -F file=@myfile.doc`
+E.g. `curl "http://localhost:5138/identify?format=json&hash=crc" -F file=@myfile.doc`
 
 ### Parameters
 
-`format` (optional) - this parameter can be used to select the output format (csv, yaml, json). Default is json. Alternatively, HTTP content negotiation can be used.
+`format` (optional) - select the output format (csv, yaml, json, droid). Default is yaml. Alternatively, HTTP content negotiation can be used.
+
+`hash` (optional) - calculate file checksum (md5, sha1, sha256, sha512, crc)
+
+`z` (optional) - scan archive formats (zip, tar, gzip, warc, arc) with z=true. Default is false.
+
+`sig` (optional) - load a specific signature file. Default is default.sig.
