@@ -16,7 +16,7 @@ The siegfried server has two modes of identification:
 
 ## GET request
 
-`GET /identify/[file or folder name (percent encoded)](?nr=true&format=yaml&hash=md5&z=true&sig=locfdd.sig)`
+`GET /identify/file_or_folder_name_percent_encoded_(?nr=true&format=yaml&hash=md5&z=true&sig=locfdd.sig)`
 
 E.g. `http://localhost:5138/identify/c%3A%2FUsers%2Frichardl%2FMy%20Documents%2Fhello%20world.docx?format=json`
 
