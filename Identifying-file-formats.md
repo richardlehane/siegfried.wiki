@@ -69,7 +69,7 @@ will pause for 50 milliseconds between each file scan.
 
 This flag can be useful if you encounter bandwidth issues running `sf`.
 
-## Scanning multiple files at once
+## Scanning many files at once
 
 If you use the `-multi [Number]` flag, `sf` will scan up to that number of files at once. For example:
 
