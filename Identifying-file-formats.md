@@ -69,6 +69,18 @@ will pause for 50 milliseconds between each file scan.
 
 This flag can be useful if you encounter bandwidth issues running `sf`.
 
+## Scanning multiple files at once
+
+If you use the `-multi [Number]` flag, `sf` will scan up to that number of files at once. For example:
+
+    sf -multi 256 DIR
+
+will scan up to 256 files at once. 
+
+The default for `-multi` is 1 as the flag can slow down matching (especially when IO is the bottleneck - e.g. spinning disks or network scans). Depending on your platform, you may find you get dramatic improvements in speed by using the `-multi` flag and it is worth experimenting with. For example, on the lab PC at my workplace (which has SSD hard drives, a fast processor, and a lot of RAM) using `-multi 256` speeds up a scan of the Godocs Selected Corpus (31 Gb) from 6m41s to 36s.
+
+**Note**: The `-multi` flag can't be stacked with the `-z` flag (if you attempt to, sf will provide a warning and automatically drop down to single scan mode).
+
 ## Help
 
 If you forget a command or option, use `sf -help` for a list of options.
