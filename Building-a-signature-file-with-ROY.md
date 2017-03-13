@@ -48,7 +48,7 @@ The freedesktop.org MIME-info files are available at: [https://freedesktop.org/w
 ### Library of Congress FDDs
 
 To build a Library of Congress FDD signature file, download the latest fddXML.zip from the Library of Congress website at:
-[http://www.digitalpreservation.gov/formats/fddXML.zip](http://www.digitalpreservation.gov/formats/fddXML.zip
+[http://www.loc.gov/preservation/digital/formats/fdd/fdd_xml_info.shtml](http://www.loc.gov/preservation/digital/formats/fdd/fdd_xml_info.shtml
 )
 
 ### Format sets (optional step)
