@@ -104,15 +104,20 @@ The `-log` flag takes the following options:
     warning OR warn OR w
     known OR k
     unknown OR u
+    chart or c
     debug OR d
     slow OR s
     stdout OR out OR o
-   
+
 You can combine any of these options in comma-separated strings e.g. `-log e,w` reports all errors and warnings to stderr. `-log p,t,e` reports progress, errors and time elapsed. `-log u,o` reports unknowns to stdout (when you direct `-log` to stdout it replaces the normal result output).
 
-### Knowns and Unknowns
+In addition to those specific options, you can also include format IDs (e.g. fmt/1) and sets (e.g. @pdf) in your log string. These can be combined with the normal logging options. E.g. `-log u,fmt/1,fmt/2,@pdf,o` reports to stdout unknowns, any files that ID as fmt/1 or fmt/2, and any files that ID with one of the formats in the @pdf set.
 
-The `-log known` and `-log unknown` commands output lists of files that are either recognised or not recognised. 
+### Knowns, Unknowns, Formats and Sets
+
+The `-log known` and `-log unknown` commands output lists of files that are either recognised or not recognised.
+
+The `-log fmt/1,fmt/2` and `-log @pdf,@tiff` commands output lists of files that are recognised as having those specific format IDs or belonging to the provided sets. 
 
 One use for these commands is in combination with a modified signature file (see [Building a signature file with roy](https://github.com/richardlehane/siegfried/wiki/Building-a-signature-file-with-ROY)). For example, you could create a signature file that only recognises pdf formats with:
 
@@ -122,13 +127,17 @@ Using `sf -log known` you could then filter all the pdf files in a given directo
 
     sf -sig pdf.sig -log known,stdout . > temp.out && java -jar tika-app.jar -t -i . -o ~/local/out -fileList temp.out
 
+Another, **slightly slower**, way to accomplish the same task would be to use your regular signature file and log the PDF formats directly:
+
+    sf -log @pdf,stdout . > temp.out && java -jar tika-app.jar -t -i . -o ~/local/out -fileList temp.out
+
 Or you might want to send a list of unknowns to the file command:
 
     sf -log unknown ~/local/files 2> temp.out && file -f temp.out
 
 You can even pipe results from these commands back to `sf` itself. For example, you might run a full identification over all the non-pdf files in a directory:
 
-    sf -sig pdf.sig -log unknown,stdout . | sf -
+    sf -sig pdf.sig -log unknown,stdout . | sf -f -
 
 ## Interpreting the output
 
