@@ -172,6 +172,27 @@ This clip shows how the `replay` command can be used:
 
 [![asciicast](https://asciinema.org/a/103665.png)](https://asciinema.org/a/103665)
 
+## Comparing results
+
+The `roy` tool's `compare` sub-command allows you to view the difference between multiple results file (in any of the `sf` formats as well as Droid and FIDO results). This sub-command outputs the differences into a CSV file for analysis e.g. in MS Excel.
+
+For example:
+
+    roy compare myresults1.yaml myresults2.json droid-results.csv fido-results.csv > comparison.csv
+
+This example does a four-way comparison between two `sf` results files, a DROID results file and a FIDO results file.
+
+By default this sub-command joins the different results based on the file paths in the respective results files. Sometimes results can't be joined in this way (e.g. because DROID gives absolute paths where the other tools give relative paths). You can use the `-join` flag with the `roy compare` sub-command to change the way results are joined.
+
+Options are:
+
+    roy compare -join 0 myresults1.yaml myresults2.json // join on full path (default)
+    roy compare -join 1 myresults1.yaml myresults2.json // join on filename only
+    roy compare -join 2 myresults1.yaml myresults2.json // join on filename and size
+    roy compare -join 3 myresults1.yaml myresults2.json // join on filename and modified
+    roy compare -join 4 myresults1.yaml myresults2.json // join on filename and hash
+    roy compare -join 0 myresults1.yaml myresults2.json // join on hash only
+
 ## Interpreting the output
 
 ![Siegfried output example](http://www.itforarchivists.com/img/output.png)
