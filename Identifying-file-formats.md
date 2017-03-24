@@ -52,12 +52,24 @@ To include file hashes with your identification results, use the `-hash` flag:
     sf -hash md5 file.ext
     sf -hash sha1 DIR
 
-## Piping a list of files for scanning
+## Scanning content piped to stdin
 
-If you give `-` instead of a file or directory argument, `sf` will read a list of files from stdin. This allows you to do things like:
+If you use `-` instead of a file or directory argument, then `sf` will scan from stdin. This allows you to do things like:
 
-    find */*.doc | sf -     [on Mac or Linux]
-    dir /b /s *.doc | sf -  [on Win]
+    cat myfile.doc | sf -
+
+You can optionally pass a filename with the `-filename` flag, in order to enable filename/extension matching:
+
+    cat myfile.doc | sf -filename myfile.doc -  
+
+## Scanning a list of files
+
+The `-f` flag, `sf` will read a newline separated list of files. E.g. `sf -f myfiles.txt` will scan each of the files listed in `myfiles.txt`.
+
+You can combine this with the `-` argument to read from a list of files piped to stdin. This allows you to do things like:
+
+    find */*.doc | sf -f -    [on Mac or Linux]
+    dir /b /s *.doc | sf -f - [on Win]
 
 ## Throttling directory scans
 
