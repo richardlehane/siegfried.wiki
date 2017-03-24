@@ -168,6 +168,10 @@ Another use case for `-replay` is to use logging functions to interactively expl
     sf -replay -log unknown,o myresults.yaml // view unknowns 
     sf -replay -log @pdf,o myresults.yaml // view all PDFs
 
+This clip shows how the `replay` command can be used:
+
+[![asciicast](https://asciinema.org/a/103665.png)](https://asciinema.org/a/103665)
+
 ## Interpreting the output
 
 ![Siegfried output example](http://www.itforarchivists.com/img/output.png)
