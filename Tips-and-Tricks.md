@@ -35,7 +35,7 @@ Running this with `sf -sig pdfscan.sig DIR` will give us all the matching signat
 
 The @pdfcore set doesn't contain wildcard PDF signatures like PDF/A so runs much faster than a full PDF signature set. We can then run this filter over our directory, piping all the PDF files to a second `sf` process that does the full PDF scan (the `-log known,stdout` command means we just emit filenames to stdout and the `-` flag at the end of the second command ranges over that list):
 
-`sf -sig pdffilter.sig -log known,stdout DIR | sf -sig pdfscan.sig -`
+`sf -sig pdffilter.sig -log known,stdout DIR | sf -sig pdfscan.sig -f -`
 
 # Using `jq` to isolate errors and warnings
 
@@ -71,7 +71,7 @@ Let's run a first pass over our consignment, choosing csv output so we can do fu
 
 If we strip the header line from our output (with the `awk` command below), we can pipe the list of our unknown files back to a second `sf` process, this time testing against the full PRONOM signature set:
 
-`mlr --csv --rs lf filter '$id == "UNKNOWN"' then cut -f filename 1pass.csv | awk '{if(NR>1)print}' | sf -csv - > 2pass.csv`
+`mlr --csv --rs lf filter '$id == "UNKNOWN"' then cut -f filename 1pass.csv | awk '{if(NR>1)print}' | sf -csv -f - > 2pass.csv`
 
 Because this second scan is only testing the small number of non-tiff signatures in our consignment, we can save quite a bit of time. 
 
@@ -103,7 +103,7 @@ _If you're eagle eyed you may have noticed I skipped @80 - that is because there
 
 What I'd recommend doing next is to use this changes.sig file as a filter over your repository and only doing a full identification for files that get a match. Assuming you've run `sf -update` to update your main pronom.sig signature file, this command is:
 
-`sf -sig changes.sig -log known,stdout DIR | sf -`
+`sf -sig changes.sig -log known,stdout DIR | sf -f -`
 
 # Re-scanning your repo after a PRONOM update Part II (viewing history)
 
@@ -125,7 +125,7 @@ To add the full history since version 77, we'd then do (using the -noreports fla
 
 We could then apply this history file to the subset of files in our repository that are affected by PRONOM changes since version 77 (that we can identify using the filter signature defined in the section above):
 
-`sf -sig changes.sig -log known,stdout DIR | sf -sig history.sig -`
+`sf -sig changes.sig -log known,stdout DIR | sf -sig history.sig -f -`
 
 Running this will tell us, for every file affected by changes to PRONOM, what the original (v77) identification was and how each subsequent release (until v82) identifies the file.
 
@@ -147,7 +147,7 @@ Let's add a second identifier that can only identify ZIP files (and will therefo
 
 We can now use this command to do a deep scan of all DOCX files in a directory (adding the -z flag to trigger zip scanning):
 
-`sf -sig docxfilter.sig -log known,stdout DIR | sf -sig docxanalyzer.sig -z -`
+`sf -sig docxfilter.sig -log known,stdout DIR | sf -sig docxanalyzer.sig -z -f -`
 
 # An Empty Identifier
 
