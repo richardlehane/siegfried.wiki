@@ -91,7 +91,7 @@ Finally, we can use `mlr` to merge both passes into a single result file:
 
 `mlr --csv --rs lf cat 1pass_known.csv 2pass.csv > results.csv`
 
-**Tip**: you can also use `sf -replay` to concatenate results files too. `-replay` can take multiple results files as input.  To achieve the same as above simply do: `sf -replay -csv 1pass_known.csv 2pass.csv > results.csv` 
+**Tip**: you can also use `sf -replay` to concatenate results files. `-replay` can take multiple results files as input.  To achieve the same as above simply do: `sf -replay -csv 1pass_known.csv 2pass.csv > results.csv` 
 
 # Re-scanning your repo after a PRONOM update
 
