@@ -64,7 +64,7 @@ You can optionally pass a filename with the `-filename` flag, in order to enable
 
 ## Scanning a list of files
 
-The `-f` flag, `sf` will read a newline separated list of files. E.g. `sf -f myfiles.txt` will scan each of the files listed in `myfiles.txt`.
+The `-f` flag causes `sf` to scan a newline separated list of files. E.g. `sf -f myfiles.txt` will scan each of the files listed in `myfiles.txt`.
 
 You can combine this with the `-` argument to read from a list of files piped to stdin. This allows you to do things like:
 
@@ -123,7 +123,7 @@ The `-log` flag takes the following options:
 
 You can combine any of these options in comma-separated strings e.g. `-log e,w` reports all errors and warnings to stderr. `-log p,t,e` reports progress, errors and time elapsed. `-log u,o` reports unknowns to stdout (when you direct `-log` to stdout it replaces the normal result output).
 
-In addition to those specific options, you can also include format IDs (e.g. fmt/1) and sets (e.g. @pdf) in your log string. These can be combined with the normal logging options. E.g. `-log u,fmt/1,fmt/2,@pdf,o` reports to stdout unknowns, any files that ID as fmt/1 or fmt/2, and any files that ID with one of the formats in the @pdf set.
+In addition to those specific options, you can also include format IDs (e.g. fmt/1) and sets (e.g. @pdf) in your log string. These can be combined with the normal logging options. E.g. `-log u,fmt/1,fmt/2,@pdf,o` reports to stdout unknowns, any files that identify as fmt/1 or fmt/2, and any files that identify as one of the formats in the @pdf set.
 
 ### Knowns, Unknowns, Formats and Sets
 
@@ -143,13 +143,30 @@ Another, **slightly slower**, way to accomplish the same task would be to use yo
 
     sf -log @pdf,stdout . > temp.out && java -jar tika-app.jar -t -i . -o ~/local/out -fileList temp.out
 
-Or you might want to send a list of unknowns to the file command:
+You might also want to send a list of unknowns to the file command:
 
     sf -log unknown ~/local/files 2> temp.out && file -f temp.out
 
 You can even pipe results from these commands back to `sf` itself. For example, you might run a full identification over all the non-pdf files in a directory:
 
     sf -sig pdf.sig -log unknown,stdout . | sf -f -
+
+## Replaying a scan from an output file
+
+You can use the `-replay` command to simulate a scan from a results file (CSV, JSON, YAML or even DROID and Fido results). E.g.
+
+    sf -replay myresults.yaml
+
+The value of this command is apparent when used with additional flags. E.g. you can use `-replay` to convert a YAML results file to CSV:
+
+    sf -replay -csv myresults.yaml > myresults.csv
+
+Another use case for `-replay` is to use logging functions to interactively explore a results file. For example:
+
+    sf -replay -log chart,o myresults.yaml // view a chart of formats
+    sf -replay -log error,warn,o myresults.yaml // view warning and errors
+    sf -replay -log unknown,o myresults.yaml // view unknowns 
+    sf -replay -log @pdf,o myresults.yaml // view all PDFs
 
 ## Interpreting the output
 
