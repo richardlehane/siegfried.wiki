@@ -31,9 +31,9 @@ We can get all matching signatures with `sf` if we turn off signature prioritisa
 
 Running this with `sf -sig pdfscan.sig DIR` will give us all the matching signatures for PDFs in that directory. But what happens if that directory also contains other file types? In that case, we'll end up with many UNKNOWNs that we might not want in our output. Let's filter these out by creating a second signature file that just isolates PDF files:
 
-`roy build -limit @pdfcore -name pdffilter pdffilter.sig`
+`roy build -limit @pdfcore -noeof -name pdffilter pdffilter.sig`
 
-The @pdfcore set doesn't contain wildcard PDF signatures like PDF/A so runs much faster than a full PDF signature set. We can then run this filter over our directory, piping all the PDF files to a second `sf` process that does the full PDF scan (the `-log known,stdout` command means we just emit filenames to stdout and the `-` flag at the end of the second command ranges over that list):
+The @pdfcore set doesn't contain wildcard PDF signatures like PDF/A so runs much faster than a full PDF signature set. We can make it even faster by removing end-of-file portions from signatures (using `-noeof`). We can then run this filter over our directory, piping all the PDF files to a second `sf` process that does the full PDF scan (the `-log known,stdout` command means we just emit filenames to stdout and the `-f -` flags at the end of the second command ranges over that list):
 
 `sf -sig pdffilter.sig -log known,stdout DIR | sf -sig pdfscan.sig -f -`
 
@@ -48,6 +48,10 @@ For example, the following `jq` command will isolate all the error and warning i
 This is useful for post-processing results files. To access errors and warnings during a scan do:
 
 `sf -log e,w -json DIR > my_results.json`.
+
+A simpler way to post-process a results file to inspect errors and warnings is to use `sf -replay`.
+
+E.g. `sf -replay -log e,w my_results.json`
 
 # Using `mlr` to do two-pass scanning
 
@@ -86,6 +90,8 @@ Finally, we can use `mlr` to merge both passes into a single result file:
 2) concatenate those knowns with our second pass:
 
 `mlr --csv --rs lf cat 1pass_known.csv 2pass.csv > results.csv`
+
+**Tip**: you can also use `sf -replay` to concatenate results files too. `-replay` can take multiple results files as input.  To achieve the same as above simply do: `sf -replay -csv 1pass_known.csv 2pass.csv > results.csv` 
 
 # Re-scanning your repo after a PRONOM update
 
