@@ -27,4 +27,4 @@
 
 ### [Siegfried byte signature format](https://github.com/richardlehane/siegfried/wiki/Siegfried-byte-signature-format)
 
-### [Release process for PRONOM updates](https://github.com/richardlehane/siegfried/wiki/Release-process-for-PRONOM-updates)
+### [How to build releases](https://github.com/richardlehane/siegfried/wiki/Release-process)
