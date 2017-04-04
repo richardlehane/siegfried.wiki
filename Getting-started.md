@@ -40,6 +40,9 @@ Or, for the most recent updates, you can install from this fork:
     echo "deb http://dl.bintray.com/siegfried/debian wheezy main" | sudo tee -a /etc/apt/sources.list
     sudo apt-get update && sudo apt-get install siegfried
 
+### FreeBSD:
+
+    pkg install siegfried
 
 ***
 
