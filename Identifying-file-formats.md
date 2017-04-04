@@ -167,7 +167,7 @@ The value of this command is apparent when used with additional flags. E.g. you 
 
 Or you can use `-replay` to concatenate results files together:
 
-  sf -replay myresults.yaml moreresults.csv > allresults.yaml
+    sf -replay myresults.yaml moreresults.csv > allresults.yaml
 
 Another use case for `-replay` is to use logging functions to interactively explore results files. For example:
 
