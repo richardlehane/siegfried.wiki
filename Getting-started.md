@@ -49,7 +49,7 @@ Or, for the most recent updates, you can install from this fork:
 
 ## Installing from source
 
-To install from source, first download and install [golang](https://golang.org/dl/). For help setting Go up, read the [Getting Started guide](http://golang.org/doc/install). You'll also need to setup a $GOPATH environment variable, instructions here: [How to Write Go Code](http://golang.org/doc/code.html#GOPATH).
+To install from source, first download and install [golang](https://golang.org/dl/). For help setting Go up, read the [Getting Started guide](http://golang.org/doc/install).
 
 Downloading and building `sf` and `roy` is then simply:
 
