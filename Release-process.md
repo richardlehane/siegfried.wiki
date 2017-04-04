@@ -1,4 +1,6 @@
-# Prep
+# Release process for siegfried updates
+
+## Prep
 
 - Update README
 - Update CHANGELOG
@@ -7,7 +9,7 @@
 - `glide update`
 - Commit changes to develop branch
 
-# Git
+## Git
 
 // make sure configured with `git config --global push.followTags true`
 
@@ -23,7 +25,7 @@
 
 (win and deb builds are deployed by CI agents appveyor and travis triggered from the tag)
 
-# Brew
+## Brew
 
 - Fetch latest from mistydemeo/digipres (https://help.github.com/articles/merging-an-upstream-repository-into-your-fork/)
   1. `git checkout master`
@@ -34,6 +36,18 @@
 - merge to master (fork)
 - Push to github & then pull request
 
-# Announce
+## Announce
 
 Send snippet from Changelog to the Google Group
+
+# Release process for PRONOM updates
+
+When PRONOM is updated, the process for updating siegfried is:
+
+1. Copy latest release from [https://github.com/exponential-decay/skeleton-test-suite/releases](https://github.com/exponential-decay/skeleton-test-suite/releases)
+
+2. Copy PRONOM reports, DROID signature files, and the skeleton test suite into the appropriate parts of siegfried's source tree (within the `/cmd/roy/data` and `/cmd/sf/testdata` directories)
+
+3. Run the `roy` tests to rebuild siegfried's signature file (pronom.sig) and then run the `sf` tests to check against the new test suite
+
+4. Copy the fresh siegfried signature file into the itforarchivists.com source directory and do a Google Appengine push to update "Try Siegfried" as well as the `-update` service.
