@@ -26,9 +26,9 @@ By default, siegfried will descend down into all the subdirectories of that dire
 
 ## Saving output to files
 
-Siegfried's output has been designed to print nicely in terminals but oftentimes you'll want to keep the scan results. To do this, simply **redirect** (`>`) the output to a results file:
+Siegfried's output prints nicely in terminals but oftentimes you'll want to keep the scan results. To do this, simply **redirect** (`>`) the output to a results file:
 
-    sf file.ext or DIR > my_results.yaml
+    sf file.ext (or DIR) > my_results.yaml
 
 ### JSON, CSV and DROID CSV
 
@@ -151,22 +151,30 @@ You can even pipe results from these commands back to `sf` itself. For example, 
 
     sf -sig pdf.sig -log unknown,stdout . | sf -f -
 
-## Replaying a scan from an output file
+## Replaying a scan from results file(s)
 
-You can use the `-replay` command to simulate a scan from a results file (CSV, JSON, YAML or even DROID and Fido results). E.g.
+You can use the `-replay` command to simulate a scan from one or more results files (CSV, JSON, YAML or even DROID and Fido results). E.g.
 
     sf -replay myresults.yaml
+
+Or:
+
+    sf -replay myresults.yaml moreresults.csv
 
 The value of this command is apparent when used with additional flags. E.g. you can use `-replay` to convert a YAML results file to CSV:
 
     sf -replay -csv myresults.yaml > myresults.csv
 
-Another use case for `-replay` is to use logging functions to interactively explore a results file. For example:
+Or you can use `-replay` to concatenate results files together:
+
+  sf -replay myresults.yaml moreresults.csv > allresults.yaml
+
+Another use case for `-replay` is to use logging functions to interactively explore results files. For example:
 
     sf -replay -log chart,o myresults.yaml // view a chart of formats
     sf -replay -log error,warn,o myresults.yaml // view warning and errors
     sf -replay -log unknown,o myresults.yaml // view unknowns 
-    sf -replay -log @pdf,o myresults.yaml // view all PDFs
+    sf -replay -log @pdf,o myresults.yaml moreresults.csv // view all PDFs across two results files
 
 This clip shows how the `replay` command can be used:
 
@@ -182,12 +190,12 @@ For example:
 
 This example does a four-way comparison between two `sf` results files, a DROID results file and a FIDO results file.
 
-By default this sub-command joins the different results based on the file paths in the respective results files. Sometimes results can't be joined in this way (e.g. because DROID gives absolute paths where the other tools give relative paths). You can use the `-join` flag with the `roy compare` sub-command to change the way results are joined.
+By default this sub-command joins the different results files based on file paths within those results. Sometimes results can't be joined in this way (e.g. because DROID gives absolute paths where the other tools give relative paths). You can use the `-join` flag with the `roy compare` sub-command to change the way results are joined.
 
 Options are:
 
     roy compare -join 0 myresults1.yaml myresults2.json // join on full path (default)
-    roy compare -join 1 myresults1.yaml myresults2.json // join on filename only
+    roy compare -join 1 myresults1.yaml myresults2.json // join on (local) filename only
     roy compare -join 2 myresults1.yaml myresults2.json // join on filename and size
     roy compare -join 3 myresults1.yaml myresults2.json // join on filename and modified
     roy compare -join 4 myresults1.yaml myresults2.json // join on filename and hash
