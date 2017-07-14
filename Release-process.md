@@ -1,5 +1,12 @@
 # Release process for siegfried updates
 
+## Update signatures
+ 
+- http://tika.apache.org/download.html (current to 1.16)
+- https://freedesktop.org/wiki/Software/shared-mime-info/  (current to 1.7)
+- http://www.loc.gov/preservation/digital/formats/fdd/fdd_xml_info.shtml (current to 14 July 17)
+- http://www.nationalarchives.gov.uk/aboutapps/pronom/droid-signature-files.htm (v 90)
+
 ## Prep
 
 - Update README
