@@ -23,7 +23,7 @@ If you are on a different OS, you can compile `roy` with [golang](http://www.gol
 
 In order to build a signature file, `roy` needs to the know the location of source signature files (e.g. DROID, DROID container, PRONOM reports, and Tika and freedesktop.org MIME-info files). It also needs to know where the signature file should be loaded from / saved to. The `sf` tool and `roy` both share a **home directory** where all this information is normally located. You can find your home directory by invoking either of those tools with the `-help` flag. You can set a custom home directory for both tools with the `-home` flag.
 
-> **Quick setup**: Copy and extract the contents of the latest data.zip file on the [releases page](https://github.com/richardlehane/siegfried/) page into your home directory and you can skip the rest of this section and start modifying signature files.
+> **Quick setup**: Copy and extract the contents of the latest data.zip file on the [releases page](https://github.com/richardlehane/siegfried/releases) page into your home directory and you can skip the rest of this section and start modifying signature files.
 
 ### DROID and container signature files
 
