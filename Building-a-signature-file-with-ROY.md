@@ -112,6 +112,8 @@ Here are the flags you can apply:
 
 `roy build -noeof` (trim end of file segments from byte signatures)
 
+`roy build -nobyte` (build an identifier without byte signatures)
+
 `roy build -nocontainer` (build an identifier without container signatures)
 
 `roy build -notext` (build an identifier without a text matcher)
