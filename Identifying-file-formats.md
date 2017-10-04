@@ -28,7 +28,7 @@ By default, siegfried will descend down into all the subdirectories of that dire
 
 You can also provide a list of files or directories to scan, e.g.:
 
-    sf FILE DIR FILE2 FILE3 DIR2   
+    sf myfile1.doc mydir myfile3.txt   
 
 ## Saving output to files
 
@@ -86,6 +86,12 @@ If you use the `-throttle [Duration]` flag, `sf` will pause between files when s
 will pause for 50 milliseconds between each file scan.
 
 This flag can be useful if you encounter bandwidth issues running `sf`.
+
+## Continue on error
+
+You can use the continue on error flag (`-coe`) to prevent `sf` halting when it encounters a fatal file error. This can be useful e.g. for scans over unreliable networks.
+
+    sf -coe DIR
 
 ## Scanning many files at once
 
