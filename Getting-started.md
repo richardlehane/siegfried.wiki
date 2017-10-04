@@ -13,7 +13,9 @@ You should now be able to run `sf` from the [command prompt](http://windows.micr
 
 ### Installing the latest signature file
 
-In order to start identifying files, you will need to install a signature file. `sf` has an update service to manage this. Type `sf -update` at the command prompt and `sf` will download the latest signature file to a "siegfried" folder in your user directory (e.g. `c:\Users\richardl\siegfried`)
+In order to start identifying files, you will need to install a signature file. `sf` has an update service to manage this. Type `sf -update` at the command prompt and `sf` will download the latest PRONOM signature file to a "siegfried" folder in your user directory (e.g. `c:\Users\richardl\siegfried`)
+
+You can also use the `sf -update` command to download/update non-PRONOM signatures. Options are "loc", "tika", "freedesktop", "pronom-tika-loc", "deluxe" and "archivematica". To update a non-PRONOM signature, include the signature name as an argument after the flags e.g. `sf -update freedesktop`. This command will overwrite 'default.sig' (the default signature file that sf loads). You can preserve your default signature file by providing an alternative `-sig` target e.g. `sf -sig notdefault.sig -update loc`. If you use one of the signature options as a filename (with or without a .sig extension), you can omit the signature argument i.e. `sf -update -sig loc.sig` is equivalent to `sf -sig loc.sig -update loc`. 
 
 > _Troubleshooting:_ If you are having trouble downloading the signature file (e.g. because of a corporate proxy or system security settings), you can manually install the latest signature by downloading [this file](http://www.itforarchivists.com/siegfried/latest), renaming it "default.sig", and copying it into a "siegfried" folder in your user directory. If you need to change your home directory, you can do so and can use any alternate directory, but will need to include `sf -home ALTERNATE_HOME_DIR` for every `sf` command you run.
 
