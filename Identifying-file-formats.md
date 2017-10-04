@@ -24,6 +24,12 @@ By default, siegfried will descend down into all the subdirectories of that dire
 
 > _Tip:_ Because `sf` is run from the command line, you can use the standard `ctrl-C` key combination to kill the command if you accidentally start descending down a really big directory tree.
 
+## Scanning a list of files and/or directories
+
+You can also provide a list of files or directories to scan, e.g.:
+
+    sf FILE DIR FILE2 FILE3 DIR2   
+
 ## Saving output to files
 
 Siegfried's output prints nicely in terminals but oftentimes you'll want to keep the scan results. To do this, simply **redirect** (`>`) the output to a results file:
