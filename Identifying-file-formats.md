@@ -211,7 +211,7 @@ Options are:
     roy compare -join 2 myresults1.yaml myresults2.json // join on filename and size
     roy compare -join 3 myresults1.yaml myresults2.json // join on filename and modified
     roy compare -join 4 myresults1.yaml myresults2.json // join on filename and hash
-    roy compare -join 0 myresults1.yaml myresults2.json // join on hash only
+    roy compare -join 5 myresults1.yaml myresults2.json // join on hash only
 
 ## Interpreting the output
 
