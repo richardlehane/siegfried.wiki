@@ -109,17 +109,17 @@ The default for `-multi` is 1 as the flag can slow down matching (especially whe
 
 You can save and load frequently used scan settings with the `-setconf` and `-conf` flags.
 
-To save a default configuration, execute the `sf` command with the `-setconf` flag and any other desired combination of flags (e.g. `-csv -multi 32`), e.g.:
+To save a default configuration, execute the `sf` command with the `-setconf` flag and any other desired combination of flags (e.g. `-csv -multi 32`):
 
     sf -setconf -multi 32 -hash sha1 -csv
 
-This will save your default configuration in a `sf.conf` file within your siegfried home directory.
+This will save your default configuration in a sf.conf file within your siegfried home directory.
 
 You can save multiple named configurations by using the `-conf` flag. E.g. the following command saves a configuration to a server.conf file:
 
     sf -setconf -serve :5138 -z -hash md5 -conf server.conf    
 
-You can then invoke that configuration with:
+You can then invoke that named configuration with:
 
     sf -conf server.conf
 
