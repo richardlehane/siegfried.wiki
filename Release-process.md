@@ -51,22 +51,15 @@ Send snippet from Changelog to the Google Group
 
 When PRONOM is updated, the process for updating siegfried is:
 
-1. Copy latest release-notes.xml
+1. Copy latest:
+  - release-notes.xml
+  - droid.xml
+  - container.xml
 
-## If Ross has updated his skeleton suite:
+2. Harvest PRONOM and build skeleton suite with: https://github.com/richardlehane/builder
 
-2. Copy latest release from [https://github.com/exponential-decay/skeleton-test-suite/releases](https://github.com/exponential-decay/skeleton-test-suite/releases)
-
-3. Copy PRONOM reports, DROID signature files, and the skeleton test suite into the appropriate parts of siegfried's source tree (within the `/cmd/roy/data` and `/cmd/sf/testdata` directories)
+3. Download the new release from builder and copy release notes, PRONOM reports, DROID signature files, and the skeleton test suite into the appropriate parts of siegfried's source tree (within the `/cmd/roy/data` and `/cmd/sf/testdata` directories)
 
 4. Run the `roy` tests to rebuild siegfried's signature files (default.sig and archivematica.sig) and sets; then run the `sf` tests to check against the new test suite
 
-5. Copy the fresh siegfried signature file into the itforarchivists.com source directory and do a Google Appengine push to update "Try Siegfried" as well as the `-update` service.
-
-## Otherwise:
-
-Check if Andy has updated the skeleton suite within nanite (https://github.com/openpreserve/nanite). If so, grab that, latest DROID file, latest container file, do a `roy harvest`, and follow rest per above.
-
-## Alternatively (have to do it all myself!):
-
-Copy lastest DROID and container signature files, do a `roy harvest`, *build a fresh skeleton suite*, and follow rest per above.
+5. Copy the fresh signature file and sets into the itforarchivists.com source directory and do a Google Appengine push to update "Try Siegfried" as well as the `-update` service.
