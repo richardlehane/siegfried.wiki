@@ -13,7 +13,9 @@
 - Update CHANGELOG
 - Update config - sf version
 - `go test github.com/richardlehane/siegfried/cmd/roy` (to update sigs)
-- `glide update`
+- `go get -u` // update dependencies
+- `go mod tidy` // clean cruft
+- `go mod vendor` // update vendor dir
 - Commit changes to develop branch
 
 ## Git
