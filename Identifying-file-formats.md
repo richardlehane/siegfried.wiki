@@ -109,15 +109,15 @@ The default for `-multi` is 1 as the flag can slow down matching (especially whe
 
 You can save and load frequently used scan settings with the `-setconf` and `-conf` flags.
 
-To save a default configuration, execute the `sf` command with the `-setconf` flag and any other desired combination of flags (e.g. `-csv -multi 32`):
+To save a **default** configuration, execute the `sf` command with the `-setconf` flag and any other desired combination of flags (e.g. `-csv -multi 32`):
 
     sf -setconf -multi 32 -hash sha1 -csv
 
 This will save your default configuration in a sf.conf file within your siegfried home directory. 
 
-Default configurations are loaded each time you run `sf`. Any other flags you use when running `sf` will either override or add to that configuration. I.e. running `sf -json .` with the above default configuration would override the `-csv` flag only and translate to `sf -multi 32 -hash sha1 -json .` You can reset your default configuration by running `sf -setconf`.
+Default configurations are loaded each time you run `sf`. Any other flags you use when running `sf` will either override or add to that configuration. I.e. running `sf -json .` with the above default configuration would override the `-csv` flag and expand to `sf -multi 32 -hash sha1 -json .`. You can reset your default configuration by running `sf -setconf`.
 
-You can save multiple named configurations by using the `-conf` flag. E.g. the following command saves a configuration to a server.conf file:
+You can save multiple **named** configurations by using the `-conf` flag. E.g. the following command saves a configuration to a server.conf file:
 
     sf -setconf -serve :5138 -z -hash md5 -conf server.conf    
 
