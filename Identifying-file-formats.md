@@ -115,7 +115,7 @@ To save a default configuration, execute the `sf` command with the `-setconf` fl
 
 This will save your default configuration in a sf.conf file within your siegfried home directory. 
 
-Default configurations are loaded each time you run `sf`. Any other flags you use when running `sf` will either override or add to that configuration. I.e. running `sf -json .` with the above default configuration would override the `-csv` flag only and translate to `sf -multi 32 -hash sha1 -json .` You can delete your default configuration by running `sf -setconf`.
+Default configurations are loaded each time you run `sf`. Any other flags you use when running `sf` will either override or add to that configuration. I.e. running `sf -json .` with the above default configuration would override the `-csv` flag only and translate to `sf -multi 32 -hash sha1 -json .` You can reset your default configuration by running `sf -setconf`.
 
 You can save multiple named configurations by using the `-conf` flag. E.g. the following command saves a configuration to a server.conf file:
 
