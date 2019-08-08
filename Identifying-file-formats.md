@@ -143,12 +143,12 @@ This command reports progress to stderr (the default output).
 The `-log` flag takes the following options:
 
     progress OR p
-    time or t
+    time OR t
     error OR err OR e
     warning OR warn OR w
     known OR k
     unknown OR u
-    chart or c
+    chart OR c
     debug OR d
     slow OR s
     stdout OR out OR o
