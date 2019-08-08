@@ -121,7 +121,7 @@ You can save multiple **named** configurations by using the `-conf` flag. E.g. t
 
     sf -setconf -serve :5138 -z -hash md5 -conf server.conf    
 
-You can then invoke that named configuration with:
+You can then invoke `sf` with that named configuration with:
 
     sf -conf server.conf
 
