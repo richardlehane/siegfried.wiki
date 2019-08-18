@@ -68,11 +68,11 @@ You can optionally pass a filename with the `-filename` flag, in order to enable
 
     cat myfile.doc | sf -filename myfile.doc -  
 
-## Scanning a list of files
+## Scanning a list of files and directories
 
-The `-f` flag causes `sf` to scan a newline separated list of files. E.g. `sf -f myfiles.txt` will scan each of the files listed in `myfiles.txt`.
+The `-f` flag causes `sf` to scan a newline separated list of files and directories. E.g. `sf -f myfiles.txt` will scan each of the files and directories listed in `myfiles.txt`.
 
-You can combine this with the `-` argument to read from a list of files piped to stdin. This allows you to do things like:
+You can combine this with the `-` argument to read from a list piped to stdin. This allows you to do things like:
 
     find */*.doc | sf -f -    [on Mac or Linux]
     dir /b /s *.doc | sf -f - [on Win]
