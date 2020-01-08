@@ -23,8 +23,6 @@
 
 ### [Contributing to siegfried](https://github.com/richardlehane/siegfried/wiki/Contributing-to-siegfried)
 
-### [Cool tasks (things I'd like help with)](https://github.com/richardlehane/siegfried/wiki/Cool-tasks)
-
 ### [Siegfried byte signature format](https://github.com/richardlehane/siegfried/wiki/Siegfried-byte-signature-format)
 
 ### [How to build releases](https://github.com/richardlehane/siegfried/wiki/Release-process)
