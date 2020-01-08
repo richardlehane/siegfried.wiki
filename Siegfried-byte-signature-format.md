@@ -1,4 +1,4 @@
-The Siegfried signature format is implemented using [Go interfaces](http://golang.org/doc/effective_go.html#interfaces_and_types).
+The Siegfried byte signature format comprises two elements Patterns, which are [interfaces](http://golang.org/doc/effective_go.html#interfaces_and_types), and Frames, which are structs.
 
 # Patterns
 A pattern is a test that is applied to a sequence of bytes.
@@ -8,7 +8,6 @@ See the set of methods you need to implement for a pattern here: [http://godoc.o
 # Frames
 A frame encapsulates a pattern with offset information, mediating between the pattern and the bytestream. Offsets can be relative to the start or end of file or relative to a preceding or succeeding frame.
 
-See the set of methods you need to implement for a frame here:
 [http://godoc.org/github.com/richardlehane/siegfried/pkg/core/bytematcher/frames](http://godoc.org/github.com/richardlehane/siegfried/pkg/core/bytematcher/frames#Frame).
 
 # Signatures
