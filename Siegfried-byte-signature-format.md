@@ -8,7 +8,7 @@ See the set of methods you need to implement for a pattern here: [https://godoc.
 # Frames
 A frame encapsulates a pattern with offset information, mediating between the pattern and the bytestream. Offsets can be relative to the start or end of file or relative to a preceding or succeeding frame.
 
-[http://godoc.org/github.com/richardlehane/siegfried/pkg/internal/bytematcher/frames](http://godoc.org/github.com/richardlehane/siegfried/pkg/internal/bytematcher/frames#Frame).
+[http://godoc.org/github.com/richardlehane/siegfried/internal/bytematcher/frames](http://godoc.org/github.com/richardlehane/siegfried/internal/bytematcher/frames#Frame).
 
 # Signatures
 Signatures are just slices of frames. The order of Frames within a signature matters if you have frames with preceding or succeeding offsets. 
