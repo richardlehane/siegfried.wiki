@@ -93,6 +93,12 @@ You can use the continue on error flag (`-coe`) to prevent `sf` halting when it 
 
     sf -coe DIR
 
+## File modified datetime in UTC
+
+By default, the file modified field is formatted according to your system's local time. You can have this converted to UTC by using the `-utc` flag.
+
+    sf -utc DIR
+
 ## Scanning many files at once
 
 If you use the `-multi [Number]` flag, `sf` will scan up to that number of files at once. For example:
