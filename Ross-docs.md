@@ -8,12 +8,11 @@ Checkout develop to see the latest code (it's about 50 commits ahead at the mome
 
 ## An overview of how sf works
 
-There are four main interfaces at play when sf and roy run. All of these are defined in the [core package](https://github.com/richardlehane/siegfried/blob/develop/pkg/core/core.go). These interfaces are:
-* the **Identifier** interface. This represents a unit of signatures that can produce a format identification (e.g. a PRONOM release).
-* the **Matcher** interface. This represents a different method of identification (e.g. file name, text characterisation, byte pattern matching)
-* the **Identification** interface. This is the output that an **Identifier** produces having matched a file. E.g. a PUID (fmt/1).
-* the **Recorder** interface. Recorders are spawned by Identifiers when `sf` runs against a file. They are mutable structures that record hits from the Matchers and then report the Identification when the scan ends. They apply the priority or other rules by which an Identifier determines the correct Identification(s) based on hits from the Matchers.
-
+There are four main interfaces at play when `sf` and `roy` run. All of these are defined in the [core package](https://github.com/richardlehane/siegfried/blob/develop/pkg/core/core.go). These interfaces are:
+* the **Identifier** interface. This represents a unit of signatures that can produce a format identification (e.g. a PRONOM release is an Identifier). A single signature file can encode one or more Identifiers.
+* the **Matcher** interface. This represents a different method of identification (e.g. file name, text characterisation, byte pattern matching). Depending on the Identifiers used, a signature file will have one or more Matchers.
+* the **Recorder** interface. Recorders are spawned by Identifiers when `sf` runs against a file (1:1). They are mutable structures that record hits from the Matchers and then report the Identification when the scan ends. They apply the priority or other rules by which an Identifier determines the correct Identification(s) based on hits from the Matchers.
+* the **Identification** interface. This is the output that a Recorder produces having received signals from the Matchers. E.g. a PUID (fmt/1).
 
 ## Creating a new identifier
 
