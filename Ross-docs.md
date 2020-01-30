@@ -6,6 +6,15 @@ Once you start, suggest creating feature branches off that develop branch, then 
 
 Checkout develop to see the latest code (it's about 50 commits ahead at the moment).
 
+## An overview of how sf works
+
+There are four main interfaces at play when sf and roy run. All of these are defined in the [core package](https://github.com/richardlehane/siegfried/blob/develop/pkg/core/core.go). These interfaces are:
+* the **Identifier** interface. This represents a unit of signatures that can produce a format identification (e.g. a PRONOM release).
+* the **Matcher** interface. This represents a different method of identification (e.g. file name, text characterisation, byte pattern matching)
+* the **Identification** interface. This is the output that an **Identifier** produces having matched a file. E.g. a PUID (fmt/1).
+* the **Recorder** interface. Recorders are spawned by Identifiers when `sf` runs against a file. They are mutable structures that record hits from the Matchers and then report the Identification when the scan ends. They apply the priority or other rules by which an Identifier determines the correct Identification(s) based on hits from the Matchers.
+
+
 ## Creating a new identifier
 
 1. Start by reading this code, that defines the Identifier interface: 
