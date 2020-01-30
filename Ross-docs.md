@@ -14,6 +14,12 @@ There are four main interfaces at play when `sf` and `roy` run. All of these are
 * the **Recorder** interface. Recorders are spawned by Identifiers when `sf` runs against a file (1:1). They are mutable structures that record hits from the Matchers and then report the Identification when the scan ends. They apply the priority or other rules by which an Identifier determines the correct Identification(s) based on hits from the Matchers.
 * the **Identification** interface. This is the output that a Recorder produces having received signals from the Matchers. E.g. a PUID (fmt/1).
 
+### roy build
+
+When you run `roy build` you are creating Identifiers and then adding signatures from those Identifiers to siegfried's Matchers. Those Identifiers and Matchers then get saved into your *.sig file.
+
+![roy build](https://photos.app.goo.gl/cmP6LYz2XU4LgGF68)
+
 ## Creating a new identifier
 
 1. Start by reading this code, that defines the Identifier interface: 
