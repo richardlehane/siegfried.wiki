@@ -18,6 +18,8 @@ There are four main interfaces at play when `sf` and `roy` run. All of these are
 
 When you run `roy build` you are creating Identifiers and then adding signatures from those Identifiers to siegfried's Matchers. Those Identifiers and Matchers then get saved into your *.sig file.
 
+![roy build](https://www.itforarchivists.com/img/roy_build.jpg)
+
 ### sf scan
 
 When you run `sf`, the Matchers and Identifiers from your *.sig file are loaded. For each file scanned, the Identifiers each generate their own Recorder. The file's signals (name, MIME - if known from scanning a WARC file, and bytes) are introduced to each of the Matchers. Those Matchers report their results to the Recorders.
@@ -29,6 +31,8 @@ _Note 1_: Between running each of the Matchers, siegfried may check in with the 
 _Note 2_: Recorders may also provide "hints" to Matchers. This allows results of previous Matchers to influence successive ones. E.g. knowing that the file name has a "*.pdf" match may cause the byte matcher to continue scanning even after it has had a positive match for the TIFF format.
 
 Finally, after a file has been scanned, each of the Recorders report one or more Identifications that are then printed as the output.
+
+![scan 2](https://www.itforarchivists.com/img/scan_2.jpg)
 
 ## Creating a new identifier
 
