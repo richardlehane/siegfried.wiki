@@ -62,6 +62,6 @@ When PRONOM is updated, the process for updating siegfried is:
 
 3. Download the new release from builder and copy release notes, PRONOM reports, DROID signature files, and the skeleton test suite into the appropriate parts of siegfried's source tree (within the `/cmd/roy/data` and `/cmd/sf/testdata` directories)
 
-4. Run the `go generate` in the `cmd/roy` directory to rebuild siegfried's signature files (default.sig and archivematica.sig) and sets; then run the `sf` tests to check against the new test suite
+4. Run `go generate` in the `cmd/roy` directory to rebuild siegfried's signature files (default.sig and archivematica.sig) and sets; then run the `sf` tests to check against the new test suite
 
 5. Copy the fresh signature file and sets into the itforarchivists.com source directory and do a Google Appengine push to update "Try Siegfried" as well as the `-update` service.
