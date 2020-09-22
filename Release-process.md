@@ -12,7 +12,7 @@
 - Update README
 - Update CHANGELOG
 - Update config - sf version
-- `go test github.com/richardlehane/siegfried/cmd/roy` (to update sigs)
+- `go generate` (in github.com/richardlehane/siegfried/cmd/roy folder, to update sigs)
 - `go get -u` // update dependencies
 - `go mod tidy` // clean cruft
 - `go mod vendor` // update vendor dir
