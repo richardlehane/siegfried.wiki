@@ -12,8 +12,15 @@
 
 ### [Inspect and Debug](https://github.com/richardlehane/siegfried/wiki/Inspect-and-Debug)
 
-
 ### [Tips and Tricks](https://github.com/richardlehane/siegfried/wiki/Tips-and-Tricks)
+
+***
+
+## Identifier guides
+
+> These guides are aimed at readers interested in Siegfried's identifiers, either to get greater usage out of them, or to develop them further. 
+
+### [Wikidata identifier](https://github.com/richardlehane/siegfried/wiki/Wikidata-identifier)
 
 ***
 
@@ -27,4 +34,4 @@
 
 ### [How to build releases](https://github.com/richardlehane/siegfried/wiki/Release-process)
 
-### [Docs for Ross](https://github.com/richardlehane/siegfried/wiki/Ross-docs)
+### [Dec docs](https://github.com/richardlehane/siegfried/wiki/Dev-docs)
