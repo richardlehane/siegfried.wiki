@@ -88,19 +88,65 @@ Roy will output information specific to the Wikidata identifier which can be hel
 ```
 Linting can help you in developing file format signatures in Wikidata and identifying errors in that process. It is described below. 
 
+### Linting
+
+It can be helpful to Wikidata signature developers to identify potential issues in Wikidata signatures. The technique used in version `1.9.x` of Siegfried is not a perfect technique. We anticipate greater schema checking against the Wikidata data source using [ShEx](https://shex.io/) in time.
+
+For now, when you build using the following parameters, you will see additional "linting" information to help you identify records in Wikidata that can be improved with your attention:
+
+* `./roy build -wikidatadebug`
+
+```json
+  "AllLintingMessages": [
+    "Linting: WARNING no encoding: URI: http://www.wikidata.org/entity/Q4839791 Critical: false",
+    "Linting: WARNING no provenance: URI: http://www.wikidata.org/entity/Q4839791 Critical: false",
+    "Linting: WARNING no provenance date: URI: http://www.wikidata.org/entity/Q98843338 Critical: false",
+    "Linting: ERROR bad heuristic: URI: http://www.wikidata.org/entity/Q1109779 Critical: true",
+    "Linting: ERROR blank node returned for offset: URI: http://www.wikidata.org/entity/Q26546575 Critical: false",
+    "Linting: WARNING no relativity: URI: http://www.wikidata.org/entity/Q939636 Critical: false",
+  ],
+```
+#### Linting details
+
+We can go into more information about linting issues:
+
+##### ERROR bad heuristic
+
+A bad heuristic means that information vital to understanding a signature is missing. Wikidata is the first place to look for this inconsistency. An example of a bad heuristic might be a file format listed with two BOF sequences but no offset to describe how one is related to the other. The weakness might be in the code where the code does not demonstrate enough complexity to work with the data that is available to it. If you believe a heuristic can be created for the information in Wikidata please open a new Siegfried issue. 
+
+##### ERROR blank node returned
+
+A blank node can be returned for any field that Roy/Siegfried anticipates using. A blank node error is returned for a field that has been deliberately listed in Wikidata but for which there has been no value supplied, e.g. the author recognizes there should be something but does not know what that something is. Roy cannot work with this field/value as it is incomplete. The best way to remedy this is to complete the record in Wikidata.
+
+##### WARNING no encoding
+
+A no-encoding error exists in Roy at present because Wikidata can encode information using multiple signature encoding, e.g. `hexadecimal`, `ascii`. If an encoding isn't specified Roy will try to parse or convert the data to `hexadecimal`. If it works no error will be thrown and we can use the signature. This error is a signal to the signature developer to rectify the issue in the Wikidata record. 
+
+##### WARNING no provenance
+
+A no provenance error indicates that the signature information in Wikidata has no listed reference. A default value will be used in the output by Siegfried. The remedy is to attempt to find a suitable provenance for the information in Wikidata and edit the record directly. 
+
+##### WARNING no provenance date
+
+A no provenance date error indicates that the signature information in Wikidata has no listed date for its reference. No value will be used by Siegfried. The remedy is to attempt to find a suitable provenance date for the information in Wikidata and edit the record directly. 
+
+##### WARNING no relativity
+
+A no relativity error indicates that the signature information in Wikidata has no listed relativity value, e.g. it is not listed as `BOF` (beginning of file) or `EOF` (end of file). A default of `BOF` value will be used in the output by Siegfried. The remedy is to attempt to find a suitable provenance for the information in Wikidata and edit the record directly. 
+
 ### Inspect
 
 Signatures can be inspected on a case-by-case basis. To lookup a Wikidata identifier to see the signature compiled into the identifier you can do the following
 
 `./roy inspect -wikidata <Wikidata QID>`
 
-E.g. FLAC (Free Lossless Audio Codec)
+E.g. [FLAC](https://www.wikidata.org/wiki/Q219848) (Free Lossless Audio Codec)
 
 `./roy inspect -wikidata Q27881556`
 
-### Linting
-
 ### Language
+
+### Scanning
 
 ## Terminology
 
