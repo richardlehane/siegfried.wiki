@@ -100,6 +100,20 @@ To build a FDD signature file do:
 
 Where FDD signatures reference PRONOM IDs, PRONOM signatures are imported into the LOC identifier. You can override this behaviour so that only LOC magic is used with the `-nopronom` flag i.e. `roy build -loc -nopronom`
 
+### A Wikidata signature file
+
+The Wikidata identifier implements harvest and build routines. Using the defaults to build a Wikidata signature file you would do the following:
+
+#### Harvest
+
+* `roy harvest -wikidata`
+
+#### Build
+
+* `roy build -wikidata`
+
+There are a few different ways to work with either of these capabilities which are documented more thoroughly in the [documentation for the Wikidata identifier](https://github.com/richardlehane/siegfried/wiki/Wikidata-identifier).
+
 ## Customisable
 
 `roy` has a number of options for further customising your signature files.
