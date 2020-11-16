@@ -52,7 +52,7 @@ If you have access to another [WikiBase](https://wikiba.se/) implementation that
 
 The Wikidata results can be returned in a different language. Where a translation is available for a file format or a format's native language was something other than English this can be useful for finding the information you need. A different language can be returned using the following command:
 
-* `/roy harvest -wikidata -lang <two-letter language code>`
+* `/roy harvest -wikidata -lang <two-letter-language-code>`
 
 E.g. German (DE)
 
@@ -100,7 +100,7 @@ Roy will output information specific to the Wikidata identifier which can be hel
 ```
 Linting can help you in developing file format signatures in Wikidata and identifying errors in that process. It is described below. 
 
-### Linting
+#### Linting
 
 It can be helpful to Wikidata signature developers to identify potential issues in Wikidata signatures. The technique used in version `1.9.x` of Siegfried is not a perfect technique. We anticipate greater schema checking against the Wikidata data source using [ShEx](https://shex.io/) in time.
 
@@ -118,8 +118,6 @@ For now, when you build using the following parameters, you will see additional 
     "Linting: WARNING no relativity: URI: http://www.wikidata.org/entity/Q939636 Critical: false",
   ],
 ```
-#### Linting details
-
 We can go into more information about linting issues:
 
 ##### ERROR bad heuristic
@@ -150,13 +148,41 @@ A no relativity error indicates that the signature information in Wikidata has n
 
 Signatures can be inspected on a case-by-case basis. To lookup a Wikidata identifier to see the signature compiled into the identifier you can do the following
 
-* `roy inspect -wikidata <Wikidata QID>`
+* `roy inspect -wikidata <Wikidata-QID>`
 
 E.g. [FLAC](https://www.wikidata.org/wiki/Q219848) (Free Lossless Audio Codec)
 
 * `roy inspect -wikidata Q27881556`
 
 ### Scanning
+
+One an identifier is built, Siegfried does not require any special invocation to use Wikidata. A standard command might be `sf <your-file-name>`. The result, e.g. for `img.bmp` will look something like as follows:
+
+```yaml
+---
+siegfried   : 1.9.1
+scandate    : 2020-11-15T22:24:56-05:00
+signature   : default.sig
+created     : 2020-11-15T22:24:35-05:00
+identifiers : 
+  - name    : 'wikidata'
+    details : 'wikidata-definitions-1.0.0 (2020-11-15)'
+---
+filename : 'img.bmp'
+filesize : 35
+modified : 2020-11-15T22:26:09-05:00
+errors   : 
+matches  :
+  - ns       : 'wikidata'
+    id       : 'Q27596325'
+    format   : 'Windows Bitmap, version 4'
+    URI      : 'http://www.wikidata.org/entity/Q27596325'
+    mime     : 
+    basis    : 'extension match bmp; byte match at 0, 35'
+    source   : 'PRONOM (Wikidata) (source date: 2017-08-08)'
+    warning  : 
+    software : 
+```
 
 ## Terminology
 
