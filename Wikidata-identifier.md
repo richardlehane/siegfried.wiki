@@ -10,7 +10,7 @@ Given prior knowledge of Siegfried and how to configure its defaults, the comman
 
 ### Harvesting
 
-Harvest a Wikidata signature file as follows: `./roy harvest -wikidata`
+Harvest a Wikidata signature file as follows: `roy harvest -wikidata`
 
 The file which this creates can be found at `$HOME/<user>/siegfried/wikidata/wikidata-definitions-<wikidata-version>`.
 
@@ -48,7 +48,19 @@ order by ?uri
 
 If you have access to another [WikiBase](https://wikiba.se/) implementation that can serve Wikidata compatible file format information you can change the URI from where the information is harvested as follows:
 
-* `./roy harvest -wikidataendpoint http://sparql.example.com`
+#### Changing the Wikidata results language
+
+The Wikidata results can be returned in a different language. Where a translation is available for a file format or a format's native language was something other than English this can be useful for finding the information you need. A different language can be returned using the following command:
+
+* `/roy harvest -wikidata -lang <two-letter language code>`
+
+E.g. German (DE)
+
+* `/roy harvest -wikidata -lang de`
+
+An example format with a German translation is "Microsoft Shortcut" or "Dateiverknüpfung": http://www.wikidata.org/entity/Q1109779
+
+* `roy harvest -wikidataendpoint http://sparql.example.com`
 
 ### Building
 
@@ -58,13 +70,13 @@ Siegfried's binary representation of a signature file is called an Identifier. T
 
 Wikidata will be build with PRONOM by default. What this does is look for PRONOM identifiers in the Wikidata dataset. Those identifiers might not have a signature associated with them where PRONOM does. We supercharge Wikidata by making use of a set of both information sources. 
 
-`./Roy build -wikidata`
+* `roy build -wikidata`
 
 #### No PRONOM
 
 To build a Wikidata identifier without PRONOM, for example, to test your Wikidata developed signatures more easily:
 
-`./Roy build -wikidata -nopronom`
+* `roy build -wikidata -nopronom`
 
 #### Logging
 
@@ -94,7 +106,7 @@ It can be helpful to Wikidata signature developers to identify potential issues 
 
 For now, when you build using the following parameters, you will see additional "linting" information to help you identify records in Wikidata that can be improved with your attention:
 
-* `./roy build -wikidatadebug`
+* `roy build -wikidatadebug`
 
 ```json
   "AllLintingMessages": [
@@ -138,13 +150,11 @@ A no relativity error indicates that the signature information in Wikidata has n
 
 Signatures can be inspected on a case-by-case basis. To lookup a Wikidata identifier to see the signature compiled into the identifier you can do the following
 
-`./roy inspect -wikidata <Wikidata QID>`
+* `roy inspect -wikidata <Wikidata QID>`
 
 E.g. [FLAC](https://www.wikidata.org/wiki/Q219848) (Free Lossless Audio Codec)
 
-`./roy inspect -wikidata Q27881556`
-
-### Language
+* `roy inspect -wikidata Q27881556`
 
 ### Scanning
 
