@@ -34,4 +34,4 @@
 
 ### [How to build releases](https://github.com/richardlehane/siegfried/wiki/Release-process)
 
-### [Dec docs](https://github.com/richardlehane/siegfried/wiki/Dev-docs)
+### [Dev docs](https://github.com/richardlehane/siegfried/wiki/Dev-docs)
