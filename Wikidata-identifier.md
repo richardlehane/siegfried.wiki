@@ -48,6 +48,8 @@ order by ?uri
 
 If you have access to another [WikiBase](https://wikiba.se/) implementation that can serve Wikidata compatible file format information you can change the URI from where the information is harvested as follows:
 
+* `roy harvest -wikidataendpoint http://sparql.example.com`
+
 #### Changing the Wikidata results language
 
 The Wikidata results can be returned in a different language. Where a translation is available for a file format or a format's native language was something other than English this can be useful for finding the information you need. A different language can be returned using the following command:
@@ -60,7 +62,25 @@ E.g. German (DE)
 
 An example format with a German translation is "Microsoft Shortcut" or "Dateiverknüpfung": http://www.wikidata.org/entity/Q1109779
 
-* `roy harvest -wikidataendpoint http://sparql.example.com`
+E.g. 
+
+```yaml
+filename : 'shortcut.lnk'
+filesize : 8
+modified : 2021-04-18T17:07:20+02:00
+errors   : 
+matches  :
+  - ns      : 'wikidata'
+    id      : 'Q1109779'
+    format  : 'Dateiverknüpfung'
+    URI     : 'http://www.wikidata.org/entity/Q1109779'
+    mime    : 'application/x-ms-shortcut'
+    basis   : 'byte match at 0, 8'
+    source  : 'Wikidata reference is empty'
+    warning : 'extension mismatch'
+```
+
+Where a translation doesn't exist for a file format, the translation will fall back, for now, to English (EN). 
 
 ### Building
 
@@ -153,6 +173,17 @@ Signatures can be inspected on a case-by-case basis. To lookup a Wikidata identi
 E.g. [FLAC](https://www.wikidata.org/wiki/Q219848) (Free Lossless Audio Codec)
 
 * `roy inspect -wikidata Q27881556`
+
+```yaml
+FORMAT INFO: NAME: 'FLAC'
+MIMETYPE: 'AUDIO/X-OGG; AUDIO/X-FLAC; AUDIO/FLAC'
+SOURCES: 'GARY KESSLER'S FILE SIGNATURE TABLE (SOURCE DATE: 2017-08-08) PRONOM (OFFICIAL (FMT/279))'
+QID: (Q27881556)
+globs: *.flac, *.oga
+sigs: (B:0 seq "fLaC\x00\x00\x00\"")
+      (B:0..4 seq "fLaC\x00\x00\x00\"")
+superiors: none
+```
 
 ### Scanning
 
