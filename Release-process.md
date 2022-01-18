@@ -64,4 +64,12 @@ When PRONOM is updated, the process for updating siegfried is:
 
 4. Run `go generate` in the `cmd/roy` directory to rebuild siegfried's signature files (default.sig and archivematica.sig) and sets; then run the `sf` tests to check against the new test suite
 
+5. Some files in the skeleton suite fail (not because of sf issue!). These files should be deleted to allow the tests to pass:
+
+- fmt-62-signature-id-78.xlw (this skeleton file is identical to the fmt-61)
+- fmt-1157-signature-id-1539.nfo ([reported here](https://github.com/exponential-decay/skeleton-test-suite-generator/issues/11))
+- fmt-1187-container-signature-id-21010.template ([reported here](https://github.com/exponential-decay/skeleton-container-test-suite-generator/issues/7))
+- fmt-1348-container-signature-id-43020.rfa ([reported here](https://github.com/exponential-decay/skeleton-container-test-suite-generator/issues/7))
+
+
 5. Copy the fresh signature file and sets into the itforarchivists.com source directory and do a Google Appengine push to update "Try Siegfried" as well as the `-update` service.
