@@ -65,8 +65,8 @@ Make sure that `$GOPATH` is correctly setup and `$GOPATH/bin` is visible on your
 
 Downloading and building `sf` and `roy` is done with:
 
-    go get github.com/richardlehane/siegfried/cmd/sf
-    go get github.com/richardlehane/siegfried/cmd/roy
+    go install github.com/richardlehane/siegfried/cmd/sf@latest
+    go install github.com/richardlehane/siegfried/cmd/roy@latest
 
 If you prefer not to setup `$GOPATH/bin` then copy your fresh binaries from there to somewhere suitable that is in your system's path (e.g. create a `$HOME/bin` folder and add the line `PATH=$PATH:$HOME/bin` to your `$HOME/.profile` file). 
 
