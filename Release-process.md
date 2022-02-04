@@ -15,7 +15,6 @@
 - `go generate` (in github.com/richardlehane/siegfried/cmd/roy folder, to update sigs)
 - `go get -u` // update dependencies
 - `go mod tidy` // clean cruft
-- `go mod vendor` // update vendor dir
 - Commit changes to develop branch
 
 ## Git
@@ -31,19 +30,6 @@
 `git push origin master`
 
 `git checkout develop`
-
-(win and deb builds are deployed by CI agents appveyor and travis triggered from the tag)
-
-## Brew
-
-- Fetch latest from mistydemeo/digipres (https://help.github.com/articles/merging-an-upstream-repository-into-your-fork/)
-  1. `git checkout master`
-  2. `git pull https://github.com/mistydemeo/homebrew-digipres.git master`
-- Create new branch for release e.g. `git checkout -b sf143`
-- Update siegfried.rb (sha256sum to get hash of tar ball / or `shasum -a 256 ...`)
-- Test: brew install ~/Dropbox/programming/projects/siegfried/homebrew-digipres/siegfried.rb
-- merge to master (fork)
-- Push to github & then pull request
 
 ## Announce
 
