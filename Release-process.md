@@ -21,13 +21,13 @@
 
 // make sure configured with `git config --global push.followTags true`
 
-`git checkout master`
+`git checkout main`
 
 `git merge develop`
 
 `git tag -a v1.6.0 -m "see CHANGELOG.md"`
 
-`git push origin master`
+`git push origin main`
 
 `git checkout develop`
 
