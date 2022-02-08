@@ -4,6 +4,31 @@ For **developers** the exposed aspects of the integration API have been document
 
 For **users**, then a basic understanding of the Roy tool and [how to build identifiers](https://github.com/richardlehane/siegfried/wiki/Building-a-signature-file-with-ROY) will be helpful. Understanding Siegfried's [identification capabilities](https://github.com/richardlehane/siegfried/wiki/Identifying-file-formats) will also be useful. 
 
+Further information about the identifier can be found below. Summaries in the following sections. 
+
+- [Overview](#overview)
+  * [Harvesting](#harvesting)
+    + [Changing the WikiBase URI](#changing-the-wikibase-uri)
+    + [Changing the Wikidata results language](#changing-the-wikidata-results-language)
+  * [Building](#building)
+    + [PRONOM](#pronom)
+    + [No PRONOM](#no-pronom)
+    + [Logging](#logging)
+    + [Linting](#linting)
+      - [ERROR bad heuristic](#error-bad-heuristic)
+      - [ERROR blank node returned](#error-blank-node-returned)
+      - [WARNING no encoding](#warning-no-encoding)
+      - [WARNING no provenance](#warning-no-provenance)
+      - [WARNING no provenance date](#warning-no-provenance-date)
+      - [WARNING no relativity](#warning-no-relativity)
+  * [Inspect](#inspect)
+  * [Scanning](#scanning)
+- [Custom Wikibase](#custom-wikibase)
+  * [A special note on using the PRONOM entity for your signatures](#a-special-note-on-using-the-pronom-entity-for-your-signatures)
+- [Terminology](#terminology)
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
 ## Overview
 
 Given prior knowledge of Siegfried and how to configure its defaults, the commands below can be used to make use of the Wikidata integration. 
@@ -214,6 +239,88 @@ matches  :
     warning  : 
     software : 
 ```
+
+## Custom Wikibase
+
+Siegfried can use format definitions harvested from a custom Wikibase. 
+
+Wikibase is an extension of Mediawiki - the software more commonly known as being used for Wikipedia. Wikidata is a Wikibase, but it is also possible to run custom Wikibase instances, e.g. [wikibase.cloud](https://www.wikibase.cloud/).
+
+Your Wikibase needs to be configured so as to satisfy the following SPARQL request: 
+
+```sparql
+PREFIX p: <http://wikibase.example.com/prop/>
+PREFIX pd: <http://wikibase.example.com/prop/direct/>
+PREFIX ps: <http://wikibase.example.com/prop/statement/>
+PREFIX pq: <http://wikibase.example.com/prop/qualifier/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX ref: <http://wikibase.example.com/prop/reference/>
+PREFIX wd: <http://wikibase.example.com/entity/>
+PREFIX ws: <http://wikibase.example.com/entity/statement/>
+
+select distinct ?uri ?uriLabel ?puid ?extension ?mimetype ?encoding ?referenceLabel ?date ?relativity ?offset ?sig
+where {
+  	  ?uri pd:P9 wd:Q1.
+	  optional { ?uri pd:P6 ?extension. }
+	  optional { ?uri pd:P7 ?mimetype.  }
+	  optional { ?uri p:P8 ?object;
+	    optional { ?object pq:P2 ?encoding.   }
+	    optional { ?object ps:P8 ?sig.        }
+	    optional { ?object pq:P3 ?relativity. }
+	    optional { ?object pq:P10 ?offset.     }
+	    optional { ?object prov:wasDerivedFrom ?provenance;
+	       optional { ?provenance ref:P4 ?reference;
+	                              ref:P5 ?date.
+	                }
+	    }
+	  }
+   service wikibase:label { bd:serviceParam wikibase:language "[AUTO_LANGUAGE], en". }
+}
+order by ?uri
+```
+
+The URIs will become those of your custom instance. 
+
+If you are able to generate results for each of the fields in your modified version of the query above, then you can harvest this information using `roy`. To do this, you need to store the SPARQL in Siegfried's `%HOME%` folder as `wikibase.sparql`. 
+
+The harvest command then might be:
+```bash
+./roy harvest \
+   -wikidata \
+   -wikidataendpoint http://wikibase.example.com:8834/proxy/wdqs/bigdata/namespace/wdq/sparql? \
+   -wikibaseurl http://wikibase.example.com/
+```
+
+Roy cannot interpret this information without a little help. At runtime it needs to be able to know which Wikibase IRIs are for `PRONOM`, `BOF`, and `EOF` values. 
+
+In Siegfried's Siegfried's `%HOME%` create a `wikibase.json` file. It will look something like this. 
+
+```json
+{
+ "PronomProp": "http://wikibase.example.com/entity/Q2",
+ "BofProp": "http://wikibase.example.com/entity/Q3",
+ "EofProp": "http://wikibase.example.com/entity/Q4"
+}
+```
+Again, replace the base URL for your Wikibase instance. 
+
+With this information in place you simply need to run Roy's build command. 
+
+```bash
+./roy build -wikidata
+```
+
+Roy can interpret the harvest results and determine it comes from a custom Wikibase and requires the custom properties that you have setup. 
+
+### A special note on using the PRONOM entity for your signatures
+
+By far, the most flexible of options for writing signatures for Wikidata or Wikibase is in PRONOM regular expression syntax. At least until we can invent something more user friendly, and capable of looking at container formats too. 
+
+When you are creating your custom Wikibase you will need to create an encoding property, and a PRONOM internal signature entity. That way you can state that your signatures are written using PRONOM syntax. 
+
+PRONOM syntax is described on [ffdev.info](http://ffdev.info/) in the Guide section. 
+
+PRONOM syntax can incorporate plain hexadecimal sequences for more static magic numbers. The regular expression syntax comes into its own when you require added variability. PRONOM has described over 1500 file format signatures using this syntax. 
 
 ## Terminology
 
