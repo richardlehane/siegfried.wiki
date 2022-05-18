@@ -56,3 +56,8 @@ When PRONOM is updated, the process for updating siegfried is:
   - fmt-1190-container-signature-id-28200.swc ([reported here](https://github.com/exponential-decay/skeleton-container-test-suite-generator/issues/17)
 
 6. Copy the fresh signature file and sets into the itforarchivists.com source directory and do a Google Appengine push to update "Try Siegfried" as well as the `-update` service.
+
+# Updating the Deb repository
+
+- deb packages are created with a release
+- reprepro -b static/repositories includedeb buster siegfried_1.X.X-1_amd64.deb
