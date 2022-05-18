@@ -57,7 +57,14 @@ When PRONOM is updated, the process for updating siegfried is:
 
 6. Copy the fresh signature file and sets into the itforarchivists.com source directory and do a Google Appengine push to update "Try Siegfried" as well as the `-update` service.
 
-# Updating the Deb repository
+# Updating website
 
-- deb packages are created with a release
-- reprepro -b static/repositories includedeb buster siegfried_1.X.X-1_amd64.deb
+- remove public directory
+- make a new post for the release
+- `reprepro -b static/repositories includedeb buster siegfried_1.X.X-1_amd64.deb` to update deb repository
+- copy sets and signatures files into static directory (there is a script for this in scripts dir`
+- update the go.mod file to have latest siegfried release
+- do a `go run run.go` to update the siegfried.js file
+- `hugo` to rebuild the site
+- `gcloud app deploy`
+- google appengine can only run go 1.16 code, if any dependencies require later code, manually downgrade by using `go mod vendor` and tweaking
