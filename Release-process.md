@@ -20,6 +20,8 @@
 ## Git
 
 // make sure configured with `git config --global push.followTags true`
+// or if using vscode, use command palette... Git: Push (follow tags)
+// vscode command is "checkout to" for checkout
 
 `git checkout main`
 
