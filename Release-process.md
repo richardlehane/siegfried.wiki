@@ -70,3 +70,13 @@ When PRONOM is updated, the process for updating siegfried is:
 - `hugo` to rebuild the site
 - `gcloud app deploy`
 - google appengine can only run go 1.16 code, if any dependencies require later code, manually downgrade by using `go mod vendor` and tweaking
+
+# Dealing with expired signing keys
+
+- `gpg --list-options show-unusable-subkeys --list-keys`
+- `gpg --edit-key KEYID`
+- `gpg> key 2`
+- `gpg> expire`
+- `gpg --keyserver keyserver.ubuntu.com --send-keys KEYID`
+
+
