@@ -45,8 +45,8 @@ The simplest way to install on OSX and Linux (ubuntu), is to use the [brew](http
 
 ### Ubuntu/Debian (64 bit):
 
-    wget -qO - https://bintray.com/user/downloadSubjectPublicKey?username=bintray | sudo apt-key add -
-    echo "deb http://dl.bintray.com/siegfried/debian wheezy main" | sudo tee -a /etc/apt/sources.list
+    curl -sL "http://keyserver.ubuntu.com/pks/lookup?op=get&search=0x20F802FE798E6857" | gpg --dearmor | sudo tee /usr/share/keyrings/siegfried-archive-keyring.gpg
+    echo "deb [signed-by=/usr/share/keyrings/siegfried-archive-keyring.gpg] https://www.itforarchivists.com/ buster main" | sudo tee -a /etc/apt/sources.list.d/siegfried.list
     sudo apt-get update && sudo apt-get install siegfried
 
 > _Troubleshooting:_ [bintray.com](bintray.com) is to be sunset 1 May 2021. Users of the 64-bit Ubuntu/Debian install may experience some disruption following this approach. Work is in progress to find a new host and packaging process for the project.
