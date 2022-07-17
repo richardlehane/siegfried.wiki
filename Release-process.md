@@ -55,6 +55,7 @@ When PRONOM is updated, the process for updating siegfried is:
 5. Some files in the skeleton suite fail (not because of sf issue!). These files should be deleted to allow the tests to pass:
 
   - fmt-62-signature-id-78.xlw (this skeleton file is identical to the fmt-61)
+  - fmt-1157-signature-id-1539.nfo (missing v200 sequence [reported here](https://github.com/exponential-decay/skeleton-test-suite-generator/issues/11))
   - fmt-1190-container-signature-id-28200.swc ([reported here](https://github.com/exponential-decay/skeleton-container-test-suite-generator/issues/17)
 
 6. Copy the fresh signature file and sets into the itforarchivists.com source directory and do a Google Appengine push to update "Try Siegfried" as well as the `-update` service.
