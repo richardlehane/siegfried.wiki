@@ -30,7 +30,7 @@
 
 `git tag -a v1.6.0 -m "see CHANGELOG.md"`
 
-`git push origin main`
+`git push origin main` (if in VS Code use command pallette + "Git Push (Follow Tags)")
 
 `git checkout develop`
 
