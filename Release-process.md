@@ -13,6 +13,7 @@
 - Update CHANGELOG
 - Update config - sf version
 - `go generate` (in github.com/richardlehane/siegfried/cmd/roy folder, to update sigs)
+- `go generate` (in github.com/richardlehane/siegfried/pkg/static, to update signature.go)
 - `go get -u` // update dependencies
 - `go mod tidy` // clean cruft
 - Commit changes to develop branch
