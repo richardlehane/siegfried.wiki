@@ -333,12 +333,17 @@ An added bonus of being able to customize queries for your own Wikibase is that 
 2. Any part of the SPARQL query can be modified to filter the results further. 
 3. The shape of the existing SPARQL query can be added to, e.g. adding a new `?predicate` to the query to make it more precise. 
 
+Some use cases may include: 
+
+* Removing excess information from signature files that aren't required for your use-case. 
+* Outputting information that has a clearer provenance, e.g. file format signatures from your own institution. 
+
 Two queries are shown below for:
 
-1. Returning only TrID results. 
+1. Returning TrID-only results. 
 2. Returning only Raster Graphics Formats in a signature file. 
 
-Fist, the basic configuration you will need is as follows: 
+Fist, the basic configuration that you will need is as follows: 
 
 * Connection string: to connect to Wikidata using the custom service you will need to use the following URLs:
 
