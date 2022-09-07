@@ -246,7 +246,7 @@ Siegfried can use format definitions harvested from a custom Wikibase.
 
 Wikibase is an extension of Mediawiki - the software more commonly known as being used for Wikipedia. Wikidata is a Wikibase, but it is also possible to run custom Wikibase instances, e.g. [wikibase.cloud](https://www.wikibase.cloud/).
 
-Your Wikibase needs to be configured so as to satisfy the following SPARQL request: 
+Your Wikibase needs to be configured so as to satisfy the fields in the following SPARQL request: 
 
 ```sparql
 PREFIX p: <http://wikibase.example.com/prop/>
@@ -279,9 +279,9 @@ where {
 order by ?uri
 ```
 
-The URIs will become those of your custom instance. 
+> __NOTE:__ In the request above the values beginning with `?` need to remain the same, these are the 'fields' - The URIs, e.g. `pd:P6`, `pq:P3`, etc. will become the respective values of your custom instance. 
 
-If you are able to generate results for each of the fields in your modified version of the query above, then you can harvest this information using `roy`. To do this, you need to store the SPARQL in Siegfried's `%HOME%` folder as `wikibase.sparql`. 
+If you are able to generate results for each of the fields (those marked `?`) in your modified version of the query above, then you can harvest this information using `roy`. To do this, you need to store the SPARQL in Siegfried's `%HOME%` folder as `wikibase.sparql`. 
 
 The harvest command then might be:
 ```bash
