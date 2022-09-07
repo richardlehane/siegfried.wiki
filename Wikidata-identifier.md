@@ -391,7 +391,7 @@ SELECT DISTINCT ?uri ?uriLabel ?puid ?extension ?mimetype ?encoding ?referenceLa
 }
 ORDER BY (?uri)
 ```
-> __NOTE:__ The comment marked `# <--`. We add the TrID property, but keep `?reference` so `?referenceLabel` is output. # <--
+> __NOTE:__ The comment marked `# <--`. We add the TrID property, but keep `?reference` so `?referenceLabel` is output.
 
 Example output after building the Wikidata signature `roy build -wikidata -nopronom` (randomly picked from the dataset):
 
