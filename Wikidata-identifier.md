@@ -25,6 +25,9 @@ Further information about the identifier can be found below. Summaries in the fo
   * [Scanning](#scanning)
 - [Custom Wikibase](#custom-wikibase)
   * [A special note on using the PRONOM entity for your signatures](#a-special-note-on-using-the-pronom-entity-for-your-signatures)
+- [Using the custom Wikibase functionality for Wikidata](#using-the-custom-wikibase-functionality-for-wikidata)
+  * [TrID example SPARQL](#trid-example-sparql)
+  * [Raster graphics SPARQL](#raster-graphics-sparql)
 - [Terminology](#terminology)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
@@ -321,6 +324,160 @@ When you are creating your custom Wikibase you will need to create an encoding p
 PRONOM syntax is described on [ffdev.info](http://ffdev.info/) in the Guide section. 
 
 PRONOM syntax can incorporate plain hexadecimal sequences for more static magic numbers. The regular expression syntax comes into its own when you require added variability. PRONOM has described over 1500 file format signatures using this syntax. 
+
+## Using the custom Wikibase functionality for Wikidata
+
+An added bonus of being able to customize queries for your own Wikibase is that you can use the same technique to customize a query for Wikidata. There are three principles:
+
+1. The foundational shape of the SPARQL query (especially `?fields`) must still exist after customization. 
+2. Any part of the SPARQL query can be modified to filter the results further. 
+3. The shape of the existing SPARQL query can be added to, e.g. adding a new `?predicate` to the query to make it more precise. 
+
+Two queries are shown below for:
+
+1. Returning only TrID results. 
+2. Returning only Raster Graphics Formats in a signature file. 
+
+Fist, the basic configuration you will need is as follows: 
+
+* Connection string: to connect to Wikidata using the custom service you will need to use the following URLs:
+
+   `roy harvest -wikidata -wikidataendpoint https://query.wikidata.org/sparql? -wikibaseurl https://www.wikidata.org/w/api.php`
+
+* You will use a `wikibase.json` file with the following json:
+   ```json
+   {
+      "PronomProp": "http://www.wikidata.org/entity/Q35432091",
+      "BofProp": "http://www.wikidata.org/entity/Q35436009",
+      "EofProp": "http://www.wikidata.org/entity/Q1148480"
+   }
+   ```
+   > NB. We're only able to use values using PRONOM regular expression syntax initially. This also covers hexadecimal but requires a `PRONOM internal signature (Q35432091)` encoding.
+
+### TrID example SPARQL
+
+The result of this query is a signature file with only TrID signatures. In `wikibase.sparql` you will need the following SPARQL:
+
+```sparql
+# Return all file format records from Wikidata.
+#
+# Custom query example:
+#
+# All formats must have a signature.
+# All signatures must come from the TrID Q41799265 reference.
+#
+# NB. Keep in mind all optional fields as they increase the
+# number of fields where schemas aren't consistent across entries.
+#
+SELECT DISTINCT ?uri ?uriLabel ?puid ?extension ?mimetype ?encoding ?referenceLabel ?date ?relativity ?offset ?sig WHERE {
+  ?uri (wdt:P31/(wdt:P279*)) wd:Q235557.
+  OPTIONAL { ?uri wdt:P2748 ?puid. }
+  OPTIONAL { ?uri wdt:P1195 ?extension. }
+  OPTIONAL { ?uri wdt:P1163 ?mimetype. }
+  ?uri p:P4152 ?object.
+  ?object ps:P4152 ?sig;
+    prov:wasDerivedFrom ?provenance.
+  ?provenance pr:P248 wd:Q41799265, ?reference.  # <-- modified to return TrID only, and TrID's reference label.
+  OPTIONAL { ?provenance pr:P813 ?date. }
+  OPTIONAL { ?object pq:P3294 ?encoding. }
+  OPTIONAL { ?object pq:P2210 ?relativity. }
+  OPTIONAL { ?object pq:P4153 ?offset. }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "[AUTO_LANGUAGE], en". }
+}
+ORDER BY (?uri)
+```
+> __NOTE:__ The comment marked `# <--`. We add the TrID property, but keep `?reference` so `?referenceLabel` is output. # <--
+
+Example output after building the Wikidata signature `roy build -wikidata -nopronom` (randomly picked from the dataset):
+
+```yaml
+---
+siegfried   : 1.9.2
+scandate    : 2022-09-07T11:55:20+02:00
+signature   : default.sig
+created     : 2022-09-07T11:55:18+02:00
+identifiers :
+  - name    : 'wikidata'
+    details : 'wikidata-definitions-3.0.0 (2022-09-07)'
+---
+filename : 'trid-example-skeleton'
+filesize : 6
+modified : 2022-09-07T11:55:14+02:00
+errors   :
+matches  :
+  - ns        : 'wikidata'
+    id        : 'Q100137240'
+    format    : 'VariCAD Drawing'
+    URI       : 'http://www.wikidata.org/entity/Q100137240'
+    permalink : 'https://www.wikidata.org/w/api.php/w/index.php?oldid=1423314911&title=Q100137240'
+    mime      : 'application/octet-stream'
+    basis     : 'byte match at 0, 3 (TrID)'
+    warning   : 'extension mismatch'
+```
+
+### Raster graphics SPARQL
+
+The result of this query is a signature file with only entries for raster-graphics file-formats. In `wikibase.sparql` you will need the following SPARQL:
+
+```sparql
+# Return all file format records from Wikidata.
+#
+# Custom query example:
+#
+# Formats must be an instance of, or subclass of raster-graphics file-format.
+#
+#
+select distinct ?uri ?uriLabel ?puid ?extension ?mimetype ?encoding ?referenceLabel ?date ?relativity ?offset ?sig
+where
+{
+  ?uri wdt:P31/wdt:P279* wd:Q235557.
+  ?uri wdt:P31/wdt:P279* wd:Q105599390.    # <-- line added to return instance/sub-class of raster-graphics file-format
+  optional { ?uri wdt:P2748 ?puid.      }
+  optional { ?uri wdt:P1195 ?extension. }
+  optional { ?uri wdt:P1163 ?mimetype.  }
+  optional { ?uri p:P4152 ?object;
+    optional { ?object pq:P3294 ?encoding.   }
+    optional { ?object ps:P4152 ?sig.        }
+    optional { ?object pq:P2210 ?relativity. }
+    optional { ?object pq:P4153 ?offset.     }
+    optional { ?object prov:wasDerivedFrom ?provenance;
+       optional { ?provenance pr:P248 ?reference;
+                              pr:P813 ?date.
+                }
+    }
+  }
+  service wikibase:label { bd:serviceParam wikibase:language "[AUTO_LANGUAGE], en". }
+}
+order by ?uri
+```
+> __NOTE:__ The comment marked `# <--`. We add a new line, filtering by instance-of/subclass-of `raster-graphics file-format`.
+
+Example output after building the Wikidata signature `roy build -wikidata -nopronom` (randomly picked from the dataset):
+
+```yaml
+---
+siegfried   : 1.9.2
+scandate    : 2022-09-07T12:30:19+02:00
+signature   : default.sig
+created     : 2022-09-07T12:30:16+02:00
+identifiers :
+  - name    : 'wikidata'
+    details : 'wikidata-definitions-3.0.0 (2022-09-07)'
+---
+filename : 'raster-example-skeleton'
+filesize : 10
+modified : 2022-09-07T12:29:20+02:00
+errors   :
+matches  :
+  - ns        : 'wikidata'
+    id        : 'Q1143961'
+    format    : 'JBIG2'
+    URI       : 'http://www.wikidata.org/entity/Q1143961'
+    permalink : 'https://www.wikidata.org/w/api.php/w/index.php?oldid=1526516378&title=Q1143961'
+    mime      :
+    basis     : 'byte match at 0, 8 (Gary Kessler''s File Signature Table (source date: 2017-08-08))'
+    warning   : 'extension mismatch'
+```
 
 ## Terminology
 
