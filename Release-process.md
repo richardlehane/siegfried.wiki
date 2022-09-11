@@ -57,6 +57,9 @@ When PRONOM is updated, the process for updating siegfried is:
 
   - fmt-62-signature-id-78.xlw (this skeleton file is identical to the fmt-61)
   - fmt-1157-signature-id-1539.nfo (missing v200 sequence [reported here](https://github.com/exponential-decay/skeleton-test-suite-generator/issues/11))
+  - fmt-1739-signature-id-2077.toast ([reported here](https://github.com/exponential-decay/skeleton-test-suite-generator/issues/11))
+  - fmt-1757-signature-id-2094.iso ([reported here](https://github.com/exponential-decay/skeleton-test-suite-generator/issues/11))
+  - fmt-1757-signature-id-2095.iso ([reported here](https://github.com/exponential-decay/skeleton-test-suite-generator/issues/11))
   - fmt-1190-container-signature-id-28200.swc ([reported here](https://github.com/exponential-decay/skeleton-container-test-suite-generator/issues/17)
 
 6. Copy the fresh signature file and sets into the itforarchivists.com source directory and do a Google Appengine push to update "Try Siegfried" as well as the `-update` service.
