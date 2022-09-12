@@ -74,7 +74,7 @@ When PRONOM is updated, the process for updating siegfried is:
 - do a `go run run.go` to update the siegfried.js file
 - `hugo` to rebuild the site
 - `gcloud app deploy`
-- google appengine can only run go 1.16 code, if any dependencies require later code, manually downgrade by using `go mod vendor` and tweaking
+- google appengine max version is go 1.16, if any dependencies require later code, manually downgrade by using replace directives e.g. `go mod edit -replace golang.org/x/sys@v0.0.0-20220909162455-aba9fc2a8ff2=golang.org/x/sys@v0.0.0-20220722155257-8c9f86f7a55f`
 
 # Dealing with expired signing keys
 
