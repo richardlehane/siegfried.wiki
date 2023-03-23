@@ -28,6 +28,7 @@ Further information about the identifier can be found below. Summaries in the fo
 - [Using the custom Wikibase functionality for Wikidata](#using-the-custom-wikibase-functionality-for-wikidata)
   * [TrID example SPARQL](#trid-example-sparql)
   * [Raster graphics SPARQL](#raster-graphics-sparql)
+  * [File formats edited after 1 January 2023](#file-formats-edited-after-1-january-2023)
 - [Terminology](#terminology)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
