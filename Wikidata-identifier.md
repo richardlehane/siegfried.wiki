@@ -365,15 +365,15 @@ The result of this query is a signature file with only TrID signatures. In `wiki
 
 ```sparql
 # Return all file format records from Wikidata.
-#
+# 
 # Custom query example:
-#
+# 
 # All formats must have a signature.
 # All signatures must come from the TrID Q41799265 reference.
-#
+# 
 # NB. Keep in mind all optional fields as they increase the
 # number of fields where schemas aren't consistent across entries.
-#
+# 
 SELECT DISTINCT ?uri ?uriLabel ?puid ?extension ?mimetype ?encoding ?referenceLabel ?date ?relativity ?offset ?sig WHERE {
   ?uri (wdt:P31/(wdt:P279*)) wd:Q235557.
   OPTIONAL { ?uri wdt:P2748 ?puid. }
@@ -483,6 +483,42 @@ matches  :
     basis     : 'byte match at 0, 8 (Gary Kessler''s File Signature Table (source date: 2017-08-08))'
     warning   : 'extension mismatch'
 ```
+
+### File formats edited after 1 January 2023
+
+```sparql
+# Return all file format records from Wikidata.
+# 
+# Custom query example:
+# 
+# Formats that have been edited since 1 January 2023.
+# 
+# 
+select distinct ?uri ?uriLabel ?puid ?extension ?mimetype ?encoding ?referenceLabel ?date ?relativity ?offset ?sig
+where
+{
+  ?uri wdt:P31/wdt:P279* wd:Q235557.
+  optional { ?uri wdt:P2748 ?puid.      }
+  optional { ?uri wdt:P1195 ?extension. }
+  optional { ?uri wdt:P1163 ?mimetype.  }
+  optional { ?uri p:P4152 ?object;
+    optional { ?object pq:P3294 ?encoding.   }
+    optional { ?object ps:P4152 ?sig.        }
+    optional { ?object pq:P2210 ?relativity. }
+    optional { ?object pq:P4153 ?offset.     }
+    optional { ?object prov:wasDerivedFrom ?provenance;
+       optional { ?provenance pr:P248 ?reference;
+                              pr:P813 ?date.
+                }
+    }
+  }
+  ?uri schema:dateModified ?date
+  FILTER (?date >= "2023-01-01T00:00:00"^^xsd:dateTime)
+  service wikibase:label { bd:serviceParam wikibase:language "en". }
+}
+```
+
+> NB. This is a good query to use when testing recent changes to a file format record in Wikidata but you don't want to download the entire dataset. A useful tip, however, is to make a backup of your local copy of the dataset, e.g. on Windows `C:\Users\Username\siegfried\wikidata\wikidata-definitions-x.x.x` so that you can avoid downloading it again next time around.
 
 ## Terminology
 
