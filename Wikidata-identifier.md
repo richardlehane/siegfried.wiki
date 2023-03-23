@@ -426,12 +426,12 @@ The result of this query is a signature file with only entries for raster-graphi
 
 ```sparql
 # Return all file format records from Wikidata.
-#
+# 
 # Custom query example:
-#
+# 
 # Formats must be an instance of, or subclass of raster-graphics file-format.
-#
-#
+# 
+# 
 select distinct ?uri ?uriLabel ?puid ?extension ?mimetype ?encoding ?referenceLabel ?date ?relativity ?offset ?sig
 where
 {
