@@ -49,7 +49,7 @@ Version 1.0.0. of the identifier used the following query:
 
 ```sparql
 # Return all file format records from Wikidata.
-#
+# 
 select distinct ?uri ?uriLabel ?puid ?extension ?mimetype ?encodingLabel ?referenceLabel ?date ?relativityLabel ?offset ?sig
 where
 {
