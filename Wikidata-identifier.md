@@ -513,8 +513,8 @@ where
                 }
     }
   }
-  ?uri schema:dateModified ?date
-  FILTER (?date >= "2023-01-01T00:00:00"^^xsd:dateTime)
+  ?uri schema:dateModified ?modifiedDate
+  FILTER (?modifiedDate >= "2023-01-01T00:00:00"^^xsd:dateTime)
   service wikibase:label { bd:serviceParam wikibase:language "en". }
 }
 ```
