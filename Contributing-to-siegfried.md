@@ -22,7 +22,7 @@ Upcoming features, planned optimisations and known bugs are documented as [issue
 
 Use `gofmt` for code formatting.
 
-Use `[staticcheck](https://staticcheck.io/)` for linting.
+Use [staticcheck](https://staticcheck.io/) for linting.
 
 ### Style
 
