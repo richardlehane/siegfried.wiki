@@ -17,3 +17,17 @@ You can contribute without delving into the code. Assistance with any of the fol
 Pull requests are very welcome.
 
 Upcoming features, planned optimisations and known bugs are documented as [issues](https://github.com/richardlehane/siegfried/issues). Looser planning happens on the [trello list](https://trello.com/b/ABXkGk6T/siegfried).
+
+### Tooling
+
+Use `gofmt` for code formatting.
+
+Use `[staticcheck](https://staticcheck.io/)` for linting.
+
+### Style
+
+- *Prefer stdlib to external dependencies*: siegfried currently has very few external dependencies. This helps from a simplicity and maintainability perspective. Only use external dependencies if there's a significant feature/performance benefit & it would take significant work to obtain that benefit without the dependency dependency. Prefer external dependencies that are maintained & entail a minimum of indirect dependencies.
+
+- *Comments*: add comments to document exported APIs and complex areas of the code. 
+
+ 
