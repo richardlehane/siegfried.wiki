@@ -80,6 +80,8 @@ When PRONOM is updated, the process for updating siegfried is:
 # Check deb files and binaries
 
 `dpkg -I siegfried.deb`
+`ar -t siegfried.deb` (check has .xz extensions)
+`go version -m sf.exe` (check e.g. if cgo enabled)
 
 # Dealing with expired signing keys
 
