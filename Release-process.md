@@ -87,9 +87,9 @@ When PRONOM is updated, the process for updating siegfried is:
 # Dealing with expired signing keys
 
 - `gpg --list-options show-unusable-subkeys --list-keys`
-- `gpg --edit-key KEYID`
+- `gpg --edit-key 0x20F802FE798E6857`
 - `gpg> key 2`
 - `gpg> expire`
-- `gpg --keyserver keyserver.ubuntu.com --send-keys KEYID`
+- `gpg --keyserver keyserver.ubuntu.com --send-keys 0x20F802FE798E6857`
 
 
