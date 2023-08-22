@@ -49,6 +49,9 @@ When PRONOM is updated, the process for updating siegfried is:
 
 2. Harvest PRONOM and build skeleton suite with: https://github.com/richardlehane/builder
 
+  - then in siegfried source wget pronom.zip from builder and unpack it selectively in roy/data and sf/testdata folders with `unzip pronom.zip "pronom/*"` and `unzip pronom.zip "skeleton-suite/*"
+  - doing `sudo chmod -R -x .` and `sudo chmod -R +X .` (adds exec bit for dirs) will fix git diff explosion for file mode changes 
+
 3. Download the new release from builder and copy release notes, PRONOM reports, DROID signature files, and the skeleton test suite into the appropriate parts of siegfried's source tree (within the `/cmd/roy/data` and `/cmd/sf/testdata` directories)
 
 4. Run `go generate` in the `cmd/roy` directory to rebuild siegfried's signature files (default.sig and archivematica.sig) and sets; then run the `sf` tests to check against the new test suite
