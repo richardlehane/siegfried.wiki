@@ -52,11 +52,9 @@ When PRONOM is updated, the process for updating siegfried is:
   - then in siegfried source wget pronom.zip from builder and unpack it selectively in roy/data and sf/testdata folders with `unzip pronom.zip "pronom/*"` and `unzip pronom.zip "skeleton-suite/*"`
   - doing `sudo chmod -R -x .` and `sudo chmod -R +X .` (adds exec bit for dirs) will fix git diff explosion for file mode changes 
 
-3. Download the new release from builder and copy release notes, PRONOM reports, DROID signature files, and the skeleton test suite into the appropriate parts of siegfried's source tree (within the `/cmd/roy/data` and `/cmd/sf/testdata` directories)
+3. Run `go generate` in the `cmd/roy` directory to rebuild siegfried's signature files (default.sig and archivematica.sig) and sets; then run the `sf` tests to check against the new test suite
 
-4. Run `go generate` in the `cmd/roy` directory to rebuild siegfried's signature files (default.sig and archivematica.sig) and sets; then run the `sf` tests to check against the new test suite
-
-5. Some files in the skeleton suite fail (not because of sf issue!). These files should be deleted to allow the tests to pass:
+4. Some files in the skeleton suite fail (not because of sf issue!). These files should be deleted to allow the tests to pass:
 
   - fmt-62-signature-id-78.xlw (this skeleton file is identical to the fmt-61)
   - fmt-1062-signature-id-1435.3fr ([reported here](https://github.com/exponential-decay/skeleton-test-suite-generator/issues/11))
@@ -66,7 +64,7 @@ When PRONOM is updated, the process for updating siegfried is:
   - fmt-1757-signature-id-2095.iso ([reported here](https://github.com/exponential-decay/skeleton-test-suite-generator/issues/11))
   - fmt-1190-container-signature-id-28200.swc ([reported here](https://github.com/exponential-decay/skeleton-container-test-suite-generator/issues/17))
 
-6. Copy the fresh signature file and sets into the itforarchivists.com source directory and do a Google Appengine push to update "Try Siegfried" as well as the `-update` service.
+5. Copy the fresh signature file and sets into the itforarchivists.com source directory and do a Google Appengine push to update "Try Siegfried" as well as the `-update` service.
 
 # Updating website
 
