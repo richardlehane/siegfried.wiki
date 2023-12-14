@@ -3,7 +3,7 @@
 ## Update signatures
  
 - http://tika.apache.org/download.html 
-- https://freedesktop.org/wiki/Software/shared-mime-info/ 
+- https://freedesktop.org/wiki/Software/shared-mime-info/ (Releases - data - freedesktop.org.xml.in rename to .xml)
 - http://www.loc.gov/preservation/digital/formats/fdd/fdd_xml_info.shtml 
 - http://www.nationalarchives.gov.uk/aboutapps/pronom/droid-signature-files.htm 
 
