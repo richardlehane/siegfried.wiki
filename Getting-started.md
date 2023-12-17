@@ -15,7 +15,7 @@ You should now be able to run `sf` from the [command prompt](http://windows.micr
 
 In order to start identifying files, you will need to install a signature file. `sf` has an update service to manage this. 
 
-Type `sf -update` at the command prompt and `sf` will download the latest PRONOM signature file to a "siegfried" folder in your user directory (e.g. `c:\Users\richardlehane\siegfried`)
+Type `sf -update` at the command prompt and `sf` will download the latest PRONOM signature file to a "siegfried" folder in your user directory (e.g. `c:\Users\richardlehane\AppData\Local\siegfried`)
 
 #### Non-PRONOM signatures
 
