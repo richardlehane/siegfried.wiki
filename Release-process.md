@@ -79,7 +79,7 @@ When PRONOM is updated, the process for updating siegfried is:
 - make a new post for the release
 - download new deb from github release then update repository with `reprepro -b static/repositories includedeb buster siegfried_1.X.X-1_amd64.deb` (use WSL environment)
 - update the go.mod file to have latest siegfried release
-- run scripts/update.sh to copy sets and signatures files into static directory (use WSL environment)
+- run scripts/update.sh to copy sets and signatures files into static directory (use WSL environment) (check latest target folder)
 - copy signatures for 1.10, 1.11 ... into static/latest folders (the update script helps)
 - do `go generate` to update the siegfried.js file, sets files (need to have latest sets in siegfried home) and update.json files
 - `hugo` to rebuild the site
