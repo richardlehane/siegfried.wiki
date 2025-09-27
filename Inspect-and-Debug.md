@@ -84,6 +84,28 @@ A **frame** is positional information about where a pattern must match. There ar
 
 Putting this all together, we see that there are two signatures for fmt/41: the first signature has the sequence 'ffd8ff' (_hex values - `inspect` will display bytes as printable ASCII if possible, but otherwise reverts to hex_) at the very start of the file and the sequence 'ffd9' within 65536 bytes (plus the 2 bytes of the sequence's length) of the end of the file.
 
+## Inspect other identifiers
+
+If you have installed other identifiers and have the sources available on-disk you can inspect those also. For example, if you have a Wikidata identifier you can inspect a Wikidata ID by using the `-wikidata` flag, e.g.:
+
+```sh
+./roy inspect -wikidata -nopronom Q1343830
+```
+
+You can use any Wikidata "QID" just replace Q1343830 with an ID of your choice.
+
+> NB. using the `-nopronom` flag in the list above speeds up the response time and ensures that `roy` will not try and load PRONOM signatures at the same time.
+
+### Custom signatures
+
+If you have built a custom signature using your own signature file, e.g. built using [ffdev.info](https://ffdev.info) you can inspect the IDs included in that signature file as follows:
+
+```
+./roy inspect -extend </path/to/your/signature.xml> <YOUR/FMT-ID> 
+```
+
+Make sure you use the correct path and the IDs you have defined in your signature file and do not include the angle `<` `>` brackets.
+
 ## Inspect partial matches
 
 `roy inspect INDEX` (this inspect function is used in conjunction with `sf -log debug` and `sf -log slow`. In **debug** mode `sf` reports all the raw hits from the byte matcher. In *slow* mode `sf` reports the indexes of signatures which are delaying an earlier identification. You can identify which PUIDs are responsible for debug or slow hits by inspecting their indexes with `roy`). 
