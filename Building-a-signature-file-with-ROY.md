@@ -119,6 +119,50 @@ The Wikidata identifier implements harvest and build routines. Using the default
 
 There are a few different ways to work with either of these capabilities which are documented more thoroughly in the [documentation for the Wikidata identifier](https://github.com/richardlehane/siegfried/wiki/Wikidata-identifier).
 
+### PRONOM signature development
+
+The extend recipes [below](https://github.com/richardlehane/siegfried/wiki/Building-a-signature-file-with-ROY#customisable) describe ways of extending a signature file. You might extend a signature file to bring custom definitions into your digital preservation workflows. You might also extend a signature file for testing your signatures alongside existing PRONOM signatures.
+
+An example of extend might be as follows: `roy build -extend /path/to/custom-signature.xml`
+
+You can also test your signatures standalone and separate from any other identifier. You might do this to simply focus on the accuracy of your custom signature. You can do this with the following command:
+
+```cli
+roy build \
+ -noreports \
+ -nocontainer \
+ -droid /path/to/custom-signature.xml \
+ -details "✨ signature development demo ✨"
+```
+
+> `-noreports` and `-nocontainer` ensures that `roy` doesn't try to cross-reference custom signature data with PRONOM data when building the new signature file. The `-details` parameter is entirely optional.
+
+You can confirm the number of signatures available to Siegfried with: `roy inspect`, example output might be:
+
+```text
+Identifiers
+Name: pronom
+Details: ✨ signature development demo ✨
+Number of filename signatures: 1 
+Number of MIME signatures: 1 
+Number of container signatures: 0 
+Number of XML signatures: 0 
+Number of byte signatures: 1 
+Number of RIFF signatures: 0 
+Number of text signatures: 1 
+
+```
+
+Given the PUID `dev/1` you can inspect your own signature with:
+
+```cli
+roy inspect -droid /path/to/custom-signature.xml dev/1
+```
+
+> **NB.** Custom signatures can be placed in a `custom` directory in your `$HOME` (or `%HOME%`) directory so that you don't have to supply the full path, making it easier to work with them.
+
+You can now run Siegfried on your test files to see if your new signature works!
+
 ## Customisable
 
 `roy` has a number of options for further customising your signature files.
