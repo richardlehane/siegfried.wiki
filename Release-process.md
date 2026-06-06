@@ -106,4 +106,6 @@ When PRONOM is updated, the process for updating siegfried is:
 - `gpg> expire`
 - `gpg --keyserver keyserver.ubuntu.com --send-keys 0x20F802FE798E6857`
 
+# Go version changes
 
+If changing the minimum go version, make sure to update the file "wasm_exec.js". It can be found in the lib/wasm directory of go installation.
