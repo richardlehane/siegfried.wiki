@@ -72,8 +72,6 @@ When PRONOM is updated, the process for updating siegfried is:
   - fmt-1757-signature-id-2094.iso ([reported here](https://github.com/exponential-decay/skeleton-test-suite-generator/issues/11))
   - fmt-1757-signature-id-2095.iso ([reported here](https://github.com/exponential-decay/skeleton-test-suite-generator/issues/11))
   - fmt-1190-container-signature-id-28200.swc ([reported here](https://github.com/exponential-decay/skeleton-container-test-suite-generator/issues/17))
-  - fmt-2090-signature-id-3453.tif ([reported here](https://github.com/digital-preservation/PRONOM_Research/issues/134))
-  - fmt-2091-signature-id-3454.tif ([reported here](https://github.com/digital-preservation/PRONOM_Research/issues/134))
 
 5. Copy the fresh signature file and sets into the itforarchivists.com source directory and do a Google Appengine push to update "Try Siegfried" as well as the `-update` service.
 
