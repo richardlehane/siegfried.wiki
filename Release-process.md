@@ -17,6 +17,7 @@
 - Update config - sf version
 - `go generate` (in github.com/richardlehane/siegfried/cmd/roy folder, to update sigs)
 - `go generate` (in github.com/richardlehane/siegfried/pkg/static, to update signature.go)
+- update wasm_exec.js from C:\Program Files\Go\lib\wasm to github.com\richardlehane\siegfried\wasm\example
 - Commit changes to develop branch
 - *STOP* and check on github actions to see if any tests are failing!
 
