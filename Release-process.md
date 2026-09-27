@@ -44,10 +44,6 @@ On develop:
 `git tag -a v1.6.0-rc (or v1.6.0-rc1) -m "release candidate"`
 `git push origin develop` 
 
-## Announce
-
-Send snippet from Changelog to the Google Group
-
 # Release process for PRONOM updates
 
 When PRONOM is updated, the process for updating siegfried is:
