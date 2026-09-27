@@ -82,8 +82,7 @@ When PRONOM is updated, the process for updating siegfried is:
 - check main.go to make sure sf is loading from correct /latest folder
 - copy signatures for 1.10, 1.11 ... into static/latest folders (the update script helps)
 - do `go generate` to update the siegfried.js file, sets files (need to have latest sets in siegfried home) and update.json files
-- `hugo` to rebuild the site
-- `gcloud app deploy`
+- `zine release` to rebuild the site
 
 **(obsolete appengine now has 1.20)** *google appengine max version is go 1.16, if any dependencies require later code, manually downgrade by using replace directives e.g. `go mod edit -replace golang.org/x/sys@v0.0.0-20220909162455-aba9fc2a8ff2=golang.org/x/sys@v0.0.0-20220722155257-8c9f86f7a55f`*
 
